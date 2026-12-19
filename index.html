@@ -139,7 +139,7 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:26px;heig
 .rsn{display:flex;gap:8px;align-items:center;margin-top:10px}.rsn input{flex:1;height:46px;font-size:17px}.rsn .btn{min-height:46px;font-size:15px}
 .dh{margin:14px 4px 6px;font-size:13px;font-weight:600;color:var(--mut)}.dh.old{color:var(--acc-t)}
 .wat{width:100%;min-height:200px;border:1px solid var(--edge);border-radius:16px;background:var(--fld);color:var(--ink);font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:12px;resize:vertical;outline:0}
-.card.tk{border-left:4px solid var(--acc)}
+
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:var(--fld);color:var(--mut);font:600 13px Onest,system-ui,sans-serif;cursor:pointer;transition:background-color .3s var(--eio),color .3s var(--eio),border-color .3s var(--eio)}.chip.on{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:var(--acc);color:var(--ink)}
 .li{display:block;position:relative;overflow:hidden;width:100%;padding:0;margin-bottom:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .22s var(--eo),box-shadow .22s var(--eo),opacity .22s,background-color .3s}
 .li:active{transform:scale(.99)}
@@ -154,6 +154,9 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:26px;heig
 .li .lead input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .li.tkr{box-shadow:none;background:var(--fld);border:1px solid var(--edge);border-radius:16px;margin:8px 0 0;cursor:default}.li.tkr .m small{white-space:normal}
 .pen2{flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--edge);background:var(--fld);color:var(--ink);display:grid;place-items:center;cursor:pointer}.pen2 svg{width:16px;height:16px}
+.hb{display:flex;gap:6px}
+.stprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}.stprow>span{font-size:13px;color:var(--mut)}
+.stp{display:flex;align-items:center;gap:6px}.stp input{width:68px;height:40px;font-size:17px;padding:0 4px}.stp .btn{width:40px;height:40px;min-height:40px;padding:0;font-size:20px;border-radius:12px}
 .li .skp{min-height:28px;padding:0 10px;font-size:12px;margin-top:4px}
 .li.dragging{position:relative;z-index:25;transform:translateY(var(--dy,0px)) scale(1.02);box-shadow:0 16px 36px var(--sh);opacity:.97;transition:box-shadow .2s}
 .li.shift{transition:transform .22s var(--eo)}
@@ -310,7 +313,7 @@ return ('Г/Л '+x.zl+'*'+x.zw+' Т'+pf+'. '+(/бел/i.test(x.fc)?'БЕЛ. ':''
 const prName=x=>(x.ty.slice(0,3).toUpperCase()+'. '+dims(x)+' '+x.c).replace(/\s+/g,' ').trim();
 function build(sc,o,t,x,g){const C=SEC[sc],b={o,t,u:'шт',g},rows=[];
 const pl=N(sc=='flat'?(x.ma||x.mr):(x.mr||x.ma)),S=N(x.zl)&&N(x.zw)?N(x.zl)*N(x.zw)/1e6:N(x.zs);
-if(C.gl){rows.push({...b,kind:'gl',n:glName(x),_S:S,_am:1,_i:{cust:x.c,pl:pl||''}});rows.push({...b,kind:'pr',n:prName(x),_pl:pl,_as:1})}
+if(C.gl){rows.push({...b,kind:'gl',n:glName(x),_S:S,_am:1,_i:{cust:x.c,pl:pl||''}});rows.push({...b,kind:'pr',n:prName(x),_pl:pl||1,_as:1})}
 else rows.push({...b,kind:'pr1',n:prName(x),_i:{cust:x.c}});
 if(C.paint)[x.c1,x.c2,x.c3].filter(Boolean).forEach(c=>rows.push({o,t,g,u:'кг',kind:'paint',n:paintName(c)}));
 return rows}
@@ -490,7 +493,7 @@ function edit(r,i){
 const C=SEC[sec],lab=k=>{const c=C.c.find(x=>x[0]==k);return (c[2]?c[2]+' ':'')+c[1]};
 const fl=(k,l,sp,num)=>'<label class="s'+sp+'"><small>'+l+'</small><input '+(num?'inputmode="decimal" ':'autocomplete="off" ')+(k=='n'?'list="dr" ':'')+'data-i="'+i+'" data-k="'+k+'" value="'+E(r[k])+'"></label>';
 const un='<label class="s2"><small>Ед. изм</small><select class="u" data-i="'+i+'" data-k="u">'+U.map(u=>'<option'+(r.u==u?' selected':'')+'>'+u+'</option>').join('')+'</select></label>';
-return '<div class="g card"><div class="hd bnd"><b>Строка '+(i+1)+'</b><button class="btn x" data-rm="'+i+'" aria-label="Удалить строку">✕</button></div><div class="fg">'+fl('n','Наименование',6)+fl('o','№ заказа',2)+fl('t','№ Тех карты',2)+un+C.L.map(w=>w.map(k=>fl(k,lab(k),w.length>1?3:6,1)).join('')).join('')+'</div><button class="btn pri big" style="margin:14px 0 0" data-done="1">Готово</button></div>'}
+return '<div class="g card"><div class="hd bnd"><b>Строка '+(i+1)+'</b><span class="hb"><button class="btn x" data-fold="1" aria-label="Свернуть">▴</button><button class="btn x" data-rm="'+i+'" aria-label="Удалить строку">✕</button></span></div><div class="fg">'+fl('n','Наименование',6)+fl('o','№ заказа',2)+fl('t','№ Тех карты',2)+un+C.L.map(w=>w.map(k=>fl(k,lab(k),w.length>1?3:6,1)).join('')).join('')+'</div><button class="btn pri big" style="margin:14px 0 0" data-done="1">Готово</button></div>'}
 const items=R=>{const o=[];R.forEach((r,i)=>{const L=o[o.length-1];if(r.g&&L&&R[L[0]].g==r.g)L.push(i);else o.push([i])});return o};
 const FL=(i,r,k,l,sp,num)=>'<label class="s'+sp+'"><small>'+l+'</small><input '+(num?'inputmode="decimal" ':'autocomplete="off" ')+'data-i="'+i+'" data-k="'+k+'" value="'+E(r[k])+'"></label>';
 const tkInfo=t=>{if(!String(t||'').trim())return'';if(!REG)return'Реестр не загружен';const x=findTK(t);return x?'✓ '+x.c+' · '+x.ty+' '+dims(x)+(x.st&&!/актуал/i.test(x.st)?' · '+x.st:''):'ТК не найдена в реестре'};
@@ -507,18 +510,22 @@ return rowH({ls:'rep',di:k-1,attrs:' data-ed="'+i+'"',lead:'<span class="lead">'
 function gsum(ix,n){const R=cur().rows,C=SEC[sec],p=ix.map(i=>R[i]).find(r=>r.kind=='pr'||r.kind=='pr1')||R[ix[0]],v=N(p[p.kind=='pr'?C.cnt:C.o]);
 return rowH({ls:'rep',di:n-1,attrs:' data-ed="'+ix[0]+'"',lead:'<span class="lead">'+n+'</span>',title:E(p.n),sub:'Заказ № '+(E(p.o)||'—')+' · ТК № '+(E(p.t)||'—'),chips:['Заказ '+(E(p.o)||'—'),'ТК '+(E(p.t)||'—')],val:v?F(v):'—',unit:'шт',acts:actB('ok2','dup','Копия','data-dupi="'+(n-1)+'"')+actB('dng','del','Убрать','data-rmi="'+(n-1)+'"')})}
 
-function newc(r,i){return '<div class="g card"><div class="hd bnd"><b>Новый заказ</b><button class="btn x" data-rmg="'+i+'" aria-label="Отмена">✕</button></div><div class="fg">'+FL(i,r,'o','№ заказа',3)+FL(i,r,'t','№ Тех карты',3)+'</div><p class="tkst" id="tkst">'+E(tkInfo(r.t))+'</p><button class="btn pri big" data-act="fill">Заполнить по ТК</button><button class="btn big" style="margin:0" data-act="manual">Ввести вручную</button></div>'}
+function newc(r,i){return '<div class="g card"><div class="hd bnd"><b>Новый заказ</b><button class="btn x" data-rmg="'+i+'" aria-label="Отмена">✕</button></div>'
++'<div class="sgm" style="--n:2;--i:0;margin-bottom:12px"><i class="th"></i><button class="on" data-nm="tk">По ТК</button><button data-nm="man">Вручную</button></div>'
++'<div class="fg">'+FL(i,r,'o','№ заказа',3)+FL(i,r,'t','№ Тех карты',3)+'</div><p class="tkst" id="tkst">'+E(tkInfo(r.t))+'</p><button class="btn pri big" style="margin:0" data-act="fill">Заполнить</button></div>'}
+const stp=(i,r)=>'<div class="stprow"><span>С одного листа, шт</span><div class="stp"><button class="btn x" data-pls="'+i+'" data-d="-1" aria-label="Меньше">−</button><input inputmode="numeric" autocomplete="off" data-plin="'+i+'" value="'+(r._pl||1)+'"><button class="btn x" data-pls="'+i+'" data-d="1" aria-label="Больше">+</button></div></div>';
+function setPl(i,v){const R=cur().rows,r=R[i];if(!r)return;v=Math.max(1,Math.min(99,Math.round(v)||1));r._pl=v;r._as=1;const gi=R.findIndex(x=>x.g==r.g&&x.kind=='gl');if(gi>=0)calcG(gi);const e=document.querySelector('input[data-plin="'+i+'"]');if(e&&document.activeElement!==e)e.value=v;upd()}
 function gedit(ix){const R=cur().rows,C=SEC[sec],r0=R[ix[0]],I=r0._i||{};
 const lab=k=>{const c=C.c.find(x=>x[0]==k);return (c[2]?c[2]+' ':'')+c[1]};
 const gl=(r,k)=>r.kind=='paint'?'Краски (кг)':r.kind=='gl'&&k==C.cnt?lab(k).replace(/\s*\(.*\)/,'')+' (листов)':lab(k);
 const keys=r=>r.kind=='paint'?[['c']]:r.kind=='pr'?C.P:r.kind=='gl'?C.G:C.L;
-return '<div class="g card"><div class="hd bnd"><b>Заказ '+E(r0.o)+' · ТК '+E(r0.t)+'</b><button class="btn x" data-rmg="'+ix[0]+'" aria-label="Удалить заказ">✕</button></div>'+(I.cust?'<p class="gi">'+E(I.cust)+(I.pl?' · мест на листе: '+I.pl:'')+'</p>':'')
-+ix.map(i=>{const r=R[i];return '<div class="sub k-'+(r.kind=='pr1'?'pr':r.kind)+'"'+(r.kind=='paint'?' style="--sw:'+paintCol(r.n)+'"':'')+'><div class="kd">'+({gl:'Заготовка',pr:'Изделие',pr1:'Изделие',paint:'Краска'})[r.kind]+'</div><div class="sn">'+E(r.n)+'</div><div class="fg">'+keys(r).map(w=>w.map(k=>FL(i,r,k,gl(r,k),w.length>1?3:6,1)).join('')).join('')+'</div></div>'}).join('')
+return '<div class="g card"><div class="hd bnd"><b>Заказ '+E(r0.o)+' · ТК '+E(r0.t)+'</b><span class="hb"><button class="btn x" data-fold="1" aria-label="Свернуть">▴</button><button class="btn x" data-rmg="'+ix[0]+'" aria-label="Удалить заказ">✕</button></span></div>'+(I.cust?'<p class="gi">'+E(I.cust)+(I.pl?' · мест на листе: '+I.pl:'')+'</p>':'')
++ix.map(i=>{const r=R[i];return '<div class="sub k-'+(r.kind=='pr1'?'pr':r.kind)+'"'+(r.kind=='paint'?' style="--sw:'+paintCol(r.n)+'"':'')+'><div class="kd">'+({gl:'Заготовка',pr:'Изделие',pr1:'Изделие',paint:'Краска'})[r.kind]+'</div><div class="sn">'+E(r.n)+'</div>'+(r.kind=='pr'?stp(i,r):'')+'<div class="fg">'+keys(r).map(w=>w.map(k=>FL(i,r,k,gl(r,k),w.length>1?3:6,1)).join('')).join('')+'</div></div>'}).join('')
 +'<button class="btn pri big" style="margin:14px 0 0" data-done="1">Готово</button></div>'}
 function rep(){
 const d=cur(),R=d.rows,tc=taskCard();let h=dateRow()+regLine()+tc;
 if(!R.length)h+='<div class="g card empty"><b>Отчёт пуст</b><button class="btn pri big" style="margin:0" data-act="start">Начать</button></div>';
-else h+=items(R).map((ix,n)=>{const i0=ix[0],r=R[i0];return i0==ed?(r.kind=='new'?newc(r,i0):r.g?gedit(ix):edit(r,i0)):(r.g?gsum(ix,n+1):sumr(r,i0,n+1))}).join('')+'<div class="addrow"><button class="btn add g" data-addg="1">+ Заказ по ТК</button><button class="btn add g" data-add="1">+ Вручную</button></div>'+'<button class="btn big fin" data-act="finish">Закончить отчёт</button>';
+else h+=items(R).map((ix,n)=>{const i0=ix[0],r=R[i0];return i0==ed?(r.kind=='new'?newc(r,i0):r.g?gedit(ix):edit(r,i0)):(r.g?gsum(ix,n+1):sumr(r,i0,n+1))}).join('')+(R[ed]&&R[ed].kind=='new'?'':'<button class="btn add g" data-addg="1">+ Добавить заказ</button>')+'<button class="btn big fin" data-act="finish">Закончить отчёт</button>';
 $('#in').innerHTML=h+'<datalist id="dr">'+names()+'</datalist>';
 if(pi>=0){const k=items(R).findIndex(x=>x[0]==pi),e=$('#in').children[k+2+(tc?1:0)];if(k>=0&&e)e.classList.add('pop');pi=-1}
 if(fx&&ed>=0&&SET.focus!==false){fx=false;const e=$('#in input[data-k="n"]')||$('#in input[data-k="o"]');if(e)e.focus()}
@@ -571,7 +578,7 @@ $('#sec').innerHTML=Object.keys(SEC).map(k=>'<option value="'+k+'">'+SEC[k].l+'<
 $('#sec').value=sec;
 $('#sec').addEventListener('change',e=>{closeEd();sec=e.target.value;z=0;rep();go($('#in'))});
 const sd=()=>{const s=SUMD[vd]=SUMD[vd]||{};s.ov=s.ov||{};s.dt=s.dt||{};return s};
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id=='evq'&&ev){ev.fact=t.value;return}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.plin!=null){setPl(+d.plin,N(t.value));return}if(t.id=='evq'&&ev){ev.fact=t.value;return}
 if(d.i!=null){const r=cur().rows[d.i],C=SEC[sec];r[d.k]=t.value;
 if(r.kind=='gl'&&C.area&&d.k==C.area)r._am=0;if(r.kind=='pr'&&d.k==C.cnt)r._as=0;
 if(r.kind=='gl'&&d.k==C.cnt)calcG(+d.i);
@@ -591,6 +598,7 @@ else if(d.i!=null){cur().rows[d.i][d.k]=t.value;upd()}});
 document.addEventListener('click',e=>{const t=e.target;if(t.id=='ov'){stClose();return}if(t.id=='dp'&&t.showPicker){try{t.showPicker()}catch(x){}return}
 if(openEl&&!t.closest('.acts')){const was=openEl.contains(t);closeRow();if(was)return}
 const b=t.closest('button,.li[data-ed]');if(!b)return;const d=b.dataset,R=cur().rows;vib(6);
+if(d.pls!=null){const r=R[+d.pls];if(r)setPl(+d.pls,(r._pl||1)+ +d.d);return}
 if(d.eiv){const x=invList(vd).items.find(y=>y.sk==d.eiv);if(!x)return;ev={sk:x.sk,x,fact:String(x.fact),col:wbCol(x),cel:x.cel||1,cv:N(x.cv)||0};$('#sheet').innerHTML=evHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo');return}
 if(d.ev&&ev){ev[d.ev]=d.ev=='col'?d.v:+d.v;const g=b.closest('.sgm'),bs=[...g.querySelectorAll('button')];bs.forEach(z=>z.classList.toggle('on',z===b));g.style.setProperty('--i',bs.indexOf(b));$('#evn').textContent=evName();return}
 if(d.tgl){SET[d.tgl]=!(SET[d.tgl]!==false);saveSet();applyTheme();b.setAttribute('aria-checked',SET[d.tgl]!==false);return}
@@ -610,6 +618,8 @@ else if(d.act=='bkimp')$('#bkf').click()
 else if(d.act=='rstall'){if(b.dataset.sure){KEYS.concat(['gfd','reg','theme','sec','regurl']).forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});location.reload()}else{b.dataset.sure=1;b.textContent='Точно сбросить?'}}
 else if(d.act=='start'||d.addg){closeEd();R.push({g:'g'+Date.now().toString(36),kind:'new',u:'шт'});ed=pi=R.length-1;fx=true;rep()}
 else if(d.act=='fill'){const r=R[ed];if(!r||r.kind!='new')return;if(!String(r.o||'').trim()){say('Введите номер заказа');return}const x=findTK(r.t);if(!x){say('ТК не найдена в реестре');return}const rows=build(sec,String(r.o).trim(),String(r.t).trim(),x,r.g);R.splice(ed,1,...rows);pi=ed;rep()}
+else if(d.nm){if(d.nm=='man'){const r=R[ed];if(r){delete r.g;delete r.kind}rep()}}
+else if(d.fold){closeEd();rep()}
 else if(d.act=='manual'){const r=R[ed];if(r){delete r.g;delete r.kind}rep()}
 else if(d.rmg!=null){const c=b.closest('.card'),g=R[+d.rmg].g;if(c)c.classList.add('out');setTimeout(()=>{for(let j=R.length-1;j>=0;j--)if(R[j].g==g)R.splice(j,1);ed=-1;rep()},170)}
 else if(d.act=='regr')loadReg()
@@ -656,7 +666,7 @@ else if(d.open){const s=d.open.split('|');closeEd();sec=s[0];vd=s[1];man=vd!=tod
 else if(d.del){if(b.dataset.sure){const c=b.closest('.hi');if(c)c.classList.add('out');setTimeout(()=>{delete DB[d.del];persist();hl()},170)}else{b.dataset.sure=1;b.textContent='Точно удалить?'}}});
 /* Обучение при первом запуске */
 const TOUR=[{tab:'in',sel:'.tbar',t:'Участок и ответственный',d:'Слева участок, справа ответственный. Фамилия попадёт в бланки.'},
-{tab:'in',sel:'.addrow,.empty',t:'Добавьте заказ',d:'По номеру заказа и ТК данные подставятся из реестра.'},
+{tab:'in',sel:'.btn.add,.empty',t:'Добавьте заказ',d:'По номеру заказа и ТК данные подставятся из реестра.'},
 {tab:'sm',sel:'#nav [data-tab="sm"]',t:'Итог дня',d:'Сводка за день и текст для WhatsApp.'},
 {tab:'iv',sel:'#nav [data-tab="iv"]',t:'Накладная',d:'Листы с первой линии. Из накладной появляются задания.'},
 {tab:'dv',sel:'#nav [data-tab="dv"]',t:'Документ',d:'Все отчёты дня списком. Щипок увеличивает, печать одной кнопкой.'},

@@ -155,6 +155,7 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:26px;heig
 .li.tkr{box-shadow:none;background:var(--fld);border:1px solid var(--edge);border-radius:16px;margin:8px 0 0;cursor:default}.li.tkr .m small{white-space:normal}
 .pen2{flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--edge);background:var(--fld);color:var(--ink);display:grid;place-items:center;cursor:pointer}.pen2 svg{width:16px;height:16px}
 .hb{display:flex;gap:6px}
+.bnd .sgm{flex:none;width:156px;margin:0 8px;background:#00000014;border-color:transparent}.bnd .sgm .th{background:var(--card);border-color:transparent}.bnd .sgm button{min-height:32px;font-size:13px;color:var(--onacc)}.bnd .sgm button.on{color:var(--ink)}
 .stprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}.stprow>span{font-size:13px;color:var(--mut)}
 .stp{display:flex;align-items:center;gap:6px}.stp input{width:68px;height:40px;font-size:17px;padding:0 4px}.stp .btn{width:40px;height:40px;min-height:40px;padding:0;font-size:20px;border-radius:12px}
 .li .skp{min-height:28px;padding:0 10px;font-size:12px;margin-top:4px}
@@ -191,6 +192,15 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:26px;heig
 .tcard{position:absolute;left:0;right:0;margin:0 auto;width:min(calc(100% - 32px),420px);padding:16px;transition:top .4s var(--eo),opacity .25s}
 .tcard b{font-size:18px}.tcard p{margin:6px 0 0;color:var(--mut)}.tfoot{display:flex;align-items:center;gap:10px;margin-top:14px}.tfoot .btn{min-height:42px;font-size:15px}.tdots{flex:1;display:flex;gap:6px;justify-content:center}
 .tdots i{width:7px;height:7px;border-radius:4px;background:var(--edge);transition:width .3s var(--eo),background .3s}.tdots i.on{width:18px;background:var(--acc)}
+.bsh.pw{font:13px "Times New Roman",Times,serif;padding:22px 24px;color:#000}
+.pl{border:2px solid #000;font-family:"Times New Roman",Times,serif;color:#000}.pl-top{height:330px}
+.pl-sym{display:flex;align-items:flex-end;gap:26px;padding:0 22px 10px}.pl-sym img{height:74px;width:auto}.pl-sym b{margin-left:auto;font-size:24px;line-height:1.2}
+.pl-r{border-top:2px solid #000;padding:3px 8px 5px;min-width:0}.pl-r i{display:block;font:normal 11px/1.15 "Times New Roman",Times,serif}
+.pl-r .v{font-weight:700;font-size:25px;line-height:1.25;word-break:break-word}.pl-r .v.c{text-align:center}.pl-r .v.r{text-align:right;font-size:26px;padding-top:30px}
+.pl-r .v.sup{font:700 24px Calibri,Arial,sans-serif;text-align:center;padding:4px 0}.pl-r .v.cons{font-size:28px}.pl-r .v.desc{font-size:26px}
+.pl-r .v.sm{font-size:19px;font-weight:600}.pl-r .v.b{font-weight:700}.pl-r .v.big{font-size:30px}
+.pl .dm{display:flex;justify-content:space-between;align-items:baseline;padding:4px 12px 0;font-size:30px;font-weight:700}
+.pl-g{display:grid}.pl-g>.pl-r+.pl-r{border-left:2px solid #000}.pl-g2{grid-template-columns:2fr 1fr}.pl-g3{grid-template-columns:1fr 1fr 1.3fr}.pl-ga{grid-template-columns:1fr 2fr}.pl-g2e{grid-template-columns:1fr 1fr}
 @media print{html,body{background:#fff!important;padding:0!important}body{padding:0!important}.top,.dock,.tour,.np,#ts,.ov,#in,#sm,#iv,#hs{display:none!important}#dv{display:block!important;margin:0;max-width:none}.pvz{overflow:visible;margin:0;border-radius:0}#wr{width:auto!important;height:auto!important;overflow:visible}#doc{transform:none!important;display:block!important;width:auto!important}.bsh{zoom:var(--ps,1);min-height:0!important;box-shadow:none!important;margin:0!important;break-after:page;page-break-after:always}.bsh:last-child{break-after:auto;page-break-after:auto}}
 </style>
 <style id="pg"></style>
@@ -200,7 +210,7 @@ input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:26px;heig
 <section id="in"></section>
 <section id="sm"></section>
 <section id="iv"></section>
-<section id="dv"><div class="sgm np" id="dkseg" style="--n:3;--i:0"><i class="th"></i><button data-kind="sec">Отчёты</button><button data-kind="sum">Итог дня</button><button data-kind="inv">Накладная</button></div><div class="pvz" id="pz"><div id="wr"><div class="bsh" id="doc"></div></div></div><button class="btn prt big np" data-act="print">Печать</button></section>
+<section id="dv"><div class="sgm np" id="dkseg" style="--n:3;--i:0"><i class="th"></i><button data-kind="sec">Отчёты</button><button data-kind="sum">Итог дня</button><button data-kind="inv">Накладная</button></div><div class="np" id="palbar" style="display:none;margin-bottom:8px"><button class="btn" data-kind="sec">← К отчётам</button></div><div class="pvz" id="pz"><div id="wr"><div class="bsh" id="doc"></div></div></div><button class="btn prt big np" data-act="print">Печать</button></section>
 <section id="hs"></section>
 <div class="dock"><nav id="nav" class="g"><i></i><button data-tab="in">Отчет</button><button data-tab="sm">Итог дня</button><button data-tab="iv">Накладная</button><button data-tab="dv">Документ</button><button data-tab="hs">История</button></nav></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
@@ -231,7 +241,7 @@ falts:{l:'Фальцесклейка',o:'j',A:['j'],L:[['f','g'],['b1','b2'],['j
 /* Итог дня: строки бланка и простои */
 const PR=[['gof','Гофроагрегат','М²'],['vik','Викинг','М²'],['ag','АПВЛ/Гофроагрегат','М²'],['av','АПВЛ/ Викинг','М²'],['fsa','ФСА','шт.'],['kar','Картонажники /кол-во людей','шт.'],['pal','Паллетообмотчик','паллеты'],['mak','Макулатурный пресс','кг']];
 const DT=[['h_gof','Простой Гофроагрегат:',0,0],['d_gr','РМЦ',1,1],['d_gs','Склад',1,1],['d_gz','Заказы',1,1],['h_vik','Простой Викинг:',0,0],['d_vr','РМЦ',1,1],['d_vz','Заказы',1,1],['h_ap','Простой АПВЛ:',0,0],['d_ar','РМЦ',1,1],['d_az','Заказы',1,1],['d_fsa','Простой ФСА',0,1]];
-const ne=r=>r.kind!='new'&&Object.keys(r).some(k=>k!='u'&&k!='g'&&k!='kind'&&k[0]!='_'&&r[k]);
+const ne=r=>r.kind!='new'&&Object.keys(r).some(k=>k!='u'&&k!='g'&&k!='kind'&&k!='nm'&&k[0]!='_'&&r[k]);
 const K=(s,d)=>s+'|'+d;
 let DB=ld('docs',{}),SUMD=ld('sum',{}),MAP=ld('map',null)||{vik:'viking.m',av:'flat.m',fsa:'falts.j',kar:'perebor.p'};
 let sec=ld('sec','viking'),vd=today(),man=false,ed=-1,fx=false,pi=-1,dk='sec',HF={a:'',b:'',s:''};
@@ -239,7 +249,7 @@ if(!SEC[sec])sec='viking';
 for(const k in DB){if(!SEC[DB[k].sec])delete DB[k]}
 for(const k in MAP){if(!MAP[k]||!SEC[MAP[k].split('.')[0]])delete MAP[k]}
 const cur=()=>DB[K(sec,vd)]||(DB[K(sec,vd)]={sec,date:vd,rows:[],done:false});
-function persist(){const o={};for(const k in DB){const d=DB[k],r=d.rows.filter(ne);if(r.length)o[k]={sec:d.sec,date:d.date,rows:r,done:!!d.done,resp:d.resp}}sv('docs',o);sv('sec',sec);sv('sum',SUMD);sv('map',MAP);sv('inv',INV);sv('resp2',RESP);sv('tasks',TASKS)}
+function persist(){const o={};for(const k in DB){const d=DB[k],r=d.rows.filter(ne);if(r.length)o[k]={sec:d.sec,date:d.date,rows:r,done:!!d.done,resp:d.resp}}sv('docs',o);sv('sec',sec);sv('sum',SUMD);sv('map',MAP);sv('inv',INV);sv('resp2',RESP);sv('tasks',TASKS);sv('pal',PAL)}
 const outOf=d=>d.rows.reduce((a,r)=>a+N(r[SEC[d.sec].o]),0);
 const say=m=>{const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>t.style.display='none',2600)};
 /* Настройки приложения */
@@ -272,7 +282,7 @@ return shTop('Настройки')
 const stOpen=()=>{$('#sheet').innerHTML=stHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')};
 const stClose=()=>{$('#ov').classList.remove('on');document.documentElement.classList.remove('ovo')};
 const stRefresh=()=>{const y=$('#sheet').scrollTop;$('#sheet').innerHTML=stHtml();$('#sheet').scrollTop=y};
-const KEYS=['docs','sum','map','inv','resp2','set2','gf','tasks'];
+const KEYS=['pal','docs','sum','map','inv','resp2','set2','gf','tasks'];
 
 
 /* Реестр техкарт (Google Таблица) */
@@ -281,13 +291,13 @@ let REG=ld('reg',null),IDX=new Map(),regSt='';
 let GF=ld('gf',null),GFD=ld('gfd',null),gfSt='',INV=ld('inv',{no:{},off:{},ctr:0}),RESP=ld('resp2',{list:[],def:''}),rsNew='';
 INV.resp=INV.resp||{};INV.sent=INV.sent||{};INV.ord=INV.ord||{};INV.ed=INV.ed||{};
 function migT(a){const m=new Map();(a||[]).forEach(t=>{const k=t.c?t.k:(t.order+'~'+t.tech);let x=m.get(k);if(!x){x={k,order:t.order,tech:t.tech,cust:t.cust,len:t.len,wid:t.wid,c:{}};m.set(k,x)}if(t.c)Object.assign(x.c,t.c);else x.c[t.date]=(x.c[t.date]||0)+N(t.qty)});return[...m.values()]}
-let TASKS=migT(ld('tasks',[])),tkOpen=null,WAS=ld('was',['viking','flat']);
+let PAL=Object.assign({sup:'ООО "ЭКОТАР"',type:'невозврат',fmt:'1200*800',plus:'0',no:{}},ld('pal',{})),pf=null,TASKS=migT(ld('tasks',[])),tkOpen=null,WAS=ld('was',['viking','flat']);
 const LAT={A:'А',E:'Е',B:'В',C:'С',H:'Н',K:'К',M:'М',O:'О',P:'Р',T:'Т',X:'Х',Y:'У'};
 const nk=t=>String(t||'').toUpperCase().replace(/\s/g,'').replace(/[AEBCHKMOPTXY]/g,c=>LAT[c]);
 function csv(t){const R=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';R.push(r);r=[]}else f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R}
 function parseReg(t){const R=csv(t),hi=R.findIndex(r=>r.some(c=>/техкарт/i.test(c)));if(hi<0)return[];
 const H=R[hi].map(h=>h.toLowerCase().replace(/\s+/g,' ').trim()),ix=re=>H.findIndex(h=>re.test(h));
-const M={k:ix(/^№\s*техкарты/),c:ix(/^заказчик/),ty:ix(/^тип изделия/),zl:ix(/^заготовка длина/),zw:ix(/^заготовка ширина/),zs:ix(/^заготовка s$/),pl:ix(/^изделие длина/),pw:ix(/^изделие ширина/),ph:ix(/^изделие высота/),pf:ix(/^профиль/),fc:ix(/^цвет лицевой/),mr:ix(/^кол-во мест на рот/),ma:ix(/^кол-во мест на апвл/),c1:ix(/^цвет 1$/),c2:ix(/^цвет 2$/),c3:ix(/^цвет 3$/),st:ix(/^статус/),vm:ix(/^викинг мин/),am:ix(/^апвл мин/)};
+const M={k:ix(/^№\s*техкарты/),c:ix(/^заказчик/),ty:ix(/^тип изделия/),zl:ix(/^заготовка длина/),zw:ix(/^заготовка ширина/),zs:ix(/^заготовка s$/),pl:ix(/^изделие длина/),pw:ix(/^изделие ширина/),ph:ix(/^изделие высота/),ps:ix(/^изделие s$/),pf:ix(/^профиль/),fc:ix(/^цвет лицевой/),mr:ix(/^кол-во мест на рот/),ma:ix(/^кол-во мест на апвл/),c1:ix(/^цвет 1$/),c2:ix(/^цвет 2$/),c3:ix(/^цвет 3$/),st:ix(/^статус/),vm:ix(/^викинг мин/),am:ix(/^апвл мин/)};
 const out=[];for(let i=hi+1;i<R.length;i++){const r=R[i],o={};for(const k in M)o[k]=M[k]>=0?String(r[M[k]]||'').trim():'';if(o.k)out.push(o)}return out}
 function buildIdx(){IDX=new Map();if(!REG)return;REG.rows.forEach(x=>{const k=nk(x.k),ks=[k];if(/^\d+$/.test(k))ks.push(String(+k));ks.forEach(y=>{if(!IDX.has(y))IDX.set(y,[]);IDX.get(y).push(x)})})}
 function findTK(t){const k=nk(t);if(!k)return null;const L=IDX.get(k)||(/^\d+$/.test(k)&&IDX.get(String(+k)));if(!L||!L.length)return null;return L.find(x=>/актуал/i.test(x.st))||L[L.length-1]}
@@ -449,6 +459,31 @@ return shTop('Позиция')+'<p id="evn" style="margin:0 0 12px;font-weight:6
 +stFull('Целлюлоза (ЦЕЛ.)',seg('cel',[[1,'1'],[2,'2'],[3,'3'],[4,'4']],ev.cel))
 +stFull('Цветов (ЦВ.)',seg('cv',[[0,'нет'],[1,'1'],[2,'2'],[3,'3'],[4,'4']],ev.cv))+'</div>'
 +'<div class="sbtn" style="margin-top:12px"><button class="btn" data-act="evreset">Сбросить</button><button class="btn pri" data-act="evsave">Сохранить</button></div>'}
+/* Этикетка поддона (форма «ПАКИНГ») */
+const PICS=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD//gAcU29mdHdhcmU6IE1pY3Jvc29mdCBPZmZpY2X/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCABaADsBAREA/8QAHAABAQACAwEBAAAAAAAAAAAABwAGCAMEBQEC/8QAQRAAAQIFAQQCDA0FAQAAAAAAAQIDAAQFBhESBwghMRMiFyM3QVFUYXF0gZSyFBUyQnOChJGhsbPD0RYkNTZi8P/dAAQAKP/aAAgBAQAAPwB+jhm5pmRk35uYWEMsNqccUe8kDJMePZ11Sl521L1qTaWyh1SkqaWQVIUlRBBx6j6496MdvO8JCyaK3U6gha2lzCGAlB63WPE+oAn1RkDbiHmkOtqCm1pCkqHIg8jH6iigj3gLpNIs5qisOaZmqL0rAzkMpwVfedI8xMYfu63SZeqz1sPqPRzSTMy/HktI6w9acH6sbGRrLvCXT8ZXRL0CXczL01Gp4DkXlDP4Jx95hT2K3Ym5LCl5Z1wGepmJV1JPEoA6iseDTw86TCPFFGou2SoVKt3vNVF+mz8rT2SJSVXMMqSlQTnJBIxxOo+aMWtRysSlwSlSospNzExJOpeIlmlLIAPEHSORGR643QnqwmUtt6sJlphwIlunTLpaJdUdOQnTzznAxGlFwuVaYrs1OVuXfYn5pwvuJeaLZOo5yAe94PNCDsKnatSb1ZW1T5x2l1AGVfeQwpTaTzSSrGBg8/ITG1MUUDW8eoCyqWnUMmoAgZ4nta/5jxd2flcp7/8AbfuQ/wAar7wndKR6A1+a4Xdg3crkvSHvfMJcUUBm8r/haB6Q77qY6m7PyuX7N+5D9GrW8C2V7RyoFIDdPZUcnBPWUOHh5wtbBu5XJekPe+YS4o//0H6A7eVJ+I6CO8Zl08v+RHS3Z+Vy/Zv3Ifo1X3hO6Uj0Br81wu7Bu5XJ+kPe+YS4ooBt5ZhJk7ef1L1Bx5Gn5uCEnPn4R2d2sD+n64cDPwpsZ+pDhGpW3ck7VZ/JJwyzjydQQ67EznZRSOsDgujgAMdsVwhAiigK3lS58V2+nQOi6Z4lerjnSnhj7+Mc27X/AK9XPS0e5DfGpW3burVD6Fn9MQ5bEBjZTSu2tr67vBHze2K4Hy/zCHFFAHvLPJDNusaDrKn16tXDA0DGPXzjt7ta0mg11AUNYmmyU54gFJ4/gYcY1K27d1aofQs/piHLYgpKtlNL0qbVhboOhGnB6RXA+E+WEOKMTuLaTa9qVcUysz65aZLAfA6FawUkkDikHjwMHm0WtbMb9RKJnbrXLOyOoocl2Fr1JUMkYKePyR/4x92b1/ZvYrFSZk7xcmETCkLUJqXUgAgH5PV48+PmEZmvbJYKNObgbOoA9Vlw4z4erw8sF94u7KbrvCZrFRu6fSpxKUKalZVWnqpCQQooOeUZbZl/bOLLtFmmStyuTDLTqzl2WcDhKjn5ITyhCtm7qJeEm9N0ScMy0y50bhLakFKsZ5KA70e5H//R7W1zZZdV33gKrS0yj8r8HQyhCnQhaNOSc558Se/GA9gW/PEpT2tEXYFvzxKU9rRF2Bb88SlPa0RdgW/PEpT2tEXYFvzxKU9rRDNsYsutWVQ6lK1plpp1+ZDjYbdC8p0gd6EyKKKKKKKKP//Z", "data:image/jpeg;base64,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", "data:image/jpeg;base64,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", "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD//gAcU29mdHdhcmU6IE1pY3Jvc29mdCBPZmZpY2X/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCACCAEgBAREA/8QAHAABAQACAwEBAAAAAAAAAAAAAAcGCAIDBQQB/8QARRAAAQMDAQYCBQcFEQAAAAAAAQACAwQFEQYHCBITITFBURQicYGhFRhhYpGx0jJCcpKUFyMmMzQ2N1JTVnSCg7LBwvH/3QAEACj/2gAIAQEAAD8AvyxjWevLRoWmpai7sqjHVPcxhp4w/BAz1yR5rEPnCaK/s7r+zN/Eu+n2+6GmDuZPXQY7cylJz7OElKjb7oWFrSyorpyT1EdKRj9bC+aTeG0Y2NzmQ3V7wCQ3kNGT5Z4l8cm8fplrsR2q6vHnwxj/ALLLdG7U9P64uT7fa461lTHAZ3ieINaGggEZBPXLgs3RRbeRgLtJWifphlcW9jnqw+P+Va1Ii5xOex/Gzhy0Z9YA/A91wVf3dHtbtArWknL7c8Dp9dhWz6KKbyT5RpazRtceU6tcXjzIYcfeVrYiIiqm79I9m0wMa9wa+ilDwD0cPVPX3gLapFGt49mdFWx/NcOG4AcsdnZjf1Psx8StZkREVR2Af0nx/wCDm+4La1FD95T+b9j7/wAqk/2rXFF//9DX9EVg3c2g6+riQCRbX4JHb98jWzyKJ7ycUjtM2WYNJjZWOa53kSzoPgfsWtqIiKxbuLXHXdxcGnhFucCcdBmRi2cRYPtc07JqXZzcaanjMlVTgVULQMkuZ1IH0lvEFpyi7HSMdBGwQta9pJMgJy4HGAR26de3mutFsdu42B1NZbpfpY3tNXIKeEnoHMZ1JA/SOM/VKuCItadsGySotNdPqLT9M+W2zEyVMDOrqd5PUgf1D8PYozwHl8eW4zjGRn7FxRZ9s82WXfXNVHUFjqSzMeObVvGOMDu2MfnHwz2Hj5LbW12yks1rpbbQxCKlpoxHEweAH3lfWiIp1qnYrpLU1Q+qbBJbat35UlFhrXHzLCMZ+kYUT1ZsuotO7RLFpqG7yzxXR8fE90QD4Wufw574PY+XZWGwbBtHWdzpK2Ke6y5y01T8NaP0W4B9+VTIIIaaBkFPEyKGMcLI42hrWjyAHZdi/9G/IiIoPtObw7ftGPLm4Pow/KGRid3ceHdXhERERFA9t5b+6Zo0DHFxMz545wx/yr4iIiIig+1mklq9tei4pnH0WUwtYAezuceLp+qrwiIiIihG2lzWbUNEueXBokZkt7/xze3UK7oiIiL/0r8oLtuIG0vRZI4hxs6f6zVekREXnXXUFnsbWuut0o6IOBLRUTNYXY8gT19yxGv206DoOny16S7OMU8D3/HGPivHqt4XRkMRdDHc6h+SAxsAbnHY5LuxUv13tco9Uag03daC1Swus85mc2oc083LmEDp4eoftWbx7yloMzhJp+tbFw5a5szC4u8iOmB9OfcsktG3fRNyYPSaqot0pwCyphJGT9ZmRj24WZ2vVunb1Vei2y90FXUcIdyoZ2udjGc4z/4vZRQjWew7UeqdXXG8fL1E6OplLomzh/Exn5regx0HReXS7tdyc5/peoqRjRnh5UDnk9OmckY6480G7VcuYQ7UdII/Bwp3E+Hhn2+K5fNpr8j+EtNjxPorvxL9+bTXf3mp/wBkd+Jdrd2mbkO49TR87Pq4pDw4x4+tnuvy17vl/tNzoLjT6goRUU07ZSAyRoAac9COpz7lsIiIiIiIv//Z"];
+const pfl=(k,l,sp,num)=>'<label class="s'+sp+'"><small>'+l+'</small><input '+(num?'inputmode="decimal" ':'autocomplete="off" ')+'data-pf="'+k+'" value="'+E(pf[k])+'"></label>';
+function palOpen(n){const R=cur().rows,ix=items(R)[n];if(!ix)return;const rs=ix.map(i=>R[i]),r=rs.find(x=>x.kind=='pr1'||x.kind=='pr')||rs[0],rec=findTK(r.t)||{},i0=rs.find(x=>x._i)||r,cust=Sx(rec.c||(i0._i&&i0._i.cust)||'');
+const ty=/короб/i.test(rec.ty)?'КОРОБ':/лоток/i.test(rec.ty)?'ЛОТОК':(Sx(rec.ty).toUpperCase()||'ИЗДЕЛИЕ'),cv=[rec.c1,rec.c2,rec.c3].filter(Boolean).length,prof=wbProf(rec),col=/бел/i.test(rec.fc)?'БЕЛ':'БУР';
+const q=N(r[SEC[sec].o]),key=Sx(r.o)+'~'+Sx(r.t);
+pf={key,sup:PAL.sup,cons:'ЗАКАЗЧИК:'+cust.toUpperCase(),desc:ty+':   '+[prof,col,'1ЦЕЛ',cv?cv+'Ц':'',cv?'П/А':'Б/П'].filter(Boolean).join(' '),l:Sx(rec.pl),w:Sx(rec.pw),h:Sx(rec.ph),ord:Sx(r.o),tk:Sx(r.t),date:D2(vd),ptype:PAL.type,fmt:PAL.fmt,plus:PAL.plus,area:Sx(rec.ps).replace('.',','),q:q?String(q):'',sq:'',np:'',pno:String((PAL.no[key]||0)+1)};
+$('#sheet').innerHTML=palHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
+function palHtml(){return shTop('Этикетка поддона')+'<div class="g sgrp" style="padding:12px 14px"><div class="fg">'
++pfl('sup','Поставщик',6)+pfl('cons','Грузополучатель',6)+pfl('desc','Описание продукции',6)
++pfl('l','Длина, мм',2,1)+pfl('w','Ширина, мм',2,1)+pfl('h','Высота, мм',2,1)
++pfl('ord','№ заказа',2)+pfl('tk','№ ТК',2)+pfl('date','Дата',2)
++pfl('ptype','Тип поддона',2)+pfl('fmt','Размер поддона',2)+pfl('plus','Размер пакета',2)
++pfl('area','Площадь изделия, м²',3,1)+pfl('q','Количество в пакете, шт',3,1)+pfl('sq','Площадь в пакете, м² (авто, если пусто)',6,1)
++pfl('np','Кол-во пакетов',3,1)+pfl('pno','№ пакета',3,1)
++'</div></div><div class="sbtn" style="margin-top:12px"><button class="btn" data-act="palview">Просмотр</button><button class="btn pri" data-act="palprint">Печать</button></div>'}
+const plr=(c1,c2,v,cls)=>'<div class="pl-r"><i>'+c1+'</i>'+(c2?'<i>'+c2+'</i>':'')+'<div class="v '+(cls||'')+'">'+v+'</div></div>';
+function palDoc(){const q=N(pf.q),a=N(String(pf.area).replace(',','.')),sq=pf.sq!==''?pf.sq:(q&&a?(q*a).toFixed(3).replace('.',','):'');
+return '<div class="pl"><div class="pl-top"></div><div class="pl-sym">'+PICS.map(p=>'<img src="'+p+'" alt="">').join('')+'<b>DO NOT DROP!<br>НЕ БРОСАТЬ!</b></div>'
++plr('SUPPLIER','ПОСТАВЩИК',E(pf.sup),'c sup')+plr('CONSIGNEE','ГРУЗОПОЛУЧАТЕЛЬ',E(pf.cons),'cons')+plr('PRODUCT DESCRIPTION','',E(pf.desc),'desc')
++'<div class="pl-r"><i>INTERNAL DIMENSIONS, mm</i><div class="dm"><b>'+E(pf.l)+'</b><b>*</b><b>'+E(pf.w)+'</b><b>*</b><b>'+E(pf.h)+'</b></div></div>'
++'<div class="pl-g pl-g2"><div class="pl-r"><i>НОМЕР ЗАКАЗА</i><div class="v sm">'+E(pf.ord)+'&nbsp;&nbsp;&nbsp;&nbsp;'+E(pf.tk)+'</div></div><div class="pl-r"><i>ДАТА ИЗГОТОВЛЕНИЯ</i><div class="v sm">'+E(pf.date)+'</div></div></div>'
++'<div class="pl-g pl-g3"><div class="pl-r"><i>TYPE PALLET</i><i>ТИП ПОДДОНА</i><div class="v sm">'+E(pf.ptype)+'</div></div><div class="pl-r"><i>FORMAT PALLET, mm</i><i>РАЗМЕР ПОДДОНА, мм</i><div class="v big c">'+E(pf.fmt)+'</div></div><div class="pl-r"><i>PALLET PLUSPRODUCT DIMENSIONS, mm</i><i>РАЗМЕР ТРАНСПОРТНОГО ПАКЕТА, мм</i><div class="v sm c">'+E(pf.plus)+'</div></div></div>'
++'<div class="pl-g pl-ga"><div class="pl-r"><i>AREA OF CARDBOARD PRODUCT, м2</i><i>ПЛОЩАДЬ ГОФРОПРОДУКЦИИ, м2</i><div class="v sm c b">'+E(pf.area)+'</div></div><div class="pl-r"><div class="v r">'+E(sq)+'</div></div></div>'
++'<div class="pl-g pl-g2e"><div class="pl-r"><i>QUANTITY OF PALLETS</i><i>КОЛИЧЕСТВО ТРАНСПОРТНЫХ ПАКЕТОВ</i><div class="v big c">'+E(pf.np)+'</div></div><div class="pl-r"><i>PALLET NO.</i><i>НОМЕР ТРАНСПОРТНОГО ПАКЕТА</i><div class="v big c">'+E(pf.pno)+'</div></div></div></div>'}
 /* Бланк участка */
 function doc(d){
 const C=SEC[d.sec],cols=[['n','Наименование'],['o','№ заказа'],['t','№ Тех карты'],['u','Ед. изм'],...C.c];
@@ -489,30 +524,33 @@ const all=()=>{rep();sm();iv();go($('#in'));go($('#sm'));go($('#iv'))};
 
 /* Экран «Отчет» */
 const names=()=>[...new Set(Object.values(DB).filter(d=>d.sec==sec).flatMap(d=>d.rows.map(r=>r.n)).filter(Boolean))].slice(0,60).map(n=>'<option value="'+E(n)+'">').join('');
-function edit(r,i){
+function manBody(r,i){
 const C=SEC[sec],lab=k=>{const c=C.c.find(x=>x[0]==k);return (c[2]?c[2]+' ':'')+c[1]};
 const fl=(k,l,sp,num)=>'<label class="s'+sp+'"><small>'+l+'</small><input '+(num?'inputmode="decimal" ':'autocomplete="off" ')+(k=='n'?'list="dr" ':'')+'data-i="'+i+'" data-k="'+k+'" value="'+E(r[k])+'"></label>';
 const un='<label class="s2"><small>Ед. изм</small><select class="u" data-i="'+i+'" data-k="u">'+U.map(u=>'<option'+(r.u==u?' selected':'')+'>'+u+'</option>').join('')+'</select></label>';
-return '<div class="g card"><div class="hd bnd"><b>Строка '+(i+1)+'</b><span class="hb"><button class="btn x" data-fold="1" aria-label="Свернуть">▴</button><button class="btn x" data-rm="'+i+'" aria-label="Удалить строку">✕</button></span></div><div class="fg">'+fl('n','Наименование',6)+fl('o','№ заказа',2)+fl('t','№ Тех карты',2)+un+C.L.map(w=>w.map(k=>fl(k,lab(k),w.length>1?3:6,1)).join('')).join('')+'</div><button class="btn pri big" style="margin:14px 0 0" data-done="1">Готово</button></div>'}
+return '<div class="fg">'+fl('n','Наименование',6)+fl('o','№ заказа',2)+fl('t','№ Тех карты',2)+un+C.L.map(w=>w.map(k=>fl(k,lab(k),w.length>1?3:6,1)).join('')).join('')+'</div><button class="btn pri big" style="margin:14px 0 0" data-done="1">Готово</button>'}
+function edit(r,i){return '<div class="g card"><div class="hd bnd"><b>Строка '+(i+1)+'</b><span class="hb"><button class="btn x" data-fold="1" aria-label="Свернуть">▴</button><button class="btn x" data-rm="'+i+'" aria-label="Удалить строку">✕</button></span></div>'+manBody(r,i)+'</div>'}
 const items=R=>{const o=[];R.forEach((r,i)=>{const L=o[o.length-1];if(r.g&&L&&R[L[0]].g==r.g)L.push(i);else o.push([i])});return o};
 const FL=(i,r,k,l,sp,num)=>'<label class="s'+sp+'"><small>'+l+'</small><input '+(num?'inputmode="decimal" ':'autocomplete="off" ')+'data-i="'+i+'" data-k="'+k+'" value="'+E(r[k])+'"></label>';
 const tkInfo=t=>{if(!String(t||'').trim())return'';if(!REG)return'Реестр не загружен';const x=findTK(t);return x?'✓ '+x.c+' · '+x.ty+' '+dims(x)+(x.st&&!/актуал/i.test(x.st)?' · '+x.st:''):'ТК не найдена в реестре'};
 const IC=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-const ICON={pen:IC('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),ok:IC('<path d="M5 12l5 5 9-10"/>'),del:IC('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/>'),dup:IC('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),to:IC('<path d="M5 12h14M13 6l6 6-6 6"/>'),grip:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>'};
+const ICON={prt:IC('<path d="M7 9V3h10v6M7 17H5v-7h14v7h-2M8 14h8v7H8z"/>'),pen:IC('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),ok:IC('<path d="M5 12l5 5 9-10"/>'),del:IC('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/>'),dup:IC('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),to:IC('<path d="M5 12h14M13 6l6 6-6 6"/>'),grip:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>'};
 const actB=(c,ic,t,at)=>'<button class="'+c+'" '+at+'>'+ICON[ic]+'<span>'+t+'</span></button>';
 /* Три оформления списка: cards (карточки), swipe (жесты), chips (чипы и крупные числа) */
 function rowH(o){const v=SET.ls||'cards',sw=v=='swipe',tg=o.tag||'div';
 return '<'+tg+' class="g li v-'+v+(o.cls?' '+o.cls:'')+'" data-ls="'+o.ls+'" data-di="'+o.di+'"'+(o.attrs||'')+'>'+(sw&&o.acts?'<div class="acts">'+o.acts+'</div>':'')
 +'<div class="lin">'+(o.lead&&(v!='chips'||o.chk)?o.lead:'')+'<span class="m"><b>'+o.title+'</b>'+(v=='chips'&&o.chips?'<span class="chps">'+o.chips.map(c=>'<span>'+c+'</span>').join('')+'</span>':'<small>'+o.sub+'</small>')+(o.sub2?'<small>'+o.sub2+'</small>':'')+(o.after||'')+'</span>'
 +'<span class="a"><b>'+o.val+'</b><small>'+o.unit+'</small></span>'+(!sw&&o.btns?o.btns:'')+(sw?'<i class="grip">'+ICON.grip+'</i>':'')+'</div></'+tg+'>'}
+const palA=i=>sec=='perebor'?actB('','prt','Печать','data-pal="'+i+'"'):'';
+const palB=i=>sec=='perebor'?'<button class="pen2" data-pal="'+i+'" aria-label="Печать этикетки">'+ICON.prt+'</button>':'';
 function sumr(r,i,n){const v=N(r[SEC[sec].o]),k=n||i+1,nm=E(r.n)||'Без названия';
-return rowH({ls:'rep',di:k-1,attrs:' data-ed="'+i+'"',lead:'<span class="lead">'+k+'</span>',title:nm,sub:'Заказ № '+(E(r.o)||'—')+' · ТК № '+(E(r.t)||'—'),chips:['Заказ '+(E(r.o)||'—'),'ТК '+(E(r.t)||'—')],val:v?F(v):'—',unit:E(r.u||'шт'),acts:actB('ok2','dup','Копия','data-dupi="'+(k-1)+'"')+actB('dng','del','Убрать','data-rmi="'+(k-1)+'"')})}
+return rowH({ls:'rep',di:k-1,attrs:' data-ed="'+i+'"',lead:'<span class="lead">'+k+'</span>',title:nm,sub:'Заказ № '+(E(r.o)||'—')+' · ТК № '+(E(r.t)||'—'),chips:['Заказ '+(E(r.o)||'—'),'ТК '+(E(r.t)||'—')],val:v?F(v):'—',unit:E(r.u||'шт'),btns:palB(k-1),acts:palA(k-1)+actB('ok2','dup','Копия','data-dupi="'+(k-1)+'"')+actB('dng','del','Убрать','data-rmi="'+(k-1)+'"')})}
 function gsum(ix,n){const R=cur().rows,C=SEC[sec],p=ix.map(i=>R[i]).find(r=>r.kind=='pr'||r.kind=='pr1')||R[ix[0]],v=N(p[p.kind=='pr'?C.cnt:C.o]);
-return rowH({ls:'rep',di:n-1,attrs:' data-ed="'+ix[0]+'"',lead:'<span class="lead">'+n+'</span>',title:E(p.n),sub:'Заказ № '+(E(p.o)||'—')+' · ТК № '+(E(p.t)||'—'),chips:['Заказ '+(E(p.o)||'—'),'ТК '+(E(p.t)||'—')],val:v?F(v):'—',unit:'шт',acts:actB('ok2','dup','Копия','data-dupi="'+(n-1)+'"')+actB('dng','del','Убрать','data-rmi="'+(n-1)+'"')})}
+return rowH({ls:'rep',di:n-1,attrs:' data-ed="'+ix[0]+'"',lead:'<span class="lead">'+n+'</span>',title:E(p.n),sub:'Заказ № '+(E(p.o)||'—')+' · ТК № '+(E(p.t)||'—'),chips:['Заказ '+(E(p.o)||'—'),'ТК '+(E(p.t)||'—')],val:v?F(v):'—',unit:'шт',btns:palB(n-1),acts:palA(n-1)+actB('ok2','dup','Копия','data-dupi="'+(n-1)+'"')+actB('dng','del','Убрать','data-rmi="'+(n-1)+'"')})}
 
-function newc(r,i){return '<div class="g card"><div class="hd bnd"><b>Новый заказ</b><button class="btn x" data-rmg="'+i+'" aria-label="Отмена">✕</button></div>'
-+'<div class="sgm" style="--n:2;--i:0;margin-bottom:12px"><i class="th"></i><button class="on" data-nm="tk">По ТК</button><button data-nm="man">Вручную</button></div>'
-+'<div class="fg">'+FL(i,r,'o','№ заказа',3)+FL(i,r,'t','№ Тех карты',3)+'</div><p class="tkst" id="tkst">'+E(tkInfo(r.t))+'</p><button class="btn pri big" style="margin:0" data-act="fill">Заполнить</button></div>'}
+function newc(r,i){const m=r.nm=='man';
+return '<div class="g card"><div class="hd bnd"><b>Новый заказ</b><div class="sgm" style="--n:2;--i:'+(m?1:0)+'"><i class="th"></i><button data-nm="tk"'+(m?'':' class="on"')+'>По ТК</button><button data-nm="man"'+(m?' class="on"':'')+'>Вручную</button></div><button class="btn x" data-rmg="'+i+'" aria-label="Отмена">✕</button></div>'
++(m?manBody(r,i):'<div class="fg">'+FL(i,r,'o','№ заказа',3)+FL(i,r,'t','№ Тех карты',3)+'</div><p class="tkst" id="tkst">'+E(tkInfo(r.t))+'</p><button class="btn pri big" style="margin:0" data-act="fill">Заполнить</button>')+'</div>'}
 const stp=(i,r)=>'<div class="stprow"><span>С одного листа, шт</span><div class="stp"><button class="btn x" data-pls="'+i+'" data-d="-1" aria-label="Меньше">−</button><input inputmode="numeric" autocomplete="off" data-plin="'+i+'" value="'+(r._pl||1)+'"><button class="btn x" data-pls="'+i+'" data-d="1" aria-label="Больше">+</button></div></div>';
 function setPl(i,v){const R=cur().rows,r=R[i];if(!r)return;v=Math.max(1,Math.min(99,Math.round(v)||1));r._pl=v;r._as=1;const gi=R.findIndex(x=>x.g==r.g&&x.kind=='gl');if(gi>=0)calcG(gi);const e=document.querySelector('input[data-plin="'+i+'"]');if(e&&document.activeElement!==e)e.value=v;upd()}
 function gedit(ix){const R=cur().rows,C=SEC[sec],r0=R[ix[0]],I=r0._i||{};
@@ -530,11 +568,11 @@ $('#in').innerHTML=h+'<datalist id="dr">'+names()+'</datalist>';
 if(pi>=0){const k=items(R).findIndex(x=>x[0]==pi),e=$('#in').children[k+2+(tc?1:0)];if(k>=0&&e)e.classList.add('pop');pi=-1}
 if(fx&&ed>=0&&SET.focus!==false){fx=false;const e=$('#in input[data-k="n"]')||$('#in input[data-k="o"]');if(e)e.focus()}
 upd()}
-function pages(){if(dk=='sum')return '<div class="bsh p">'+sumDoc(vd)+'</div>';if(dk=='inv')return '<div class="bsh">'+invDoc(vd)+'</div>';
+function pages(){if(dk=='pal'&&pf)return '<div class="bsh p pw">'+palDoc()+'</div>';if(dk=='sum')return '<div class="bsh p">'+sumDoc(vd)+'</div>';if(dk=='inv')return '<div class="bsh">'+invDoc(vd)+'</div>';
 const ds=Object.keys(SEC).map(k=>DB[K(k,vd)]).filter(x=>x&&x.rows.some(ne));
 return ds.length?ds.map(x=>'<div class="bsh">'+doc(x)+'</div>').join(''):'<div class="bsh"><p class="ti">Нет данных за '+DL(vd)+'</p></div>'}
-function upd(){persist();const e=$('#doc');e.className=dk=='sum'?'p':'';e.innerHTML=pages();lay()}
-function closeEd(){const R=cur().rows;if(ed>=0&&R[ed]&&!ne(R[ed]))R.splice(ed,1);ed=-1}
+function upd(){persist();const e=$('#doc');e.className=dk=='sum'||dk=='pal'?'p':'';e.innerHTML=pages();lay()}
+function closeEd(){const R=cur().rows,r=R[ed];if(r&&r.kind=='new'&&r.nm=='man'&&Object.keys(r).some(k=>!['u','g','kind','nm'].includes(k)&&r[k])){delete r.g;delete r.kind;delete r.nm}if(ed>=0&&R[ed]&&!ne(R[ed]))R.splice(ed,1);ed=-1}
 
 /* Экран «Итог дня» */
 function sm(){
@@ -550,7 +588,7 @@ upd()}
 
 /* Масштаб документа: по ширине экрана; щипок и двойное касание */
 let z=0,pin=null,tapT=0,t0=null;
-const pz=$('#pz'),W=()=>dk=='sum'?794:1123,fitZ=()=>Math.min(1,(pz.clientWidth-2)/W())||.3;
+const pz=$('#pz'),W=()=>dk=='sum'||dk=='pal'?794:1123,fitZ=()=>Math.min(1,(pz.clientWidth-2)/W())||.3;
 function lay(){const v=z||fitZ(),d=$('#doc');$('#pz').classList.toggle('zoomed',!!z);d.style.transform='scale('+v+')';$('#wr').style.width=W()*v+'px';$('#wr').style.height=d.offsetHeight*v+'px'}
 function setZ(v,cx,cy){const f=fitZ(),o=z||f;v=Math.max(f,Math.min(2.5,v));const k=v/o,sl=(pz.scrollLeft+cx)*k-cx,st=(pz.scrollTop+cy)*k-cy;z=v<=f+.01?0:v;lay();pz.scrollLeft=sl;pz.scrollTop=st}
 const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
@@ -563,7 +601,7 @@ window.addEventListener('resize',lay);
 /* Вкладки и история */
 let tb='in';
 const hdrResp=()=>{const e=$('#rsn');if(e)e.textContent=RESP.def||'не выбран'};
-function vis(){const so=tb=='in';$('.sel').style.display=so?'':'none';const tt=$('#ttl');tt.style.display=so?'none':'block';$('#ttlt').textContent=tb=='dv'?'Документ':TT[tb]||'';hdrResp();document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('on',b.dataset.kind==dk));$('#dkseg').style.setProperty('--i',['sec','sum','inv'].indexOf(dk))}
+function vis(){const so=tb=='in';$('.sel').style.display=so?'':'none';const tt=$('#ttl');tt.style.display=so?'none':'block';$('#ttlt').textContent=tb=='dv'?'Документ':TT[tb]||'';hdrResp();document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('on',b.dataset.kind==dk));$('#dkseg').style.setProperty('--i',Math.max(0,['sec','sum','inv'].indexOf(dk)));$('#dkseg').style.display=dk=='pal'?'none':'';$('#palbar').style.display=dk=='pal'?'':'none'}
 const TABS=['in','sm','iv','dv','hs'];
 function go(el){el.classList.remove('stg');void el.offsetWidth;[...el.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,9)));el.classList.add('stg');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('stg'),900)}
 function tab(t){closeRow();const dx=TABS.indexOf(t)>=TABS.indexOf(tb)?1:-1,el=$('#'+t);el.style.setProperty('--dx',dx*16+'px');tb=t;TABS.forEach(x=>$('#'+x).classList.toggle('on',x==t));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));$('#nav').style.setProperty('--i',TABS.indexOf(t));if(t=='in')rep();if(t=='hs')hist();if(t=='sm')sm();if(t=='iv'){iv();if(GF&&(!GFD||Date.now()-GFD.t>18e4))gfLoad()}if(t=='dv'){z=0;upd()}else go(el);vis();scrollTo(0,0);$('#top').classList.remove('hide')}
@@ -578,7 +616,7 @@ $('#sec').innerHTML=Object.keys(SEC).map(k=>'<option value="'+k+'">'+SEC[k].l+'<
 $('#sec').value=sec;
 $('#sec').addEventListener('change',e=>{closeEd();sec=e.target.value;z=0;rep();go($('#in'))});
 const sd=()=>{const s=SUMD[vd]=SUMD[vd]||{};s.ov=s.ov||{};s.dt=s.dt||{};return s};
-document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.plin!=null){setPl(+d.plin,N(t.value));return}if(t.id=='evq'&&ev){ev.fact=t.value;return}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.pf!=null&&pf){pf[d.pf]=t.value;return}if(d.plin!=null){setPl(+d.plin,N(t.value));return}if(t.id=='evq'&&ev){ev.fact=t.value;return}
 if(d.i!=null){const r=cur().rows[d.i],C=SEC[sec];r[d.k]=t.value;
 if(r.kind=='gl'&&C.area&&d.k==C.area)r._am=0;if(r.kind=='pr'&&d.k==C.cnt)r._as=0;
 if(r.kind=='gl'&&d.k==C.cnt)calcG(+d.i);
@@ -598,6 +636,7 @@ else if(d.i!=null){cur().rows[d.i][d.k]=t.value;upd()}});
 document.addEventListener('click',e=>{const t=e.target;if(t.id=='ov'){stClose();return}if(t.id=='dp'&&t.showPicker){try{t.showPicker()}catch(x){}return}
 if(openEl&&!t.closest('.acts')){const was=openEl.contains(t);closeRow();if(was)return}
 const b=t.closest('button,.li[data-ed]');if(!b)return;const d=b.dataset,R=cur().rows;vib(6);
+if(d.pal!=null){palOpen(+d.pal);return}
 if(d.pls!=null){const r=R[+d.pls];if(r)setPl(+d.pls,(r._pl||1)+ +d.d);return}
 if(d.eiv){const x=invList(vd).items.find(y=>y.sk==d.eiv);if(!x)return;ev={sk:x.sk,x,fact:String(x.fact),col:wbCol(x),cel:x.cel||1,cv:N(x.cv)||0};$('#sheet').innerHTML=evHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo');return}
 if(d.ev&&ev){ev[d.ev]=d.ev=='col'?d.v:+d.v;const g=b.closest('.sgm'),bs=[...g.querySelectorAll('button')];bs.forEach(z=>z.classList.toggle('on',z===b));g.style.setProperty('--i',bs.indexOf(b));$('#evn').textContent=evName();return}
@@ -618,7 +657,7 @@ else if(d.act=='bkimp')$('#bkf').click()
 else if(d.act=='rstall'){if(b.dataset.sure){KEYS.concat(['gfd','reg','theme','sec','regurl']).forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});location.reload()}else{b.dataset.sure=1;b.textContent='Точно сбросить?'}}
 else if(d.act=='start'||d.addg){closeEd();R.push({g:'g'+Date.now().toString(36),kind:'new',u:'шт'});ed=pi=R.length-1;fx=true;rep()}
 else if(d.act=='fill'){const r=R[ed];if(!r||r.kind!='new')return;if(!String(r.o||'').trim()){say('Введите номер заказа');return}const x=findTK(r.t);if(!x){say('ТК не найдена в реестре');return}const rows=build(sec,String(r.o).trim(),String(r.t).trim(),x,r.g);R.splice(ed,1,...rows);pi=ed;rep()}
-else if(d.nm){if(d.nm=='man'){const r=R[ed];if(r){delete r.g;delete r.kind}rep()}}
+else if(d.nm){const r=R[ed];if(r&&r.kind=='new'&&(r.nm||'tk')!=d.nm){const g=b.closest('.sgm');if(g){g.style.setProperty('--i',d.nm=='man'?1:0);[...g.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b))}r.nm=d.nm;setTimeout(()=>{fx=true;rep()},180)}}
 else if(d.fold){closeEd();rep()}
 else if(d.act=='manual'){const r=R[ed];if(r){delete r.g;delete r.kind}rep()}
 else if(d.rmg!=null){const c=b.closest('.card'),g=R[+d.rmg].g;if(c)c.classList.add('out');setTimeout(()=>{for(let j=R.length-1;j>=0;j--)if(R[j].g==g)R.splice(j,1);ed=-1;rep()},170)}
@@ -642,6 +681,7 @@ else if(d.dupi!=null){const its=items(R),ix=its[+d.dupi];if(!ix)return;const er=
 else if(d.rmi!=null){const its=items(R),ix=its[+d.rmi];if(!ix)return;const er=R[ed],del=new Set(ix.map(i=>R[i]));for(let j=R.length-1;j>=0;j--)if(del.has(R[j]))R.splice(j,1);ed=er&&!del.has(er)?R.indexOf(er):-1;rep()}
 else if(d.act=='evsave'&&ev){INV.ed[ev.sk]={fact:ev.fact,col:ev.col,cel:ev.cel,cv:ev.cv};persist();stClose();iv();upd()}
 else if(d.act=='evreset'&&ev){delete INV.ed[ev.sk];persist();stClose();iv();upd()}
+else if(d.act=='palview'||d.act=='palprint'){const pr=d.act=='palprint';PAL.sup=pf.sup;PAL.type=pf.ptype;PAL.fmt=pf.fmt;PAL.plus=pf.plus;PAL.no[pf.key]=N(pf.pno);persist();dk='pal';z=0;stClose();tab('dv');if(pr)setTimeout(()=>{prePrint();window.print()},500)}
 else if(d.act=='tkt'){tkOpen=!tkIsOpen();rep()}
 else if(d.tk){const t=TASKS.find(y=>y.k==d.tk);if(!t)return;closeEd();
 let i=R.findIndex(r=>r.g&&Sx(r.o)==Sx(t.order)&&Sx(r.t)==Sx(t.tech)&&r.kind!='new');
@@ -727,7 +767,7 @@ document.addEventListener('touchend',sEnd,{passive:true});document.addEventListe
 /* Верхняя панель прячется при прокрутке вниз */
 let ly=0;addEventListener('scroll',()=>{const y=scrollY,dy=y-ly;if(Math.abs(dy)<6)return;$('#top').classList.toggle('hide',tb!='dv'&&dy>0&&y>90);ly=y},{passive:true});
 /* Печать: любой документ масштабируется, чтобы поместиться на одном листе A4 с полями 8 мм */
-function prePrint(){const port=dk=='sum',pg=[...document.querySelectorAll('#doc .bsh')];$('#pg').textContent='@page{size:A4 '+(port?'portrait':'landscape')+';margin:8mm}';
+function prePrint(){const port=dk=='sum'||dk=='pal',pg=[...document.querySelectorAll('#doc .bsh')];$('#pg').textContent='@page{size:A4 '+(port?'portrait':'landscape')+';margin:8mm}';
 pg.forEach(p=>p.style.minHeight='0');const W=port?794:1123,H=Math.max(0,...pg.map(p=>p.offsetHeight))||(port?1123:794);pg.forEach(p=>p.style.minHeight='');
 const mm=96/25.4,s=SET.fit===false?1:Math.min(1,((port?210:297)-16)*mm/W,((port?297:210)-16)*mm/H);document.documentElement.style.setProperty('--ps',s.toFixed(4))}
 window.addEventListener('beforeprint',prePrint);

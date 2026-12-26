@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Сменные отчёты</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eceef0">
+<meta name="theme-color" content="#111113">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Отчёты">
@@ -460,9 +460,67 @@ html.mouse :is(.hh,.hsrow,.tiles .tile,.btn:not(:disabled),.harr:not(:disabled),
 @keyframes qupop{from{opacity:.35;transform:translateY(10px)}}
 :root[data-anim="off"] .quc.pop{animation:none}
 @media (prefers-reduced-motion:reduce){.quc.pop{animation:none}}
+/* ---------- нижний бар: скругление повторяет активную кнопку (18px + отступ 4px) ---------- */
+.dock nav{border-radius:22px}
+nav button{border-radius:18px}
+/* ---------- активный заказ: значки и «Сохранить» в один ряд ---------- */
+.qum{align-items:stretch}
+.qum .qui{flex:none;width:44px;min-height:52px;padding:0;display:grid;place-items:center;border:1px solid var(--edge);border-radius:14px;background:var(--fld);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.qum .qui svg{width:21px;height:21px}
+.qum .qui.del{color:var(--red)}.qum .qui.del.sure{background:var(--red);border-color:var(--red);color:#fff}
+.qum .btn.qusv{flex:1;min-width:0;width:auto;margin:0;padding:0 4px;min-height:52px;font-size:16px;font-weight:700}
+@media (max-width:359px){.qum{gap:5px}.qum .qui{width:38px}.qum .btn.qusv{font-size:15px}}
+/* ---------- «Задания»: выбор нескольких ---------- */
+.selc{display:none}
+.selmode .selc{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent);box-sizing:border-box}
+.selmode .li.sel .selc{background:var(--acc);border-color:var(--acc)}
+.selmode .li.sel .selc::after{content:"";width:5px;height:10px;border:solid #14161a;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.selmode .li .acts,.selmode .li .tkb,.selmode .li .grip,.selmode .hint{display:none!important}
+.selmode .li .lin{transform:none!important}
+.winb .selmode .li.tkr.sel,.winb .selmode .li.tkr.sel .lin{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.winb .selmode .li.tkr.sel{border-color:var(--acc)}
+.selbar{display:flex;gap:8px;box-sizing:border-box;width:100%;max-width:620px;margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.selbar[hidden]{display:none}
+.selbar .btn{flex:1;min-width:0;min-height:50px;padding:0 6px;white-space:nowrap;font-size:15px}
+.selbar #selall{flex:.7}
+@media screen and (min-width:700px){.selbar{max-width:720px}}
+.li.tkr:not(.v-swipe) .grip{width:16px;margin:0 -8px 0 -6px}
+.li.tkr:not(.v-swipe) .lin{gap:8px}
+/* ---------- заставка ---------- */
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#111113;transition:opacity .3s ease,visibility .3s}
+#splash svg{width:min(61vw,240px);height:auto;overflow:visible;transition:transform .3s ease}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+#splash.out svg{transform:scale(1.14)}
+.sp-bar{transform-origin:0 388px;animation:spBar .6s cubic-bezier(.3,.7,.3,1) both}
+.sp-b1{animation-delay:.1s}.sp-b2{animation-delay:.18s}.sp-b3{animation-delay:.26s}
+.sp-pie{transform-origin:584px 335px;animation:spSpin .8s .2s cubic-bezier(.6,0,.2,1) both}
+.sp-ln{transform-origin:509px 0;animation:spLine .55s ease-in-out both}
+.sp-l1{animation-delay:.3s}.sp-l2{animation-delay:.38s}.sp-l3{animation-delay:.46s}
+.sp-box{animation:spHop .7s .22s ease-out both}
+.sp-check{stroke-dasharray:100 200;animation:spDraw .45s .75s cubic-bezier(.4,0,.2,1)}
+.sp-sheet{animation:spDeal .5s ease-out both}
+.sp-s4{animation-delay:.35s}.sp-s3{animation-delay:.42s}.sp-s2{animation-delay:.49s}.sp-s1{animation-delay:.56s}.sp-s0{animation-delay:.63s}
+.sp-broom{transform-origin:821px 431px;animation:spSweep 1.05s .25s ease-in-out both}
+.sp-star{animation:spTwinkle .7s ease-in-out both}
+.sp-t1{transform-origin:851px 555px;animation-delay:.5s}.sp-t2{transform-origin:876px 628px;animation-delay:.72s}
+@keyframes spBar{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.15)}75%{transform:scaleY(1.18)}}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+@keyframes spLine{0%,100%{transform:scaleX(1)}40%{transform:scaleX(.2)}}
+@keyframes spHop{0%,55%,100%{transform:translateY(0)}30%{transform:translateY(-38px)}76%{transform:translateY(-12px)}}
+@keyframes spDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes spDeal{0%,100%{transform:translateY(0)}45%{transform:translateY(-26px)}}
+@keyframes spSweep{0%,100%{transform:rotate(0)}25%{transform:rotate(15deg)}52%{transform:rotate(-13deg)}78%{transform:rotate(8deg)}}
+@keyframes spTwinkle{0%{transform:scale(1) rotate(0)}35%{transform:scale(0) rotate(0)}70%{transform:scale(1.5) rotate(90deg)}100%{transform:scale(1) rotate(90deg)}}
+#splash.calm *{animation:none!important}
+@media print{#splash{display:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><g class="sp-doc"><path fill="#fbf0e0" d="M296 212H650L721 283V610H272V236Q272 212 296 212Z"/><path fill="#f7941f" d="M650 212L721 283H665Q650 283 650 268Z"/><rect class="sp-bar sp-b1" x="327" y="327" width="35" height="61" rx="4" fill="#f5921e"/><rect class="sp-bar sp-b2" x="383" y="297" width="35" height="91" rx="4" fill="#f5921e"/><rect class="sp-bar sp-b3" x="437" y="263" width="35" height="125" rx="4" fill="#f5921e"/><g class="sp-pie"><path fill="#f5921e" d="M584 335V265A70 70 0 1 0 654 335Z"/><path fill="#111113" d="M591 328V265Q650 270 654 328Z"/></g><rect class="sp-ln sp-l1" x="509" y="432" width="176" height="19" rx="9.5" fill="#17171a"/><rect class="sp-ln sp-l2" x="509" y="472" width="176" height="19" rx="9.5" fill="#17171a"/><rect class="sp-ln sp-l3" x="509" y="511" width="131" height="19" rx="9.5" fill="#17171a"/></g><g class="sp-box"><path fill="#111113" stroke="#111113" stroke-width="24" stroke-linejoin="round" d="M127 464L310 422L468 475L468 644L248 742L127 678Z"/><path fill="#f6992a" d="M127 464L248 518L248 742L127 678Z"/><path fill="#f89526" d="M248 518L468 475L468 644L248 742Z"/><path fill="#fda62f" d="M127 464L310 422L468 475L248 518Z"/><path fill="#c26a14" d="M132 470L143 475L143 682L132 677Z"/><path fill="#c26a14" d="M152 479L163 484L163 693L152 687Z"/><path fill="#c26a14" d="M172 488L183 493L183 704L172 698Z"/><path fill="#c26a14" d="M192 497L203 502L203 714L192 708Z"/><path fill="#c26a14" d="M212 506L223 511L223 725L212 719Z"/><path fill="#c26a14" d="M233 515L244 520L244 736L233 730Z"/><path fill="#c66e14" d="M218 443L260 433L391 487L337 498Z"/><path fill="#c46b13" d="M337 498L391 487L391 532L338 542Z"/><path class="sp-check" d="M312 610L350 648L423 566" pathLength="100" fill="none" stroke="#111113" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/></g><g class="sp-stack"><path fill="#111113" stroke="#111113" stroke-width="22" stroke-linejoin="round" d="M360 691L518 640L649 678L649 762L494 813L360 775Z"/><path fill="#f8982a" class="sp-sheet sp-s4" d="M360 763L494 801L649 750L649 762L494 813L360 775Z"/><path fill="#f8982a" class="sp-sheet sp-s3" d="M360 742L494 780L649 729L649 741L494 792L360 754Z"/><path fill="#f8982a" class="sp-sheet sp-s2" d="M360 721L494 759L649 708L649 720L494 771L360 733Z"/><path fill="#f8982a" class="sp-sheet sp-s1" d="M360 700L494 738L649 687L649 699L494 750L360 712Z"/><path fill="#fda62f" class="sp-sheet sp-s0" d="M360 691L518 640L649 678L494 729Z"/></g><g class="sp-broom"><path fill="#111113" stroke="#111113" stroke-width="24" stroke-linejoin="round" d="M675 576Q682 546 712 547L733 552L772 563L813 590L808 626L800 640L809 704L776 704L737 697L700 680L664 667L629 643L672 590Z"/><path d="M821 431L752 548" stroke="#f8982a" stroke-width="43" stroke-linecap="round" fill="none"/><path fill="#f8982a" d="M675 576Q682 546 712 547L733 552L748 540L772 563L803 579Q816 588 813 603L808 624Q805 632 797 628L679 584Q673 582 675 576Z"/><path fill="#fbf0e0" d="M672 593L693 602L653 659L629 643Z"/><path fill="#fbf0e0" d="M698 605L722 614L688 677L664 667Z"/><path fill="#fbf0e0" d="M727 616L750 624L728 690L700 680Z"/><path fill="#fbf0e0" d="M754 626L777 633L767 700L737 697Z"/><path fill="#fbf0e0" d="M782 635L800 640L809 704L776 704Z"/></g><path class="sp-star sp-t1" fill="#fbf0e0" d="M851 521Q857.8 548.2 885 555Q857.8 561.8 851 589Q844.2 561.8 817 555Q844.2 548.2 851 521Z"/><path class="sp-star sp-t2" fill="#fbf0e0" d="M876 605Q880.6 623.4 899 628Q880.6 632.6 876 651Q871.4 632.6 853 628Q871.4 623.4 876 605Z"/></svg></div>
+<script>(()=>{const s=document.getElementById('splash');let o={};try{o=JSON.parse(localStorage.getItem('set2'))||{}}catch(e){}
+const calm=o.anim===false||matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm)s.classList.add('calm');
+const off=()=>{if(s.classList.contains('out'))return;s.classList.add('out');setTimeout(()=>{s.remove();dispatchEvent(new Event('splashend'))},320)};
+s.addEventListener('click',off);setTimeout(off,calm?350:1550)})()</script>
 <div class="top" id="top"><div class="g tbar"><div class="tl"><div class="sel"><small>Участок</small><select id="sec" aria-label="Участок"></select></div><div class="sel" id="hselbox" style="display:none"><small>Участок</small><select id="hsel" aria-label="Участок в истории"></select></div><div class="ttl" id="ttl"><small>Раздел</small><b id="ttlt"></b></div></div><button class="rs" data-act="rsopen" aria-label="Ответственный"><span class="av" id="rsav">+</span><span id="rsn">Ответственный</span></button><button class="gear" data-act="stopen" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button></div></div>
 <section id="in"></section>
 <section id="sm"></section>
@@ -470,7 +528,7 @@ html.mouse :is(.hh,.hsrow,.tiles .tile,.btn:not(:disabled),.harr:not(:disabled),
 <section id="hs"></section>
 <div class="dock"><nav id="nav" class="g"><i></i><button data-tab="in" aria-label="Отчёт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9-9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg></button><button data-tab="sm" aria-label="Итог дня"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="6" height="8" rx="1"/><rect x="9" y="8" width="6" height="12" rx="1"/><rect x="15" y="4" width="6" height="16" rx="1"/></svg></button><button data-tab="dv" aria-label="Документ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/></svg></button><button data-tab="hs" aria-label="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4M3 4v4h4"/></svg></button></nav></div>
 <div class="wsh" id="wsh"></div>
-<div class="win" id="win" role="dialog" aria-modal="true"><div class="winc" id="winc"><div class="winh"><button data-act="winx" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><span><b id="wint"></b><small id="wins"></small></span></div><div class="winq" id="winqw"><input id="winq" type="search" placeholder="Поиск: заказ, ТК, заказчик" aria-label="Поиск" autocomplete="off" enterkeyhint="search"></div><div class="winb" id="winb"><div id="tkw"></div><section id="iv"></section></div></div></div>
+<div class="win" id="win" role="dialog" aria-modal="true"><div class="winc" id="winc"><div class="winh"><button data-act="winx" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><span><b id="wint"></b><small id="wins"></small></span></div><div class="winq" id="winqw"><input id="winq" type="search" placeholder="Поиск: заказ, ТК, заказчик" aria-label="Поиск" autocomplete="off" enterkeyhint="search"></div><div class="winb" id="winb"><div id="tkw"></div><section id="iv"></section></div><div class="selbar" id="selbar" hidden><button class="btn" id="selall" data-act="selall">Все</button><button class="btn pri" id="seladd" data-act="seladd">В отчёт</button><button class="btn del" id="seldel" data-act="seldel">Удалить</button></div></div></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="kpd" id="kpd" hidden></div>
 <div id="ts"></div>
@@ -525,7 +583,8 @@ if(!SET.v17){SET.view='steps';SET.v17=1;saveSet()}
 const vib=ms=>{if(SET.haptic!==false&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
 function applyTheme(){const r=document.documentElement,t=SET.mode=='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):SET.mode;
 r.setAttribute('data-theme',t);r.setAttribute('data-style',SET.style);r.setAttribute('data-dens',SET.dens);r.classList.toggle('noanim',SET.anim===false);
-const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--bg').trim()}
+const m=$('meta[name=theme-color]');if(m)m.content=document.getElementById('splash')?'#111113':getComputedStyle(r).getPropertyValue('--bg').trim()}
+addEventListener('splashend',()=>applyTheme());
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(SET.mode=='auto')applyTheme()});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});
 const TT={in:'Отчет',sm:'Итог дня',iv:'Накладная',hs:'История'};
@@ -543,7 +602,7 @@ return shTop('Настройки')
 +stFull('Невыданные листы в накладной',stSeg('lb',[[1,'1 день'],[3,'3 дня'],[7,'7 дней'],[30,'30 дней']]))
 +stFull('Резервная копия','<div class="sbtn"><button class="btn" data-act="bkdl">Сохранить файл</button><button class="btn" data-act="bkimp">Загрузить</button></div>')+'</div>'
 +'<h4>Печать</h4><div class="g sgrp">'+stTgl('fit','Вписывать в лист')+'</div>'
-+'<h4>Приложение</h4><div class="g sgrp">'+stRow('Обучение','','<button class="btn x" data-act="tour">Показать</button>')+(DIP?stRow('Установить на телефон','','<button class="btn x" data-act="pwa">Установить</button>'):'')+stRow('Версия','','<span class="mut">v17</span>')+stRow('Сбросить все данные','','<button class="btn x del" data-act="rstall">Сбросить</button>')+'</div>'}
++'<h4>Приложение</h4><div class="g sgrp">'+stRow('Обучение','','<button class="btn x" data-act="tour">Показать</button>')+(DIP?stRow('Установить на телефон','','<button class="btn x" data-act="pwa">Установить</button>'):'')+stRow('Версия','','<span class="mut">v18</span>')+stRow('Сбросить все данные','','<button class="btn x del" data-act="rstall">Сбросить</button>')+'</div>'}
 let shBack=null;
 const stOpen=()=>{$('#sheet').dataset.k='set';$('#sheet').innerHTML=stHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')};
 const stClose=()=>{if(shBack!=null){const y=shBack;shBack=null;stOpen();$('#sheet').scrollTop=y;return}$('#ov').classList.remove('on');document.documentElement.classList.remove('ovo')};
@@ -701,6 +760,35 @@ const rsOf=v=>v!=null?v:RESP.def;
 const rsRefresh=()=>{rep();iv();upd()};
 
 
+/* ---------- «Задания»: долгое нажатие — выбор нескольких ---------- */
+let SEL=null,selSwallow=false;
+function selStart(k){if(win!='tk'||!k)return;closeRow();if(!SEL)SEL=new Set();SEL.add(k);vib(20);selApply();syncHist()}
+function selToggle(k){if(!SEL)return;if(!SEL.delete(k))SEL.add(k);if(!SEL.size){selOff();return}selApply()}
+function selOff(){if(!SEL)return;SEL=null;selApply()}
+const selRows=()=>[...document.querySelectorAll('#tkw .li[data-tsel]')];
+function selApply(){const on=!!SEL&&win=='tk',box=$('#tkw'),bar=$('#selbar');
+box.classList.toggle('selmode',on);bar.hidden=!on;
+selRows().forEach(e=>{const s=on&&SEL.has(e.dataset.tsel);e.classList.toggle('sel',s);if(on)e.setAttribute('aria-selected',s);else e.removeAttribute('aria-selected')});
+if(!on){if(win=='tk'){$('#wint').textContent='Задания';const L=tasksFor(),op=L.filter(x=>!x.i.done).length,dn=L.length-op;$('#wins').textContent=(L.length?op+' в работе'+(dn?' · выполнено '+dn:'')+' · ':'')+SEC[sec].l}return}
+const n=SEL.size,all=selRows().filter(e=>!e.hidden);
+$('#wint').textContent='Выбрано: '+n;$('#wins').textContent='Нажимайте, чтобы отметить ещё';
+$('#selall').textContent=all.length&&all.every(e=>SEL.has(e.dataset.tsel))?'Снять всё':'Все';
+$('#seladd').textContent='В отчёт ('+n+')';const d=$('#seldel');delete d.dataset.sure;d.textContent='Удалить ('+n+')'}
+function selAll(){const L=selRows().filter(e=>!e.hidden).map(e=>e.dataset.tsel);
+if(L.length&&L.every(k=>SEL.has(k))){selOff();return}L.forEach(k=>SEL.add(k));selApply()}
+function selAdd(){const list=TASKS.filter(t=>SEL&&SEL.has(t.k));if(!list.length)return;
+if(!REG){say('Сначала добавьте реестр ТК');regOpen();return}
+closeEd();const R=cur().rows,heads=[],miss=[];let added=0;
+list.forEach((t,n)=>{let i=R.findIndex(r=>r.g&&Sx(r.o)==Sx(t.order)&&Sx(r.t)==Sx(t.tech)&&r.kind!='new');
+if(i<0){const x=findTK(t.tech);if(!x){miss.push(t.order);return}const g='g'+Date.now().toString(36)+n;R.push(...build(sec,Sx(t.order),Sx(t.tech),x,g));i=R.findIndex(r=>r.g==g);added++}
+else{const g=R[i].g;i=R.findIndex(r=>r.g==g)}
+heads.push(R[i])});
+if(!heads.length){say('ТК нет в реестре — добавьте такие задания по одному');return}
+const first=heads.find(r=>!r._ok)||heads[0];SEL=null;selApply();persist();takeTask(first);
+say((added?'Добавлено в отчёт: '+added:'Эти заказы уже в отчёте')+(miss.length?' · без ТК в реестре: '+miss.length:''))}
+function selDel(b){if(!SEL)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить?';return}
+const n=SEL.size;TASKS=TASKS.filter(t=>!SEL.has(t.k));SEL=null;selApply();persist();rep();say('Удалено заданий: '+n)}
+
 /* Задания второй линии: появляются из накладной на перемещение (листы с первой линии → короба по ТК) */
 const destSec={viking:'Викинг',flat:'АПВЛ'};
 const tq=t=>Object.values(t.c).reduce((a,v)=>a+N(v),0),fd=t=>Object.keys(t.c).sort()[0]||'';
@@ -713,12 +801,12 @@ function tasksFor(){const dm=destSec[sec];return TASKS.map(t=>({t,i:tinfo(t)})).
 function tkRender(){const L=tasksFor(),op=L.filter(x=>!x.i.done),dn=L.length-op.length;
 $('#wins').textContent=(L.length?op.length+' в работе'+(dn?' · выполнено '+dn:'')+' · ':'')+SEC[sec].l;
 if(!L.length){$('#winqw').hidden=true;$('#tkw').innerHTML='<div class="g card empty"><b>Заданий пока нет</b><p class="mut" style="margin:0">Они появляются из накладной на перемещение</p></div>';return}
-$('#tkw').innerHTML=(op.length&&SET.ls=='swipe'?'<p class="hint">Смахните строку влево: «В отчёт» или «Убрать»</p>':'')
+$('#tkw').innerHTML=(op.length?'<p class="hint">'+(SET.ls=='swipe'?'Смахните строку влево. ':'')+'Удерживайте задание, чтобы выбрать несколько</p>':'')
 +(op.map((x,n)=>{const t=x.t,i=x.i,k=E(t.k);
-return rowH({ls:'tk',di:n,cls:'tkr',attrs:' data-q="'+E(qn([i.name,'заказ',t.order,'тк',t.tech,t.cust].join(' ')))+'"',title:E(i.name),sub:'Заказ № '+E(t.order)+' · ТК № '+E(t.tech),chips:['Заказ '+E(t.order),'ТК '+E(t.tech)],val:i.plan?F(i.made):F(tq(t)),unit:i.plan?'из '+F(i.plan):'листов',
+return rowH({ls:'tk',di:n,cls:'tkr',chk:true,lead:'<i class="selc" aria-hidden="true"></i>',attrs:' data-tsel="'+k+'" data-q="'+E(qn([i.name,'заказ',t.order,'тк',t.tech,t.cust].join(' ')))+'"',title:E(i.name),sub:'Заказ № '+E(t.order)+' · ТК № '+E(t.tech),chips:['Заказ '+E(t.order),'ТК '+E(t.tech)],val:i.plan?F(i.made):F(tq(t)),unit:i.plan?'из '+F(i.plan):'листов',
 after:i.plan?'<div class="pg2"><i style="width:'+Math.min(100,Math.round(i.made/i.plan*100))+'%"></i></div>':'',
 btns:'<div class="tkb"><button class="btn pri x" data-tk="'+k+'">В отчёт</button><button class="btn x del" data-tkd="'+k+'" aria-label="Убрать задание">✕</button></div>',
-acts:actB('ok2','to','В отчёт','data-tk="'+k+'"')+actB('dng','del','Убрать','data-tkd="'+k+'"')})}).join('')||'<div class="g card empty"><b>Все задания выполнены</b></div>');winFilter()}
+acts:actB('ok2','to','В отчёт','data-tk="'+k+'"')+actB('dng','del','Убрать','data-tkd="'+k+'"')})}).join('')||'<div class="g card empty"><b>Все задания выполнены</b></div>');winFilter();selApply()}
 
 function mkInv(addUnk){const L=invList(vd).items;INV.resp[vd]=RESP.def;if(!INV.no[vd]){INV.no[vd]=invNo(vd);INV.ctr=(INV.ctr||0)+1}
 L.forEach(x=>{if(x.on)INV.sent[x.sk]=vd;else if(INV.sent[x.sk]==vd)delete INV.sent[x.sk]});
@@ -832,8 +920,7 @@ let h='<div class="g quc'+(on?' open':'')+(ok?' ok':'')+(o.head===quPop?' pop':'
 +'<span class="v"><b>'+(v?F(v):'—')+'</b><small>'+(ok?'сохранён':some?'не сохранён':'не заполнен')+'</small></span></button>';
 if(on)h+='<div class="quf">'+quFields(o,ds).map(([df,row])=>{const val=tvVal(row,df),au=tvIsAuto(row,df),sel=tsel&&tsel.r===o.head&&tsel.f==df.id;
 return '<button class="qufi'+(sel?' on':'')+(au?' auto':'')+'" data-cell="'+n+'" data-f="'+E(df.id)+'"><small>'+(df.col?'<i class="dot" style="background:'+df.col+'"></i>':'')+E(df.l)+(au?' · само':'')+'</small><b>'+(val===''?'—':E(val))+'</b></button>'}).join('')+'</div>'
-+'<button class="btn pri big qusv" data-qusave="1">Сохранить</button>'
-+'<div class="qum"><button class="btn x" data-ed="'+o.ix[0]+'">Изменить</button><button class="btn x" data-dupi="'+n+'">Копия</button>'+(sec=='perebor'?'<button class="btn x" data-pal="'+n+'">Этикетка</button>':'')+'<button class="btn x del" data-qudel="'+n+'">Убрать</button></div>';
++'<div class="qum"><button class="qui" data-ed="'+o.ix[0]+'" aria-label="Изменить заказ">'+ICON.pen+'</button><button class="qui" data-dupi="'+n+'" aria-label="Копия заказа">'+ICON.dup+'</button>'+'<button class="btn pri qusv" data-qusave="1">Сохранить</button>'+(sec=='perebor'?'<button class="qui" data-pal="'+n+'" aria-label="Этикетка">'+ICON.prt+'</button>':'')+'<button class="qui del" data-qudel="'+n+'" aria-label="Убрать заказ">'+ICON.del+'</button></div>';
 return h+'</div>'}
 function quHtml(){const R=cur().rows,os=tvOrders(),ds=tvDefs(os),cu=R[ed]?null:quShown(os),done=os.filter(o=>o.head._ok).length;
 let h='<div id="quw">'+(os.length?'<p class="sec">Заказы сегодня · сохранено '+done+' из '+os.length+'</p>':'');
@@ -884,7 +971,7 @@ const actB=(c,ic,t,at)=>'<button class="'+c+'" '+at+'>'+ICON[ic]+'<span>'+t+'</s
 function rowH(o){const v=SET.ls||'cards',sw=v=='swipe',tg=o.tag||'div';
 return '<'+tg+' class="g li v-'+v+(o.cls?' '+o.cls:'')+'" data-ls="'+o.ls+'" data-di="'+o.di+'"'+(o.attrs||'')+'>'+(sw&&o.acts?'<div class="acts">'+o.acts+'</div>':'')
 +'<div class="lin">'+(o.lead&&(v!='chips'||o.chk)?o.lead:'')+'<span class="m"><b>'+o.title+'</b>'+(v=='chips'&&o.chips?'<span class="chps">'+o.chips.map(c=>'<span>'+c+'</span>').join('')+'</span>':'<small>'+o.sub+'</small>')+(o.sub2?'<small>'+o.sub2+'</small>':'')+(o.after||'')+'</span>'
-+'<span class="a"><b>'+o.val+'</b><small>'+o.unit+'</small></span>'+(!sw&&o.btns?o.btns:'')+(sw?'<i class="grip">'+ICON.grip+'</i>':'')+'</div></'+tg+'>'}
++'<span class="a"><b>'+o.val+'</b><small>'+o.unit+'</small></span>'+(!sw&&o.btns?o.btns:'')+(sw||o.ls=='tk'?'<i class="grip">'+ICON.grip+'</i>':'')+'</div></'+tg+'>'}
 const palA=i=>sec=='perebor'?actB('','prt','Печать','data-pal="'+i+'"'):'';
 const palB=i=>sec=='perebor'?'<button class="pen2" data-pal="'+i+'" aria-label="Печать этикетки">'+ICON.prt+'</button>':'';
 function sumr(r,i,n){const v=N(r[SEC[sec].o]),k=n||i+1,nm=E(r.n)||'Без названия';
@@ -1049,7 +1136,7 @@ function showTab(t){closeRow();tsel=null;kpRender();const dx=TABS.indexOf(t)>=TA
 let win='',PH=[],winAnim=[],winQ='';
 /* поиск по строкам окна: заказ, ТК, заказчик, название */
 const qn=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"№]/g,'');
-function winFilter(){if(!win)return;const box=win=='tk'?$('#tkw'):$('#iv'),rows=[...box.querySelectorAll('.li[data-q]')],words=qn(winQ).split(/\s+/).filter(Boolean);
+function winFilter(){if(!win)return;if(SEL)setTimeout(selApply,0);const box=win=='tk'?$('#tkw'):$('#iv'),rows=[...box.querySelectorAll('.li[data-q]')],words=qn(winQ).split(/\s+/).filter(Boolean);
 $('#winqw').hidden=!rows.length&&!words.length;let n=0;
 rows.forEach(e=>{e.hidden=!words.every(w=>e.dataset.q.includes(w));if(!e.hidden)n++});
 box.classList.toggle('searching',words.length>0);
@@ -1064,11 +1151,11 @@ if(win=='tk')tkRender();else{$('#wins').textContent='Линия 1 → Линия
 /* how: tile — из плитки, fade — проявление, пусто — сразу */
 function winShow(w,how){winStop();win=w;const el=$('#win');el.style.pointerEvents='';
 $('#tkw').hidden=w!='tk';$('#iv').classList.toggle('on',w=='iv');$('#iv').classList.remove('stg');
-el.classList.add('on');document.documentElement.classList.add('wino');winQ='';$('#winq').value='';winRender();$('#winb').scrollTop=0;
+el.classList.add('on');document.documentElement.classList.add('wino');SEL=null;winQ='';$('#winq').value='';winRender();$('#winb').scrollTop=0;
 if(w=='iv'&&GF&&(!GFD||Date.now()-GFD.t>18e4))gfLoad();
 winPlay(w,how,true,()=>{})}
 function winHide(how,done){if(!win){if(done)done();return}
-const w=win,el=$('#win');win='';closeRow();document.documentElement.classList.remove('wino');el.style.pointerEvents='none';
+const w=win,el=$('#win');win='';SEL=null;selApply();closeRow();document.documentElement.classList.remove('wino');el.style.pointerEvents='none';
 winStop();winPlay(w,how,false,()=>{el.classList.remove('on');el.style.pointerEvents='';$('#iv').classList.remove('on');if(done)done()})}
 function winPlay(w,how,open,done){const el=$('#win'),box=$('#winc'),shade=$('#wsh');
 if(!how||still()||!el.animate){done();return}
@@ -1115,12 +1202,13 @@ const sheetOn=()=>$('#ov').classList.contains('on');
 const rowOn=()=>!!(openEl&&openEl.isConnected&&openEl.offsetParent);
 const edOn=()=>tb=='in'&&!win&&ed>=0&&!!cur().rows[ed];
 function pageDepth(){let c=tb+'/'+win,i=PH.length,n=0;while(i||c!='in/'){c=i?pkey(PH[--i]):'in/';n++}return n}
-function layers(){return pageDepth()+(tourOn()?1:0)+(sheetOn()?(shBack!=null?2:1):0)+(rowOn()?1:0)+(tsel?1:0)+(tb=='dv'&&z?1:0)+(edOn()?1:0)+(tb=='hs'&&(HF.day||HF.range||HF.q)?1:0)}
+function layers(){return pageDepth()+(tourOn()?1:0)+(sheetOn()?(shBack!=null?2:1):0)+(rowOn()?1:0)+(SEL?1:0)+(tsel?1:0)+(tb=='dv'&&z?1:0)+(edOn()?1:0)+(tb=='hs'&&(HF.day||HF.range||HF.q)?1:0)}
 /* закрыть самый верхний слой */
 function backStep(){
 if(tourOn())tourEnd();
 else if(sheetOn())stClose();
 else if(rowOn())closeRow();
+else if(SEL)selOff();
 else if(tsel)tvClose();
 else if(tb=='dv'&&z){z=0;lay()}
 else if(edOn()){closeEd();rep()}
@@ -1238,11 +1326,15 @@ else if(d.i!=null){cur().rows[d.i][d.k]=t.value;upd()}});
 document.addEventListener('click',e=>{const t=e.target;if(t.id=='ov'){stClose();return}if((t.id=='dp'||t.id=='hmp')&&t.showPicker){try{t.showPicker()}catch(x){}return}
 if(openEl&&!t.closest('.acts')){const was=openEl.contains(t);closeRow();if(was)return}
 if(tsel&&!t.closest('#kpd,#tvw,#quw'))tvClose();
-const b=t.closest('button,.li[data-ed]');if(!b)return;const d=b.dataset,R=cur().rows;vib(6);
+const b=t.closest('button,.li[data-ed],.li[data-tsel]');if(!b)return;const d=b.dataset,R=cur().rows;vib(6);
 if(d.kp!=null){kpKey(d.kp);return}
+if(d.tsel!=null&&b.tagName!='BUTTON'){selToggle(d.tsel);return}
+if(d.act=='selall'){selAll();return}
+if(d.act=='seladd'){selAdd();return}
+if(d.act=='seldel'){selDel(b);return}
 if(d.qusave){quSave();return}
 if(d.qu!=null){quToggle(+d.qu);return}
-if(d.qudel!=null){if(b.dataset.sure)quDelete(+d.qudel);else{b.dataset.sure=1;b.textContent='Точно убрать?'}return}
+if(d.qudel!=null){if(b.dataset.sure)quDelete(+d.qudel);else{b.dataset.sure=1;b.classList.add('sure');say('Нажмите корзину ещё раз, чтобы убрать заказ')}return}
 if(d.cell!=null){const os=tvOrders(),o=os.find(x=>x.n==+d.cell),df=tvDefs(os).find(x=>x.id==d.f);if(o&&df)tvSelect(o,df);return}
 if(d.mv!=null){const its=items(R),a=+d.n,z2=a+ +d.mv;if(!its[a]||!its[z2]){say('Дальше некуда');return}const ni=its.slice();[ni[a],ni[z2]]=[ni[z2],ni[a]];const flat=[].concat(...ni.map(ix=>ix.map(i=>R[i])));R.splice(0,R.length,...flat);ed=-1;rep();return}
 if(d.pal!=null){palOpen(+d.pal);return}
@@ -1253,7 +1345,7 @@ if(d.tgl){SET[d.tgl]=!(SET[d.tgl]!==false);saveSet();applyTheme();b.setAttribute
 if(d.set){const v=d.v,n=+v;SET[d.set]=v!==''&&!isNaN(n)?n:v;saveSet();applyTheme();const g=b.closest('.sgm');if(g){const bs=[...g.querySelectorAll('button')];bs.forEach(x=>x.classList.toggle('on',x===b));g.style.setProperty('--i',bs.indexOf(b))}if(d.set=='regH')return;rep();iv();return}
 if(d.tab)tab(d.tab);
 else if(d.kind){dk=d.kind;z=0;upd();vis();const w=$('#wr');w.classList.remove('swp');void w.offsetWidth;w.classList.add('swp')}
-else if(d.act=='winx'){pageBack()}
+else if(d.act=='winx'){if(SEL)selOff();else pageBack()}
 else if(d.act=='regopen')regOpen()
 else if(d.act=='regadd')regConnect(b)
 else if(d.act=='regdel'){if(b.dataset.sure){regDrop()}else{b.dataset.sure=1;b.textContent='Точно удалить?'}}
@@ -1365,9 +1457,9 @@ const flat=[].concat(...ni.map(ix=>ix.map(i=>R[i])));R.splice(0,R.length,...flat
 else if(ls=='tk'){const op=tasksFor().filter(x=>!x.i.done).map(x=>x.t),pos=op.map(t=>TASKS.indexOf(t)).sort((a,b)=>a-b);perm.map(d=>op[d]).forEach((t,k)=>{TASKS[pos[k]]=t});persist();rep()}
 else if(ls=='iv'){const L=invList(vd).items;INV.ord[vd]=perm.map(d=>L[d].sk);persist();iv();upd()}}
 document.addEventListener('touchstart',e=>{if(e.touches.length!=1||$('#ov').classList.contains('on')||tourOn())return;
-if(openEl&&!openEl.contains(e.target))closeRow();
-const el=e.target.closest&&e.target.closest('.li[data-di]');if(!el||e.target.closest('.acts button,.tkb button,button[data-skp]'))return;
-const t=e.touches[0],ac=el.querySelector('.acts'),op=el.classList.contains('open');dg={el,x:t.clientX,y:t.clientY,on:false,swv:(SET.ls||'cards')=='swipe'&&!!ac&&getComputedStyle(ac).position=='absolute',aw:ac?ac.offsetWidth:0,op,base:op?-(ac?ac.offsetWidth:0):0,tm:setTimeout(dgStart,e.target.closest('.grip')?60:380)}},{passive:true});
+selSwallow=false;if(openEl&&!openEl.contains(e.target))closeRow();
+const el=e.target.closest&&e.target.closest('.li[data-di]');if(SEL&&win=='tk')return;if(!el||e.target.closest('.acts button,.tkb button,button[data-skp]'))return;
+const t=e.touches[0],ac=el.querySelector('.acts'),op=el.classList.contains('open');dg={el,x:t.clientX,y:t.clientY,on:false,swv:(SET.ls||'cards')=='swipe'&&!!ac&&getComputedStyle(ac).position=='absolute',aw:ac?ac.offsetWidth:0,op,base:op?-(ac?ac.offsetWidth:0):0,tm:setTimeout(el.dataset.ls=='tk'&&!e.target.closest('.grip')?()=>{if(!dg||dg.sw)return;const k=el.dataset.tsel;dg=null;selSwallow=true;selStart(k)}:dgStart,e.target.closest('.grip')?60:420)}},{passive:true});
 document.addEventListener('touchmove',e=>{if(!dg)return;const t=e.touches[0];
 if(!dg.on){const dx=t.clientX-dg.x,dy=t.clientY-dg.y;
 if(dg.swv&&!dg.sw&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.4&&((dx<0&&!dg.op)||(dx>0&&dg.op))){clearTimeout(dg.tm);dg.sw=true}
@@ -1375,13 +1467,14 @@ if(dg.sw){e.preventDefault();rowSwipe(dg,dx);return}
 if(Math.hypot(dx,dy)>9){clearTimeout(dg.tm);dg=null}return}
 e.preventDefault();dgMove(t.clientY)},{passive:false});
 document.addEventListener('touchend',dgEnd,{passive:true});document.addEventListener('touchcancel',dgEnd,{passive:true});
-document.addEventListener('click',e=>{if(Date.now()-dragEnd<450){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('click',e=>{if(Date.now()-dragEnd<450||selSwallow){selSwallow=false;e.preventDefault();e.stopPropagation()}},true);
 const setMouse=v=>document.documentElement.classList.toggle('mouse',v);
 setMouse(matchMedia('(hover:hover) and (pointer:fine)').matches&&!navigator.maxTouchPoints);
 ['pointerdown','pointermove'].forEach(n=>document.addEventListener(n,e=>{if(e.pointerType=='mouse')setMouse(true);else if(e.pointerType=='touch')setMouse(false)},{passive:true,capture:true}));
 document.addEventListener('keydown',e=>{if(e.key!='Escape'||e.defaultPrevented||(e.target.type=='search'&&e.target.value))return;
 if(!CW&&layers()>0){e.preventDefault();history.back()}});
-document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.li'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{const li=e.target.closest&&e.target.closest('.li');if(!li)return;e.preventDefault();
+if(li.dataset.tsel&&win=='tk'&&!(SEL&&SEL.has(li.dataset.tsel))&&document.documentElement.classList.contains('mouse'))selStart(li.dataset.tsel)});
 /* Нижние окна: закрытие свайпом вниз */
 let sdy=null,sy0=0;
 document.addEventListener('touchstart',e=>{const g=e.target.closest&&e.target.closest('.grab,.top2');if(!g||!$('#ov').classList.contains('on'))return;sy0=e.touches[0].clientY;sdy=0;$('#sheet').classList.add('drag')},{passive:true});

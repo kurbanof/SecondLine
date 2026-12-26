@@ -436,7 +436,31 @@ html.mouse :is(.hh,.hsrow,.tiles .tile,.btn,.harr,.chip,.acts button,.rs,.gear,.
 html.mouse :is(.hh,.hsrow,.tiles .tile,.btn:not(:disabled),.harr:not(:disabled),.chip,.acts button,.rs,.gear,nav button,.cal button.d):hover{filter:brightness(.95)}
 }
 </style>
-<style id="pg"></style>
+<style id="pg">/* ---------- «По очереди» ---------- */
+.quc{margin-bottom:8px;overflow:hidden}
+.quc.open{border:2px solid var(--acc)}
+.quh{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.quh .lead{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--fld);font-weight:700;font-size:13px}
+.quc.open .lead{background:var(--accg);color:var(--onacc)}
+.quc.ok .lead{background:#2e7d4f;color:#fff}
+.quh .m{flex:1;min-width:0}.quh .m b{display:block;font-size:15px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.quh .m small,.quh .v small{display:block;color:var(--mut);font-size:12.5px}
+.quh .v{flex:none;text-align:right}.quh .v b{display:block;font-size:18px}
+.quf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px 12px 10px}
+.qufi{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:4px;min-width:0;min-height:58px;padding:6px 12px;border:2px solid transparent;border-radius:14px;background:var(--fld);color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.qufi small{color:var(--mut);font-size:12.5px;line-height:1.2}
+.qufi b{font-size:22px;line-height:1.1}
+.qufi .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.qufi.auto{border:2px dashed var(--edge);background:transparent}.qufi.auto b{color:var(--auto)}
+.qufi.on{border:2px solid var(--acc);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.quc .btn.qusv{width:calc(100% - 24px);margin:0 12px 8px}
+.qum{display:flex;gap:6px;padding:0 12px 12px}.qum .btn{flex:1;padding:0 4px;white-space:nowrap}
+.kpg button.qu2{grid-column:span 2;font-size:17px}
+.quc.pop{animation:qupop .3s var(--eo)}
+@keyframes qupop{from{opacity:.35;transform:translateY(10px)}}
+:root[data-anim="off"] .quc.pop{animation:none}
+@media (prefers-reduced-motion:reduce){.quc.pop{animation:none}}
+</style>
 </head>
 <body>
 <div class="top" id="top"><div class="g tbar"><div class="tl"><div class="sel"><small>Участок</small><select id="sec" aria-label="Участок"></select></div><div class="sel" id="hselbox" style="display:none"><small>Участок</small><select id="hsel" aria-label="Участок в истории"></select></div><div class="ttl" id="ttl"><small>Раздел</small><b id="ttlt"></b></div></div><button class="rs" data-act="rsopen" aria-label="Ответственный"><span class="av" id="rsav">+</span><span id="rsn">Ответственный</span></button><button class="gear" data-act="stopen" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button></div></div>
@@ -492,11 +516,12 @@ const isSheet=(C,r,k)=>r.kind=='gl'&&k==C.cnt;
 const outOf=d=>{const C=SEC[d.sec];return d.rows.reduce((a,r)=>a+(isSheet(C,r,C.o)?0:N(r[C.o])),0)};
 const say=m=>{const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>t.style.display='none',2600)};
 /* Настройки приложения */
-const SD={ls:'swipe',lb:7,style:'dash',mode:'auto',anim:true,swipe:true,haptic:true,focus:true,start:'in',dens:'normal',regH:6,fit:true,view:'table'};
+const SD={ls:'swipe',lb:7,style:'dash',mode:'auto',anim:true,swipe:true,haptic:true,focus:true,start:'in',dens:'normal',regH:6,fit:true,view:'steps'};
 let SET=Object.assign({},SD,ld('set2',{})),DIP=null;
 if(!(SET.sv>=3)){if(!(SET.sv>=2))SET.style='dash';SET.ls='swipe';SET.sv=3;sv('set2',SET)}
 if(!ld('set2',null)){try{const o=localStorage.getItem('theme');if(o=='dark'||o=='light')SET.mode=o}catch(e){}}
 const saveSet=()=>sv('set2',SET);
+if(!SET.v17){SET.view='steps';SET.v17=1;saveSet()}
 const vib=ms=>{if(SET.haptic!==false&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
 function applyTheme(){const r=document.documentElement,t=SET.mode=='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):SET.mode;
 r.setAttribute('data-theme',t);r.setAttribute('data-style',SET.style);r.setAttribute('data-dens',SET.dens);r.classList.toggle('noanim',SET.anim===false);
@@ -511,14 +536,14 @@ const stSeg=(k,o)=>'<div class="sgm" style="--n:'+o.length+';--i:'+Math.max(0,o.
 const stFull=(t,body)=>'<div class="sfull"><b>'+t+'</b>'+body+'</div>';
 function stHtml(){const reg=REG?REG.rows.length+' ТК · '+DM(REG.t):'не загружен',gf=GF?(GFD?'подключено · '+DM(GFD.t):'подключено'):'не подключено';
 return shTop('Настройки')
-+'<h4>Оформление</h4><div class="g sgrp">'+stFull('Отчет',stSeg('view',[['table','Таблица'],['list','Список']]))+stFull('Стиль',stSeg('style',[['dash','Дашборд'],['matte','Матовый'],['graphite','Графит']]))+stFull('Тема',stSeg('mode',[['auto','Авто'],['light','Белая'],['dark','Тёмная']]))+stFull('Списки',stSeg('ls',[['swipe','Жесты'],['cards','Карточки'],['chips','Чипы']]))+stFull('Плотность',stSeg('dens',[['normal','Обычная'],['compact','Компактная']]))+'</div>'
++'<h4>Оформление</h4><div class="g sgrp">'+stFull('Отчет',stSeg('view',[['steps','По очереди'],['table','Таблица'],['list','Список']]))+stFull('Стиль',stSeg('style',[['dash','Дашборд'],['matte','Матовый'],['graphite','Графит']]))+stFull('Тема',stSeg('mode',[['auto','Авто'],['light','Белая'],['dark','Тёмная']]))+stFull('Списки',stSeg('ls',[['swipe','Жесты'],['cards','Карточки'],['chips','Чипы']]))+stFull('Плотность',stSeg('dens',[['normal','Обычная'],['compact','Компактная']]))+'</div>'
 +'<h4>Поведение</h4><div class="g sgrp">'+stTgl('anim','Анимации')+stTgl('swipe','Свайп между вкладками')+stTgl('haptic','Вибрация')+stTgl('focus','Курсор в первое поле')+stFull('Открывать при запуске',stSeg('start',[['in','Отчет'],['sm','Итог'],['iv','Накладная'],['hs','История']]))+'</div>'
 +'<h4>Данные</h4><div class="g sgrp">'+stFull('Реестр ТК · '+reg,'<div class="sbtn"><button class="btn" data-act="regopen">'+(REG?'Изменить':'Добавить')+'</button>'+(ld('regurl','')?'<button class="btn" data-act="regr">Обновить</button>':'')+'</div>')+(ld('regurl','')?stFull('Автообновление реестра',stSeg('regH',[[1,'1 ч'],[6,'6 ч'],[24,'Сутки'],[0,'Вручную']])):'')
 +stFull('Гофролиния · '+gf,GF?'<div class="sbtn"><button class="btn" data-act="gfr">Обновить</button><button class="btn" data-act="gfx">Отключить</button></div>':'')
 +stFull('Невыданные листы в накладной',stSeg('lb',[[1,'1 день'],[3,'3 дня'],[7,'7 дней'],[30,'30 дней']]))
 +stFull('Резервная копия','<div class="sbtn"><button class="btn" data-act="bkdl">Сохранить файл</button><button class="btn" data-act="bkimp">Загрузить</button></div>')+'</div>'
 +'<h4>Печать</h4><div class="g sgrp">'+stTgl('fit','Вписывать в лист')+'</div>'
-+'<h4>Приложение</h4><div class="g sgrp">'+stRow('Обучение','','<button class="btn x" data-act="tour">Показать</button>')+(DIP?stRow('Установить на телефон','','<button class="btn x" data-act="pwa">Установить</button>'):'')+stRow('Версия','','<span class="mut">v15</span>')+stRow('Сбросить все данные','','<button class="btn x del" data-act="rstall">Сбросить</button>')+'</div>'}
++'<h4>Приложение</h4><div class="g sgrp">'+stRow('Обучение','','<button class="btn x" data-act="tour">Показать</button>')+(DIP?stRow('Установить на телефон','','<button class="btn x" data-act="pwa">Установить</button>'):'')+stRow('Версия','','<span class="mut">v17</span>')+stRow('Сбросить все данные','','<button class="btn x del" data-act="rstall">Сбросить</button>')+'</div>'}
 let shBack=null;
 const stOpen=()=>{$('#sheet').dataset.k='set';$('#sheet').innerHTML=stHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')};
 const stClose=()=>{if(shBack!=null){const y=shBack;shBack=null;stOpen();$('#sheet').scrollTop=y;return}$('#ov').classList.remove('on');document.documentElement.classList.remove('ovo')};
@@ -790,6 +815,57 @@ const sumDoc=d=>sumTable(d,0)+'<div style="height:14px"></div>'+sumTable(d,1);
 const dateRow=()=>{const t=today();return '<div class="dr"><span>'+(vd==t?'Сегодня, ':'')+'<b>'+DL(vd)+'</b></span><label class="pen" aria-label="Изменить дату">'+PEN+'<input type="date" id="dp" value="'+vd+'"></label>'+(vd!=t?'<button class="btn x" data-act="today">Сегодня</button>':'')+'</div>'};
 const all=()=>{rep();sm();iv();go($('#in'));go($('#sm'));go($('#iv'))};
 
+/* ---------- «По очереди»: один заказ раскрыт, «Сохранить» открывает следующий ---------- */
+let quCur=null,quKey='',quPop=null;/* quCur: строка открытого заказа; false — все свёрнуты */
+const steps=()=>SET.view=='steps';
+const quMade=o=>{const C=SEC[sec],p=o.p;return N(p[p.kind=='pr'?C.cnt:C.o])};
+const quFields=(o,ds)=>ds.map(df=>[df,tvRow(o,df)]).filter(x=>x[1]);
+/* поля, которые вводят руками (без «с листа» и того, что считается само) */
+const quTyped=x=>x[0].src!='pl'&&!tvIsAuto(x[1],x[0]);
+const quFilled=(o,ds)=>quFields(o,ds).some(x=>x[0].src!='pl'&&tvVal(x[1],x[0])!=='');
+const quFirst=(o,ds)=>(quFields(o,ds).find(x=>quTyped(x)&&tvVal(x[1],x[0])==='')||[])[0];
+function quShown(os){const k=K(sec,vd);if(quKey!=k){quKey=k;quCur=null}
+if(quCur===false)return null;return os.find(o=>o.head===quCur)||os.find(o=>!o.head._ok)||null}
+function quCard(o,ds,on){const p=o.p,n=o.n,ok=!!o.head._ok,v=quMade(o),some=quFilled(o,ds);
+let h='<div class="g quc'+(on?' open':'')+(ok?' ok':'')+(o.head===quPop?' pop':'')+'">'
++'<button class="quh" data-qu="'+n+'" aria-expanded="'+on+'"><span class="lead">'+(ok?'✓':n+1)+'</span><span class="m"><b>'+(E(p.n)||'Без названия')+'</b><small>Заказ № '+(E(p.o)||'—')+' · ТК '+(E(p.t)||'—')+'</small></span>'
++'<span class="v"><b>'+(v?F(v):'—')+'</b><small>'+(ok?'сохранён':some?'не сохранён':'не заполнен')+'</small></span></button>';
+if(on)h+='<div class="quf">'+quFields(o,ds).map(([df,row])=>{const val=tvVal(row,df),au=tvIsAuto(row,df),sel=tsel&&tsel.r===o.head&&tsel.f==df.id;
+return '<button class="qufi'+(sel?' on':'')+(au?' auto':'')+'" data-cell="'+n+'" data-f="'+E(df.id)+'"><small>'+(df.col?'<i class="dot" style="background:'+df.col+'"></i>':'')+E(df.l)+(au?' · само':'')+'</small><b>'+(val===''?'—':E(val))+'</b></button>'}).join('')+'</div>'
++'<button class="btn pri big qusv" data-qusave="1">Сохранить</button>'
++'<div class="qum"><button class="btn x" data-ed="'+o.ix[0]+'">Изменить</button><button class="btn x" data-dupi="'+n+'">Копия</button>'+(sec=='perebor'?'<button class="btn x" data-pal="'+n+'">Этикетка</button>':'')+'<button class="btn x del" data-qudel="'+n+'">Убрать</button></div>';
+return h+'</div>'}
+function quHtml(){const R=cur().rows,os=tvOrders(),ds=tvDefs(os),cu=R[ed]?null:quShown(os),done=os.filter(o=>o.head._ok).length;
+let h='<div id="quw">'+(os.length?'<p class="sec">Заказы сегодня · сохранено '+done+' из '+os.length+'</p>':'');
+items(R).forEach(ix=>{const i0=ix[0],r=R[i0];
+if(r.kind=='new'){if(i0==ed)h+=newc(r,i0);return}
+if(i0==ed){h+=edCard();return}
+const o=os.find(x=>x.head===r);if(o)h+=quCard(o,ds,!!cu&&cu.head===r)});
+quPop=null;return h+'</div>'}
+/* открытая карточка — под шапкой, активное поле — над клавиатурой */
+function quShow(top){const c=$('#quw .quc.open'),k=$('#kpd');if(!c)return;
+const f=c.querySelector('.qufi.on'),head=84,bot=innerHeight-10-(k.hidden||!f||f.getBoundingClientRect().left>=k.getBoundingClientRect().right?0:k.offsetHeight);
+let dy=top?c.getBoundingClientRect().top-head:0;
+if(f){const r=f.getBoundingClientRect();if(r.bottom-dy>bot)dy=r.bottom-bot+12;else if(r.top-dy<head)dy=r.top-head}
+if(Math.abs(dy)>4)scrollBy({top:dy,behavior:SET.anim===false?'auto':'smooth'})}
+/* открыть заказ «в работе»: первое пустое поле и клавиатура */
+function quWork(o,ds){quKey=K(sec,vd);quCur=o.head;quPop=o.head;const f=quFirst(o,ds)||(quFields(o,ds).find(quTyped)||[])[0];
+if(f){tsel={r:o.head,f:f.id};tfresh=true}else tsel=null;rep();quShow(true)}
+function quNext({o,ds,df}){const L=quFields(o,ds),at=L.findIndex(x=>x[0].id==df.id);
+for(let s=1;s<=L.length;s++){const x=L[(at+s)%L.length];if(quTyped(x)){tvSelect(o,x[0]);return}}}
+function quSave(){const os=tvOrders(),ds=tvDefs(os),o=quShown(os);if(!o)return;
+if(!quFilled(o,ds)){say('Сначала введите, сколько сделано');const f=quFirst(o,ds);if(f)tvSelect(o,f);return}
+o.head._ok=1;persist();
+const i=os.findIndex(x=>x.head===o.head),nx=os.slice(i+1).concat(os.slice(0,i)).find(x=>!x.head._ok);
+tsel=null;
+if(nx){quWork(nx,ds);return}
+quCur=false;rep();say('Все заказы заполнены');const b=$('#in .fin');if(b)b.scrollIntoView({block:'center',behavior:SET.anim===false?'auto':'smooth'})}
+function quToggle(n){const os=tvOrders(),o=os.find(x=>x.n==n);if(!o)return;const cu=quShown(os),ds=tvDefs(os);closeEd();
+if(cu&&cu.head===o.head){quCur=false;rep();return}
+quCur=o.head;quPop=o.head;const f=!o.head._ok&&quFirst(o,ds);if(f){tsel={r:o.head,f:f.id};tfresh=true}rep();quShow(true)}
+function quDelete(n){const R=cur().rows,ix=items(R)[n];if(!ix)return;const del=new Set(ix.map(i=>R[i]));
+for(let j=R.length-1;j>=0;j--)if(del.has(R[j]))R.splice(j,1);ed=-1;tsel=null;quCur=null;rep()}
+
 /* Экран «Отчет» */
 const names=()=>[...new Set(Object.values(DB).filter(d=>d.sec==sec).flatMap(d=>d.rows.map(r=>r.n)).filter(Boolean))].slice(0,60).map(n=>'<option value="'+E(n)+'">').join('');
 function manBody(r,i){
@@ -869,7 +945,7 @@ const on=tsel&&tsel.r===o.head&&tsel.f==df.id;
 return '<td><button class="tc'+(on?' on':'')+(tvIsAuto(r,df)?' auto':'')+(v===''?' nil':'')+'" data-cell="'+o.n+'" data-f="'+E(df.id)+'" aria-label="'+E(df.l)+', заказ '+E(o.p.o)+'">'+(v===''?'·':E(v))+'</button></td>'}).join('');
 h+='<tr><th scope="row">'+(df.col?'<i class="dot" style="background:'+df.col+'"></i>':'')+E(df.l)+'</th>'+tds+'<td class="tsum">'+(has?F(t):'')+'</td></tr>'});
 return h+'</tbody></table></div>'}
-function tvPatch(){const w=$('#tvw');if(!w)return;const x=w.scrollLeft;w.outerHTML=tvHtml();$('#tvw').scrollLeft=x}
+function tvPatch(){if(steps()){const s=$('#quw');if(s)s.outerHTML=quHtml();return}const w=$('#tvw');if(!w)return;const x=w.scrollLeft;w.outerHTML=tvHtml();$('#tvw').scrollLeft=x}
 function heroPatch(){const h=$('#in .hero'),t=$('#in .tiles');if(!h||!t)return;const d=document.createElement('div');d.innerHTML=heroH();const n=d.querySelector('.hero');n.classList.add('still');h.replaceWith(n);t.replaceWith(d.querySelector('.tiles'))}
 function tvFind(){if(!tsel)return null;const os=tvOrders(),ds=tvDefs(os),o=os.find(x=>x.head===tsel.r),df=ds.find(x=>x.id==tsel.f),r=o&&df&&tvRow(o,df);return r?{os,ds,o,df,r}:null}
 /* пустые ячейки по порядку: сверху вниз по заказу, затем следующий заказ */
@@ -879,16 +955,16 @@ if(!s){tsel=null;k.hidden=true;document.body.classList.remove('kp');return}
 const v=tvVal(s.r,s.df),n=tvEmpty(s.os,s.ds).length,au=tvAuto(s.r,s.df)?(tvIsAuto(s.r,s.df)?' · считается само':' · вручную, «С» вернёт расчёт'):'';
 const key=(c,t,cls,l)=>'<button data-kp="'+c+'"'+(cls?' class="'+cls+'"':'')+(l?' aria-label="'+l+'"':'')+'>'+t+'</button>';
 const nums=a=>a.split('').map(x=>key(x,x)).join('');
-k.innerHTML='<div class="kph"><div class="m"><b>'+E(s.df.l)+'</b><small>№ '+(E(s.o.p.o)||'—')+(s.o.p.t?' · ТК '+E(s.o.p.t):'')+au+'</small></div><output>'+(E(v)||'—')+'</output>'+key('ok','Готово','kok')+'</div><div class="kpg">'
-+nums('123')+key('bs','⌫','fn','Стереть')+nums('456')+key('clr','С','fn','Очистить')+nums('789')+key('down','Ниже ↓','mv')
-+key(',',',')+key('0','0')+key('right','Вбок →','mv')+key('next','Пустая · '+n,'nx')+'</div>';
+k.innerHTML='<div class="kph"><div class="m"><b>'+E(s.df.l)+'</b><small>№ '+(E(s.o.p.o)||'—')+(s.o.p.t?' · ТК '+E(s.o.p.t):'')+au+'</small></div><output>'+(E(v)||'—')+'</output>'+key('ok',steps()?'Скрыть':'Готово','kok')+'</div><div class="kpg">'
++nums('123')+key('bs','⌫','fn','Стереть')+nums('456')+key('clr','С','fn','Очистить')+nums('789')+key('down',steps()?'Далее ↓':'Ниже ↓','mv')
++key(',',',')+key('0','0')+(steps()?key('save','Сохранить','nx qu2'):key('right','Вбок →','mv')+key('next','Пустая · '+n,'nx'))+'</div>';
 k.hidden=false;document.body.classList.add('kp');document.body.style.setProperty('--kph',k.offsetHeight+'px')}
-function tvShow(){const c=$('#tvw .tc.on'),w=$('#tvw'),k=$('#kpd');if(!c)return;
+function tvShow(){if(steps()){quShow();return}const c=$('#tvw .tc.on'),w=$('#tvw'),k=$('#kpd');if(!c)return;
 const lw=w.querySelector('tbody th').offsetWidth,cr=c.getBoundingClientRect(),wr=w.getBoundingClientRect();
 if(cr.left<wr.left+lw+4)w.scrollLeft-=wr.left+lw+4-cr.left;else if(cr.right>wr.right-4)w.scrollLeft+=cr.right-wr.right+4;
 const kr=k.getBoundingClientRect(),bot=innerHeight-10-(cr.left<kr.right?k.offsetHeight:0),dy=cr.bottom>bot?cr.bottom-bot+44:cr.top<84?cr.top-84:0;
 if(dy)scrollBy({top:dy,behavior:SET.anim===false?'auto':'smooth'})}
-function tvSelect(o,df){tsel={r:o.head,f:df.id};tfresh=true;tvPatch();kpRender();tvShow()}
+function tvSelect(o,df){if(steps()){quKey=K(sec,vd);quCur=o.head}tsel={r:o.head,f:df.id};tfresh=true;tvPatch();kpRender();tvShow()}
 function tvClose(){tsel=null;tvPatch();kpRender()}
 function tvSet(s,v){const R=cur().rows,i=R.indexOf(s.r),C=SEC[sec],r=s.r;
 if(s.df.src=='pl'){setPl(i,N(v));if(N(v)<1)tfresh=true;return}
@@ -905,7 +981,7 @@ for(let step=1;step<n*m;step++){let a,b;
 if(c=='down'){const p=(oi*m+di+step)%(n*m);a=Math.floor(p/m);b=p%m}else{const p=(di*n+oi+step)%(n*m);b=Math.floor(p/n);a=p%n}
 const r=tvRow(os[a],ds[b]);if(r&&(c=='right'||(ds[b].src!='pl'&&!tvIsAuto(r,ds[b])))){tvSelect(os[a],ds[b]);return}}}
 function kpKey(c){const s=tvFind();if(!s||c=='ok'){tvClose();return}
-if(c=='down'||c=='right'||c=='next'){tvMove(s,c);return}
+if(c=='save'){quSave();return}if(c=='down'&&steps()){quNext(s);return}if(c=='down'||c=='right'||c=='next'){tvMove(s,c);return}
 const old=tvVal(s.r,s.df);let v=tfresh?'':old;
 if(c=='bs')v=old.slice(0,-1);else if(c=='clr')v='';
 else if(c==','){if(s.df.src=='pl'||/[.,]/.test(v))return;v=(v||'0')+','}
@@ -913,17 +989,17 @@ else{if(v.length>=7)return;v=v=='0'?c:v+c}
 tfresh=false;tvSet(s,v);tvPatch();heroPatch();kpRender()}
 /* после «Заполнить» и «В отчёт»: сразу в первую пустую ячейку заказа */
 function tvGo(head){if(SET.view=='list')return false;const os=tvOrders(),o=os.find(x=>x.head===head);if(!o)return false;
-ed=-1;pi=-1;const e=tvEmpty([o],tvDefs(os))[0];if(e){tsel={r:o.head,f:e[1].id};tfresh=true}rep();if(e)tvShow();return true}
+ed=-1;pi=-1;if(steps()){quWork(o,tvDefs(os));return true}const e=tvEmpty([o],tvDefs(os))[0];if(e){tsel={r:o.head,f:e[1].id};tfresh=true}rep();if(e)tvShow();return true}
 document.addEventListener('keydown',e=>{if(!tsel||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
 const m={Backspace:'bs',Delete:'clr',Escape:'ok',Enter:'down','.':',',',':','}[e.key]||(/^\d$/.test(e.key)?e.key:'');if(!m)return;e.preventDefault();kpKey(m)});
 function edCard(){const R=cur().rows,r=R[ed],its=items(R),n=its.findIndex(x=>x.includes(ed));
 if(r.kind=='new')return newc(r,ed);
-return (r.g?gedit(its[n]):edit(r,ed))+'<div class="tacts">'+(its.length>1?'<button class="btn" data-mv="-1" data-n="'+n+'">← Левее</button>':'')+'<button class="btn" data-dupi="'+n+'">Копия</button>'+(its.length>1?'<button class="btn" data-mv="1" data-n="'+n+'">Правее →</button>':'')+(sec=='perebor'?'<button class="btn" data-pal="'+n+'">Этикетка</button>':'')+'</div>'}
+return (r.g?gedit(its[n]):edit(r,ed))+'<div class="tacts">'+(its.length>1?'<button class="btn" data-mv="-1" data-n="'+n+'">'+(steps()?'↑ Выше':'← Левее')+'</button>':'')+'<button class="btn" data-dupi="'+n+'">Копия</button>'+(its.length>1?'<button class="btn" data-mv="1" data-n="'+n+'">'+(steps()?'Ниже ↓':'Правее →')+'</button>':'')+(sec=='perebor'?'<button class="btn" data-pal="'+n+'">Этикетка</button>':'')+'</div>'}
 function rep(){
 const d=cur(),R=d.rows,tbl=SET.view!='list',open=!!R[ed],old=$('#tvw'),sl=old?old.scrollLeft:0;
-let h=dateRow()+regLine()+heroH()+(R.length?'<p class="sec">Заказы сегодня</p>':'');
+let h=dateRow()+regLine()+heroH()+(R.length&&!steps()?'<p class="sec">Заказы сегодня</p>':'');
 if(!R.length)h+='<div class="g card empty"><b>Отчёт пуст</b><button class="btn pri big" style="margin:0" data-act="start">Начать</button></div>';
-else{if(tbl)h+=open?edCard():tvHtml();
+else{if(steps())h+=quHtml();else if(tbl)h+=open?edCard():tvHtml();
 else h+=items(R).map((ix,n)=>{const i0=ix[0],r=R[i0];return i0==ed?(r.kind=='new'?newc(r,i0):r.g?gedit(ix):edit(r,i0)):(r.g?gsum(ix,n+1):sumr(r,i0,n+1))}).join('');
 h+=(R[ed]&&R[ed].kind=='new'?'':'<button class="btn add g tvadd" data-addg="1">+ Добавить заказ</button>')+'<button class="btn big fin" data-act="finish">Закончить отчёт</button>'}
 $('#in').innerHTML=h+'<datalist id="dr">'+names()+'</datalist>';
@@ -1051,10 +1127,17 @@ else if(edOn()){closeEd();rep()}
 else if(tb=='hs'&&(HF.day||HF.range||HF.q))clearH();
 else if(PH.length||tb!='in'||win)pageBack();
 else clearH()}
-function syncHist(){if(hWait||hOff)return;const n=layers();
+const CW=typeof window.CloseWatcher=='function'&&/Android/i.test(navigator.userAgent);
+let cw=null;
+function cwSync(){const n=layers();
+if(n&&!cw){cw=new CloseWatcher();cw.onclose=()=>{cw=null;backStep();cwSync()}}
+else if(!n&&cw){cw.destroy();cw=null}}
+/* записи истории, оставшиеся от прошлой версии, убираем */
+if(CW&&hN){history.go(-hN);hN=0}
+function syncHist(){if(hOff)return;if(CW){cwSync();return}if(hWait)return;const n=layers();
 while(hN<n)history.pushState({n:++hN},'');
 if(hN>n){const k=hN-n;hN=n;hWait=setTimeout(()=>{hWait=0},1000);history.go(-k)}}
-addEventListener('popstate',e=>{if(hOff)return;const at=(e.state&&e.state.n)||0;
+addEventListener('popstate',e=>{if(hOff||CW)return;const at=(e.state&&e.state.n)||0;
 /* это ответ на наш собственный history.go */
 if(hWait){clearTimeout(hWait);hWait=0;hN=at;syncHist();return}
 hN=at;let n=layers();const stop=Math.max(0,Math.min(at,n-1));
@@ -1118,16 +1201,8 @@ else if(HF.s){const t=hsum(docs),n=t.days.size,z=t.orders.size;
 h+='<div class="g card hsum"><small>'+OUTL[HF.s]+' '+per+'</small><span class="big">'+F(t.out)+' <i>шт</i></span>'+hgrid([[n,plur(n,'день','дня','дней')+' с отчётом'],[z,plur(z,'заказ','заказа','заказов')],[Math.round(t.out/n),'в среднем за день']].concat(hmet(HF.s,t)))+'</div>'}
 else{const R=keys.map(k=>({k,l:docs.filter(d=>d.sec==k)})).filter(x=>x.l.length).map(x=>({k:x.k,t:hsum(x.l)})),max=Math.max(1,...R.map(x=>x.t.out));
 h+='<div class="g card hsum"><small>'+(HF.range?'За период':mName(m))+' · по участкам</small>'+R.map(({k,t})=>'<button class="hsrow" data-hs="'+k+'"><span class="l1"><b>'+SEC[k].l+'</b><span><b>'+F(t.out)+'</b> шт</span></span><span class="bar"><i style="width:'+Math.round(t.out/max*100)+'%"></i></span><small>'+OUTL[k]+' · '+t.days.size+' дн. · '+zak(t.orders.size)+' · брак '+F(t.brak)+'</small></button>').join('')+'</div>'}
-if(docs.length&&!HF.range){const y=+m.slice(0,4),mm=+m.slice(5),len=new Date(y,mm,0).getDate(),off=(new Date(y,mm-1,1).getDay()+6)%7,by={};
-docs.forEach(d=>{const b=by[d.date]||(by[d.date]={v:0,n:0});b.v+=outOf(d);b.n++});
-const max=Math.max(1,...Object.values(by).map(b=>b.v));
-h+='<div class="g cal">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(w=>'<span class="wd">'+w+'</span>').join('')+'<span></span>'.repeat(off);
-for(let i=1;i<=len;i++){const day=m+'-'+String(i).padStart(2,'0'),b=by[day],now=day==t0?' now':'';
-h+=b?'<button class="d'+now+(HF.day==day?' pick':'')+'" data-hd="'+day+'" style="--k:'+(HF.s?Math.round(16+b.v/max*30):24)+'%" aria-pressed="'+(HF.day==day)+'" aria-label="'+dayName(day)+'">'+i+'<small>'+(HF.s?F(b.v):'•'.repeat(b.n))+'</small></button>':'<span class="d'+now+'">'+i+'</span>'}
-h+='</div><p class="hint">'+(HF.day?'Показан один день':'Нажмите на день, чтобы посмотреть только его')+'</p>'}
-if(HF.day&&!HF.range)h+='<button class="btn hall" data-hd="'+HF.day+'">Показать весь месяц</button>';
 let pd='';
-(HF.day&&!HF.range?docs.filter(d=>d.date==HF.day):docs).forEach(d=>{const k=K(d.sec,d.date),open=HF.open[k]!=null?HF.open[k]:!!HF.day;
+docs.forEach(d=>{const k=K(d.sec,d.date),open=!!HF.open[k];
 if(!HF.s&&d.date!=pd){pd=d.date;h+='<p class="hday">'+dayName(d.date)+'</p>'}
 h+=hcard(d,HF.s?dayName(d.date):SEC[d.sec].l,open)});
 $('#hres').innerHTML=h}
@@ -1162,9 +1237,12 @@ else if(d.m!=null){MAP[d.m]=t.value;sm()}
 else if(d.i!=null){cur().rows[d.i][d.k]=t.value;upd()}});
 document.addEventListener('click',e=>{const t=e.target;if(t.id=='ov'){stClose();return}if((t.id=='dp'||t.id=='hmp')&&t.showPicker){try{t.showPicker()}catch(x){}return}
 if(openEl&&!t.closest('.acts')){const was=openEl.contains(t);closeRow();if(was)return}
-if(tsel&&!t.closest('#kpd,#tvw'))tvClose();
+if(tsel&&!t.closest('#kpd,#tvw,#quw'))tvClose();
 const b=t.closest('button,.li[data-ed]');if(!b)return;const d=b.dataset,R=cur().rows;vib(6);
 if(d.kp!=null){kpKey(d.kp);return}
+if(d.qusave){quSave();return}
+if(d.qu!=null){quToggle(+d.qu);return}
+if(d.qudel!=null){if(b.dataset.sure)quDelete(+d.qudel);else{b.dataset.sure=1;b.textContent='Точно убрать?'}return}
 if(d.cell!=null){const os=tvOrders(),o=os.find(x=>x.n==+d.cell),df=tvDefs(os).find(x=>x.id==d.f);if(o&&df)tvSelect(o,df);return}
 if(d.mv!=null){const its=items(R),a=+d.n,z2=a+ +d.mv;if(!its[a]||!its[z2]){say('Дальше некуда');return}const ni=its.slice();[ni[a],ni[z2]]=[ni[z2],ni[a]];const flat=[].concat(...ni.map(ix=>ix.map(i=>R[i])));R.splice(0,R.length,...flat);ed=-1;rep();return}
 if(d.pal!=null){palOpen(+d.pal);return}
@@ -1211,7 +1289,7 @@ else if(d.act=='rsadd'){const v=Sx(($('#rsin')||{}).value);if(!v)return;if(!RESP
 else if(d.act=='ivprev'){INV.prev=INV.prev===false;persist();iv();upd()}
 else if(d.act=='ivclr'){if(b.dataset.sure){invList(vd).items.forEach(x=>{INV.sent[x.sk]='skip'});persist();iv();upd();say('Список очищен')}else{b.dataset.sure=1;b.textContent='Точно очистить?'}}
 else if(d.act=='ivrst'){const lb=INV.prev===false?0:(SET.lb||7),lo=new Date(Date.parse(vd)-lb*864e5).toISOString().slice(0,10);Object.keys(INV.sent).forEach(k=>{if(INV.sent[k]=='skip'&&k.slice(0,10)>=lo&&k.slice(0,10)<=vd)delete INV.sent[k]});persist();iv();upd()}
-else if(d.dupi!=null){const its=items(R),ix=its[+d.dupi];if(!ix)return;const er=R[ed],g='g'+Date.now().toString(36),cp=ix.map(i=>{const c=JSON.parse(JSON.stringify(R[i]));if(c.g)c.g=g;return c});R.splice(ix[ix.length-1]+1,0,...cp);ed=er?R.indexOf(er):-1;pi=-1;if(SET.view!='list'){ed=-1;say('Копия добавлена в таблицу')}rep()}
+else if(d.dupi!=null){const its=items(R),ix=its[+d.dupi];if(!ix)return;const er=R[ed],g='g'+Date.now().toString(36),cp=ix.map(i=>{const c=JSON.parse(JSON.stringify(R[i]));if(c.g)c.g=g;delete c._ok;return c});R.splice(ix[ix.length-1]+1,0,...cp);ed=er?R.indexOf(er):-1;pi=-1;if(SET.view!='list'){ed=-1;say(steps()?'Копия добавлена':'Копия добавлена в таблицу')}rep()}
 else if(d.rmi!=null){const its=items(R),ix=its[+d.rmi];if(!ix)return;const er=R[ed],del=new Set(ix.map(i=>R[i]));for(let j=R.length-1;j>=0;j--)if(del.has(R[j]))R.splice(j,1);ed=er&&!del.has(er)?R.indexOf(er):-1;rep()}
 else if(d.act=='evsave'&&ev){INV.ed[ev.sk]={fact:ev.fact,col:ev.col,cel:ev.cel,cv:ev.cv};persist();stClose();iv();upd()}
 else if(d.act=='evreset'&&ev){delete INV.ed[ev.sk];persist();stClose();iv();upd()}
@@ -1251,7 +1329,7 @@ const TOUR=[{tab:'in',sel:'.tbar',t:'Участок и ответственны�
 {tab:'in',sel:'#in [data-tile="iv"]',t:'Накладная',d:'Листы с первой линии. Из накладной появляются задания.'},
 {tab:'dv',sel:'#nav [data-tab="dv"]',t:'Документ',d:'Все отчёты дня списком. Щипок увеличивает, печать одной кнопкой.'},
 {tab:'dv',sel:'.gear',t:'Настройки',d:'Тема, жесты, резервная копия.'},
-{tab:'in',sel:null,t:'Таблица и жесты',d:'Нажмите ячейку, чтобы ввести число, или номер заказа, чтобы открыть карточку. Свайп переключает окна.'}];
+{tab:'in',sel:null,t:'Заказы по очереди',d:'Введите, сколько сделано, и нажмите «Сохранить»: откроется следующий заказ. Свайп переключает окна.'}];
 let tI=0;const tourOn=()=>$('#tour').classList.contains('on');
 function tourStart(){winHide('');tI=0;$('#tour').classList.add('on');document.documentElement.classList.add('ovo');tourShow()}
 function tourEnd(){$('#tour').classList.remove('on');document.documentElement.classList.remove('ovo');sv('tour',1);PH=[];HF.day=HF.q='';HF.range=false;HF.a=HF.b='';winHide('');showTab('in')}
@@ -1302,7 +1380,7 @@ const setMouse=v=>document.documentElement.classList.toggle('mouse',v);
 setMouse(matchMedia('(hover:hover) and (pointer:fine)').matches&&!navigator.maxTouchPoints);
 ['pointerdown','pointermove'].forEach(n=>document.addEventListener(n,e=>{if(e.pointerType=='mouse')setMouse(true);else if(e.pointerType=='touch')setMouse(false)},{passive:true,capture:true}));
 document.addEventListener('keydown',e=>{if(e.key!='Escape'||e.defaultPrevented||(e.target.type=='search'&&e.target.value))return;
-if(layers()>0){e.preventDefault();history.back()}});
+if(!CW&&layers()>0){e.preventDefault();history.back()}});
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.li'))e.preventDefault()});
 /* Нижние окна: закрытие свайпом вниз */
 let sdy=null,sy0=0;
@@ -1337,7 +1415,7 @@ const newDay=()=>{if(!man&&vd!=today()){closeEd();vd=today();all();syncHist()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});setInterval(newDay,60000);
 applyTheme();
 buildIdx();all();showTab(TABS.includes(SET.start)?SET.start:'in');if(SET.start=='iv')winShow('iv','');
-if(hN)syncHist();
+if(hN||CW)syncHist();
 if(ld('regurl','')&&(!REG||(SET.regH>0&&Date.now()-REG.t>SET.regH*36e5)))loadReg();
 if(!ld('tour',0))setTimeout(tourStart,900);
 if(GF&&(!GFD||Date.now()-GFD.t>3e5))gfLoad();

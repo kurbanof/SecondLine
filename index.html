@@ -513,18 +513,77 @@ nav button{border-radius:18px}
 @keyframes spTwinkle{0%{transform:scale(1) rotate(0)}35%{transform:scale(0) rotate(0)}70%{transform:scale(1.5) rotate(90deg)}100%{transform:scale(1) rotate(90deg)}}
 #splash.calm *{animation:none!important}
 @media print{#splash{display:none}}
+
+/* ---------- v19: выравнивание заставки и исправления вёрстки ---------- */
+/* значок заставки встаёт ровно туда, где его показал Android (центр всего экрана, а не окна) */
+#splash svg{position:relative;top:calc(-1*var(--sy,0px))}
+.sp-b1{animation-delay:0s}.sp-b2{animation-delay:.07s}.sp-b3{animation-delay:.14s}
+.sp-pie{animation-delay:.05s}
+.sp-l1{animation-delay:.12s}.sp-l2{animation-delay:.2s}.sp-l3{animation-delay:.28s}
+.sp-box{animation-delay:0s}
+.sp-check{animation:spCheck .85s .1s cubic-bezier(.4,0,.2,1) both}
+@keyframes spCheck{0%{stroke-dashoffset:0}28%{stroke-dashoffset:-100}28.1%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}
+.sp-s4{animation-delay:.1s}.sp-s3{animation-delay:.17s}.sp-s2{animation-delay:.24s}.sp-s1{animation-delay:.31s}.sp-s0{animation-delay:.38s}
+.sp-broom{animation-delay:0s}
+.sp-t1{animation-delay:.2s}.sp-t2{animation-delay:.42s}
+
+/* кнопка-подпись (выбор файла) выглядит как обычная кнопка */
+label.btn,label.btn.big,label.btn.add{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;cursor:pointer;box-sizing:border-box}
+label.btn svg{width:20px;height:20px;flex:none}
+.sheet h4+input,.sheet h4+.sbtn,.sheet h4+p{margin-top:0}
+.sheet .btn.wide{width:100%;margin:10px 0 0}.sheet h4+.btn.wide{margin-top:0}
+.sheet .sinfo{margin:0 0 4px;color:var(--mut);font-size:14px;text-align:center}
+.sheet .snote{font-size:12.5px;line-height:1.45;color:var(--mut);margin:12px 4px 0;text-align:center}
+.sheet a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+.sheet ol.steps{margin:0 0 10px;padding:0 4px 0 24px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.sheet ol.steps b{color:var(--ink);font-weight:600}
+.sheet .keybox{display:block;width:100%;box-sizing:border-box;padding:14px 12px;border:1px dashed var(--edge);border-radius:16px;background:var(--fld);color:var(--ink);font:600 15px/1.3 Onest,system-ui,sans-serif;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sheet pre.rules{margin:10px 0 0;padding:10px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--fld);color:var(--mut);font:12px/1.45 Onest,system-ui,sans-serif;white-space:pre-wrap;word-break:break-word;-webkit-user-select:all;user-select:all;text-align:left}
+.sheet .keybox.all{white-space:normal;word-break:break-all;-webkit-user-select:all;user-select:all}
+.sheet .serr{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);font-size:14px;text-align:center}
+.gear{position:relative}
+.gear.syerr::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+
+/* подсказка обучения помещается на узком экране */
+.tfoot{gap:8px}.tfoot .btn{flex:none;min-width:0;padding:0 12px}.tdots{gap:4px;min-width:0}.tdots i{width:6px;height:6px}.tdots i.on{width:14px}
+/* всплывающее сообщение не сжимается в узкий столбик */
+#ts{width:max-content;max-width:min(calc(100% - 32px),420px);box-sizing:border-box}
+/* шапка и нижняя панель не налезают на прокрученное содержимое */
+.top::before{height:auto;bottom:-16px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+.dock::before{height:auto;top:-14px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+/* плотный режим: цветная шапка карточки точно по краям */
+:root[data-dens="compact"] .bnd{margin:-11px -11px 10px}
+/* без системных стрелок и шрифтов */
+input[list]::-webkit-calendar-picker-indicator{display:none!important}
+.src{appearance:none;-webkit-appearance:none;background:var(--fld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a929b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;padding-right:34px;text-overflow:ellipsis}
+.wat{font:14px/1.55 Onest,system-ui,sans-serif;resize:none}
+.reg2.gfl{align-items:center;gap:8px;margin:0 0 10px;padding:8px 8px 8px 14px}.gfl .btn{font-size:14px;min-height:40px}.gfl .btn.gfu{width:40px;padding:0;display:grid;place-items:center}.gfl .gfu svg{width:18px;height:18px}
+#tkw.searching>.hint:not(.qnone){display:none}
+:root[data-theme="dark"] .dot{box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+#dvnone{display:none}#dv.dvnone>#dvnone{display:block}#dv.dvnone>#pz,#dv.dvnone>.prt{display:none}
+@media (max-width:359px){.hm{gap:4px}.hm label{font-size:14px}.hm .harr{width:36px;min-width:36px}.hm .chip{padding:0 10px}}
+@media (max-width:599px){html.mouse .li.v-swipe>.acts button{width:46px}html.mouse .li.v-swipe>.acts button span{display:none}}
+/* длинная фамилия переносится, крестик остаётся внутри карточки */
+.srow .rpick{flex:1;min-width:0;overflow-wrap:anywhere}.srow .btn.x.del{flex:none}
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 1024 1024" aria-hidden="true"><g class="sp-doc"><path fill="#fbf0e0" d="M296 212H650L721 283V610H272V236Q272 212 296 212Z"/><path fill="#f7941f" d="M650 212L721 283H665Q650 283 650 268Z"/><rect class="sp-bar sp-b1" x="327" y="327" width="35" height="61" rx="4" fill="#f5921e"/><rect class="sp-bar sp-b2" x="383" y="297" width="35" height="91" rx="4" fill="#f5921e"/><rect class="sp-bar sp-b3" x="437" y="263" width="35" height="125" rx="4" fill="#f5921e"/><g class="sp-pie"><path fill="#f5921e" d="M584 335V265A70 70 0 1 0 654 335Z"/><path fill="#111113" d="M591 328V265Q650 270 654 328Z"/></g><rect class="sp-ln sp-l1" x="509" y="432" width="176" height="19" rx="9.5" fill="#17171a"/><rect class="sp-ln sp-l2" x="509" y="472" width="176" height="19" rx="9.5" fill="#17171a"/><rect class="sp-ln sp-l3" x="509" y="511" width="131" height="19" rx="9.5" fill="#17171a"/></g><g class="sp-box"><path fill="#111113" stroke="#111113" stroke-width="24" stroke-linejoin="round" d="M127 464L310 422L468 475L468 644L248 742L127 678Z"/><path fill="#f6992a" d="M127 464L248 518L248 742L127 678Z"/><path fill="#f89526" d="M248 518L468 475L468 644L248 742Z"/><path fill="#fda62f" d="M127 464L310 422L468 475L248 518Z"/><path fill="#c26a14" d="M132 470L143 475L143 682L132 677Z"/><path fill="#c26a14" d="M152 479L163 484L163 693L152 687Z"/><path fill="#c26a14" d="M172 488L183 493L183 704L172 698Z"/><path fill="#c26a14" d="M192 497L203 502L203 714L192 708Z"/><path fill="#c26a14" d="M212 506L223 511L223 725L212 719Z"/><path fill="#c26a14" d="M233 515L244 520L244 736L233 730Z"/><path fill="#c66e14" d="M218 443L260 433L391 487L337 498Z"/><path fill="#c46b13" d="M337 498L391 487L391 532L338 542Z"/><path class="sp-check" d="M312 610L350 648L423 566" pathLength="100" fill="none" stroke="#111113" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/></g><g class="sp-stack"><path fill="#111113" stroke="#111113" stroke-width="22" stroke-linejoin="round" d="M360 691L518 640L649 678L649 762L494 813L360 775Z"/><path fill="#f8982a" class="sp-sheet sp-s4" d="M360 763L494 801L649 750L649 762L494 813L360 775Z"/><path fill="#f8982a" class="sp-sheet sp-s3" d="M360 742L494 780L649 729L649 741L494 792L360 754Z"/><path fill="#f8982a" class="sp-sheet sp-s2" d="M360 721L494 759L649 708L649 720L494 771L360 733Z"/><path fill="#f8982a" class="sp-sheet sp-s1" d="M360 700L494 738L649 687L649 699L494 750L360 712Z"/><path fill="#fda62f" class="sp-sheet sp-s0" d="M360 691L518 640L649 678L494 729Z"/></g><g class="sp-broom"><path fill="#111113" stroke="#111113" stroke-width="24" stroke-linejoin="round" d="M675 576Q682 546 712 547L733 552L772 563L813 590L808 626L800 640L809 704L776 704L737 697L700 680L664 667L629 643L672 590Z"/><path d="M821 431L752 548" stroke="#f8982a" stroke-width="43" stroke-linecap="round" fill="none"/><path fill="#f8982a" d="M675 576Q682 546 712 547L733 552L748 540L772 563L803 579Q816 588 813 603L808 624Q805 632 797 628L679 584Q673 582 675 576Z"/><path fill="#fbf0e0" d="M672 593L693 602L653 659L629 643Z"/><path fill="#fbf0e0" d="M698 605L722 614L688 677L664 667Z"/><path fill="#fbf0e0" d="M727 616L750 624L728 690L700 680Z"/><path fill="#fbf0e0" d="M754 626L777 633L767 700L737 697Z"/><path fill="#fbf0e0" d="M782 635L800 640L809 704L776 704Z"/></g><path class="sp-star sp-t1" fill="#fbf0e0" d="M851 521Q857.8 548.2 885 555Q857.8 561.8 851 589Q844.2 561.8 817 555Q844.2 548.2 851 521Z"/><path class="sp-star sp-t2" fill="#fbf0e0" d="M876 605Q880.6 623.4 899 628Q880.6 632.6 876 651Q871.4 632.6 853 628Q871.4 623.4 876 605Z"/></svg></div>
 <script>(()=>{const s=document.getElementById('splash');let o={};try{o=JSON.parse(localStorage.getItem('set2'))||{}}catch(e){}
 const calm=o.anim===false||matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm)s.classList.add('calm');
-const off=()=>{if(s.classList.contains('out'))return;s.classList.add('out');setTimeout(()=>{s.remove();dispatchEvent(new Event('splashend'))},320)};
-s.addEventListener('click',off);setTimeout(off,calm?350:1550)})()</script>
+/* системная картинка стоит по центру всего экрана, окно приложения ниже строки состояния: поднимаем значок на эту разницу */
+const place=()=>{let y=0;const gap=screen.height-innerHeight;
+if(matchMedia('(display-mode:standalone)').matches&&innerHeight>innerWidth&&gap>0&&gap<170){
+const p=document.createElement('i');p.style.cssText='position:absolute;visibility:hidden;height:env(safe-area-inset-bottom,0px)';s.appendChild(p);const b=p.offsetHeight;p.remove();
+y=b>0?gap/2:gap>=84?gap/2-48:gap*.1}
+s.style.setProperty('--sy',Math.max(-12,Math.min(28,y)).toFixed(1)+'px')};
+place();addEventListener('resize',place);
+const off=()=>{if(s.classList.contains('out'))return;removeEventListener('resize',place);s.classList.add('out');setTimeout(()=>{s.remove();dispatchEvent(new Event('splashend'))},320)};
+s.addEventListener('click',off);setTimeout(off,calm?350:1350)})()</script>
 <div class="top" id="top"><div class="g tbar"><div class="tl"><div class="sel"><small>Участок</small><select id="sec" aria-label="Участок"></select></div><div class="sel" id="hselbox" style="display:none"><small>Участок</small><select id="hsel" aria-label="Участок в истории"></select></div><div class="ttl" id="ttl"><small>Раздел</small><b id="ttlt"></b></div></div><button class="rs" data-act="rsopen" aria-label="Ответственный"><span class="av" id="rsav">+</span><span id="rsn">Ответственный</span></button><button class="gear" data-act="stopen" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button></div></div>
 <section id="in"></section>
 <section id="sm"></section>
-<section id="dv"><div class="sgm np" id="dkseg" style="--n:3;--i:0"><i class="th"></i><button data-kind="sec">Отчёты</button><button data-kind="sum">Итог дня</button><button data-kind="inv">Накладная</button></div><div class="np" id="palbar" style="display:none;margin-bottom:8px"><button class="btn" data-kind="sec">← К отчётам</button></div><div class="pvz" id="pz"><div id="wr"><div class="bsh" id="doc"></div></div></div><button class="btn prt big np" data-act="print">Печать</button></section>
+<section id="dv"><div class="sgm np" id="dkseg" style="--n:3;--i:0"><i class="th"></i><button data-kind="sec">Отчёты</button><button data-kind="sum">Итог дня</button><button data-kind="inv">Накладная</button></div><div class="np" id="palbar" style="display:none;margin-bottom:8px"><button class="btn" data-kind="sec">← К отчётам</button></div><div class="g card empty np" id="dvnone"></div><div class="pvz" id="pz"><div id="wr"><div class="bsh" id="doc"></div></div></div><button class="btn prt big np" data-act="print">Печать</button></section>
 <section id="hs"></section>
 <div class="dock"><nav id="nav" class="g"><i></i><button data-tab="in" aria-label="Отчёт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9-9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg></button><button data-tab="sm" aria-label="Итог дня"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="6" height="8" rx="1"/><rect x="9" y="8" width="6" height="12" rx="1"/><rect x="15" y="4" width="6" height="16" rx="1"/></svg></button><button data-tab="dv" aria-label="Документ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h6"/></svg></button><button data-tab="hs" aria-label="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4M3 4v4h4"/></svg></button></nav></div>
 <div class="wsh" id="wsh"></div>
@@ -539,7 +598,7 @@ const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 const N=v=>parseFloat(String(v||'').replace(',','.').replace(/\s/g,''))||0;
 const F=v=>(Math.round(v*100)/100).toLocaleString('ru-RU');
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(!sv.full){sv.full=1;setTimeout(()=>say('Память приложения переполнена: сохраните резервную копию'),0)}}};
 const MO='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
 const MON='ЯНВАРЬ ФЕВРАЛЬ МАРТ АПРЕЛЬ МАЙ ИЮНЬ ИЮЛЬ АВГУСТ СЕНТЯБРЬ ОКТЯБРЬ НОЯБРЬ ДЕКАБРЬ'.split(' ');
 const D=d=>{const[y,m,x]=d.split('-');return '«'+x+'» '+MO[m-1]+' '+y+' г.'};
@@ -563,16 +622,17 @@ const K=(s,d)=>s+'|'+d;
 let DB=ld('docs',{}),SUMD=ld('sum',{}),MAP=ld('map',null)||{vik:'viking.m',av:'flat.m',fsa:'falts.j',kar:'perebor.p'};
 let sec=ld('sec','viking'),vd=today(),man=false,ed=-1,fx=false,pi=-1,dk='sec',HF={a:'',b:'',s:'',m:'',day:'',range:false,open:{},q:''};
 if(!SEC[sec])sec='viking';
-for(const k in DB){if(!SEC[DB[k].sec])delete DB[k]}
+for(const k in DB){if(!DB[k]||!SEC[DB[k].sec]||!Array.isArray(DB[k].rows))delete DB[k]}
 /* «Клей ПВА» раньше хранился под тем же ключом g, что и номер группы заказа */
-for(const k in DB){const d=DB[k];if(d.sec=='falts')(d.rows||[]).forEach((r,i)=>{if(r.g!=null&&!/^g[0-9a-z]{7,10}$/.test(r.g)){r.kl=r.g;if(r.kind)r.g='g'+Date.now().toString(36)+i;else delete r.g}})}
+for(const k in DB){const d=DB[k];if(d.sec=='falts')(d.rows||[]).forEach((r,i)=>{if(r.g!=null&&!/^g[0-9a-z]{7,}$/.test(r.g)){r.kl=r.g;if(r.kind)r.g='g'+Date.now().toString(36)+i;else delete r.g}})}
 for(const k in MAP){if(!MAP[k]||!SEC[MAP[k].split('.')[0]])delete MAP[k]}
 const cur=()=>DB[K(sec,vd)]||(DB[K(sec,vd)]={sec,date:vd,rows:[],done:false});
-function persist(){const o={};for(const k in DB){const d=DB[k],r=d.rows.filter(ne);if(r.length)o[k]={sec:d.sec,date:d.date,rows:r,done:!!d.done,resp:d.resp}}sv('docs',o);sv('sec',sec);sv('sum',SUMD);sv('map',MAP);sv('inv',INV);sv('resp2',RESP);sv('tasks',TASKS);sv('pal',PAL)}
+function persist(){if(hOff)return;const o={};for(const k in DB){const d=DB[k],r=d.rows.filter(ne);if(r.length)o[k]={sec:d.sec,date:d.date,rows:r,done:!!d.done,resp:d.resp}}sv('docs',o);sv('sec',sec);sv('sum',SUMD);sv('map',MAP);sv('inv',INV);sv('resp2',RESP);sv('tasks',TASKS);sv('pal',PAL);syMark()}
 /* листы заготовки в выпуск не входят: считаются только изделия */
 const isSheet=(C,r,k)=>r.kind=='gl'&&k==C.cnt;
 const outOf=d=>{const C=SEC[d.sec];return d.rows.reduce((a,r)=>a+(isSheet(C,r,C.o)?0:N(r[C.o])),0)};
 const say=m=>{const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>t.style.display='none',2600)};
+const ask=(b,t)=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.dataset.was=b.innerHTML;b.textContent=t;return false};
 /* Настройки приложения */
 const SD={ls:'swipe',lb:7,style:'dash',mode:'auto',anim:true,swipe:true,haptic:true,focus:true,start:'in',dens:'normal',regH:6,fit:true,view:'steps'};
 let SET=Object.assign({},SD,ld('set2',{})),DIP=null;
@@ -597,17 +657,18 @@ function stHtml(){const reg=REG?REG.rows.length+' ТК · '+DM(REG.t):'не за
 return shTop('Настройки')
 +'<h4>Оформление</h4><div class="g sgrp">'+stFull('Отчет',stSeg('view',[['steps','По очереди'],['table','Таблица'],['list','Список']]))+stFull('Стиль',stSeg('style',[['dash','Дашборд'],['matte','Матовый'],['graphite','Графит']]))+stFull('Тема',stSeg('mode',[['auto','Авто'],['light','Белая'],['dark','Тёмная']]))+stFull('Списки',stSeg('ls',[['swipe','Жесты'],['cards','Карточки'],['chips','Чипы']]))+stFull('Плотность',stSeg('dens',[['normal','Обычная'],['compact','Компактная']]))+'</div>'
 +'<h4>Поведение</h4><div class="g sgrp">'+stTgl('anim','Анимации')+stTgl('swipe','Свайп между вкладками')+stTgl('haptic','Вибрация')+stTgl('focus','Курсор в первое поле')+stFull('Открывать при запуске',stSeg('start',[['in','Отчет'],['sm','Итог'],['iv','Накладная'],['hs','История']]))+'</div>'
++'<h4>Синхронизация</h4><div class="g sgrp">'+stRow('Между устройствами','<span id="sysm">'+syText()+'</span>','<button class="btn x" data-act="sync">'+(SC?'Открыть':'Настроить')+'</button>')+'</div>'
 +'<h4>Данные</h4><div class="g sgrp">'+stFull('Реестр ТК · '+reg,'<div class="sbtn"><button class="btn" data-act="regopen">'+(REG?'Изменить':'Добавить')+'</button>'+(ld('regurl','')?'<button class="btn" data-act="regr">Обновить</button>':'')+'</div>')+(ld('regurl','')?stFull('Автообновление реестра',stSeg('regH',[[1,'1 ч'],[6,'6 ч'],[24,'Сутки'],[0,'Вручную']])):'')
 +stFull('Гофролиния · '+gf,GF?'<div class="sbtn"><button class="btn" data-act="gfr">Обновить</button><button class="btn" data-act="gfx">Отключить</button></div>':'')
 +stFull('Невыданные листы в накладной',stSeg('lb',[[1,'1 день'],[3,'3 дня'],[7,'7 дней'],[30,'30 дней']]))
 +stFull('Резервная копия','<div class="sbtn"><button class="btn" data-act="bkdl">Сохранить файл</button><button class="btn" data-act="bkimp">Загрузить</button></div>')+'</div>'
 +'<h4>Печать</h4><div class="g sgrp">'+stTgl('fit','Вписывать в лист')+'</div>'
-+'<h4>Приложение</h4><div class="g sgrp">'+stRow('Обучение','','<button class="btn x" data-act="tour">Показать</button>')+(DIP?stRow('Установить на телефон','','<button class="btn x" data-act="pwa">Установить</button>'):'')+stRow('Версия','','<span class="mut">v18</span>')+stRow('Сбросить все данные','','<button class="btn x del" data-act="rstall">Сбросить</button>')+'</div>'}
++'<h4>Приложение</h4><div class="g sgrp">'+stRow('Обучение','','<button class="btn x" data-act="tour">Показать</button>')+(DIP?stRow('Установить на телефон','','<button class="btn x" data-act="pwa">Установить</button>'):'')+stRow('Версия','','<span class="mut">v19</span>')+stRow('Сбросить все данные','','<button class="btn x del" data-act="rstall">Сбросить</button>')+'</div>'}
 let shBack=null;
 const stOpen=()=>{$('#sheet').dataset.k='set';$('#sheet').innerHTML=stHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')};
 const stClose=()=>{if(shBack!=null){const y=shBack;shBack=null;stOpen();$('#sheet').scrollTop=y;return}$('#ov').classList.remove('on');document.documentElement.classList.remove('ovo')};
 const stRefresh=()=>{const y=$('#sheet').scrollTop;$('#sheet').innerHTML=stHtml();$('#sheet').scrollTop=y};
-const KEYS=['pal','docs','sum','map','inv','resp2','set2','gf','tasks'];
+const KEYS=['pal','docs','sum','map','inv','resp2','set2','gf','tasks','was'];
 
 
 /* Реестр техкарт: ссылки на таблицу в коде нет, её вставляет пользователь */
@@ -620,7 +681,7 @@ function migT(a){const m=new Map();(a||[]).forEach(t=>{const k=t.c?t.k:(t.order+
 let PAL=Object.assign({sup:'ООО "ЭКОТАР"',type:'невозврат',fmt:'1200*800',plus:'0',no:{}},ld('pal',{})),pf=null,TASKS=migT(ld('tasks',[])),WAS=ld('was',['viking','flat']);
 const LAT={A:'А',E:'Е',B:'В',C:'С',H:'Н',K:'К',M:'М',O:'О',P:'Р',T:'Т',X:'Х',Y:'У'};
 const nk=t=>String(t||'').toUpperCase().replace(/\s/g,'').replace(/[AEBCHKMOPTXY]/g,c=>LAT[c]);
-function csv(t){const R=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';R.push(r);r=[]}else f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R}
+function csv(t){const R=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');const hd=(t.match(/^.*техкарт.*$/im)||[''])[0],sep=hd.split(';').length>hd.split(',').length?';':',';for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==sep){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';R.push(r);r=[]}else f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R}
 function parseReg(t){const R=csv(t),hi=R.findIndex(r=>r.some(c=>/техкарт/i.test(c)));if(hi<0)return[];
 const H=R[hi].map(h=>h.toLowerCase().replace(/\s+/g,' ').trim()),ix=re=>H.findIndex(h=>re.test(h));
 const M={k:ix(/^№\s*техкарты/),c:ix(/^заказчик/),ty:ix(/^тип изделия/),zl:ix(/^заготовка длина/),zw:ix(/^заготовка ширина/),zs:ix(/^заготовка s$/),pl:ix(/^изделие длина/),pw:ix(/^изделие ширина/),ph:ix(/^изделие высота/),ps:ix(/^изделие s$/),pf:ix(/^профиль/),fc:ix(/^цвет лицевой/),mr:ix(/^кол-во мест на рот/),ma:ix(/^кол-во мест на апвл/),c1:ix(/^цвет 1$/),c2:ix(/^цвет 2$/),c3:ix(/^цвет 3$/),st:ix(/^статус/),vm:ix(/^викинг мин/),am:ix(/^апвл мин/)};
@@ -640,18 +701,19 @@ return g?L.map(x=>x+'&gid='+g).concat(L):L}
 async function fetchReg(u){for(const x of regUrls(u)){try{const r=await fetch(x,{cache:'no-store'});if(!r.ok)continue;const rows=parseReg(await r.text());if(rows.length)return rows}catch(e){}}return null}
 async function loadReg(){const u=ld('regurl','');if(!u)return false;regSt='load';regUI();const rows=await fetchReg(u);
 if(ld('regurl','')!==u)return false;if(rows){setReg(rows);return true}regSt='err';regUI();return false}
-const regText=()=>'Реестр ТК: '+REG.rows.length+' · обновлён '+DM(REG.t)+(regSt=='load'?' · обновляю…':regSt=='err'?' · не удалось обновить':ld('regurl','')?' ↻':' · из файла');
+const regText=()=>'Реестр ТК: '+REG.rows.length+' · обновлён '+DM(REG.t)+(regSt=='load'?' · обновляю…':regSt=='err'?' · не удалось обновить':ld('regurl','')?'\u00a0↻':' · из файла');
 function regLine(){if(REG)return '<button class="reg" data-act="regr">'+regText()+'</button>';
 if(regSt=='load')return '<p class="reg">Загрузка реестра ТК…</p>';
 return '<div class="g card regc"><span class="m"><b>Реестр ТК не добавлен</b><small>Нужен, чтобы заказ заполнялся по номеру техкарты</small></span><button class="btn pri" data-act="regopen">Добавить</button></div>'}
 function regUI(){if(tb=='in'&&ed<0)rep();else{const e=$('#in button.reg');if(e&&REG)e.textContent=regText()}
 if(win=='iv')iv();if($('#ov').classList.contains('on')&&$('#sheet').dataset.k=='set')stRefresh()}
 function regHtml(){const u=ld('regurl','');return shTop('Реестр техкарт')
-+'<p class="mut" style="margin:0 0 10px">'+(REG?'Загружено '+REG.rows.length+' ТК · '+DM(REG.t)+(u?' · по ссылке':' · из файла'):'Не добавлен')+'</p>'
-+'<input id="regin" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(u?'Вставьте новую ссылку':'Ссылка на Google Таблицу')+'">'
-+'<button class="btn pri big" style="margin:10px 0 0" data-act="regadd">'+(u?'Заменить ссылку':'Подключить')+'</button>'
-+'<div class="sbtn" style="margin-top:10px"><label class="btn">Файл CSV<input type="file" id="regf" accept=".csv,text/csv" hidden></label>'+(REG||u?'<button class="btn del" data-act="regdel">Удалить реестр</button>':'')+'</div>'
-+'<p class="mut" style="font-size:12.5px;margin:12px 4px 0">Ссылка и реестр хранятся только на этом телефоне: их нет ни в файле приложения, ни в резервной копии.</p>'}
++'<p class="sinfo">'+(REG?'Загружено '+REG.rows.length+' ТК · '+DM(REG.t)+(u?' · по ссылке':' · из файла'):'Реестр не добавлен')+'</p>'
++'<h4>По ссылке</h4><input id="regin" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(u?'Вставьте новую ссылку':'Ссылка на Google Таблицу')+'">'
++'<button class="btn pri big wide" data-act="regadd">'+(u?'Заменить ссылку':'Подключить')+'</button>'
++'<h4>Из файла</h4><label class="btn big wide">'+IC('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>')+'Выбрать файл CSV<input type="file" id="regf" accept=".csv,text/csv" hidden></label>'
++(REG||u?'<h4>Удаление</h4><button class="btn del big wide" data-act="regdel">Удалить реестр</button>':'')
++'<p class="snote">'+(SC&&SC.reg?'Реестр передаётся на ваши устройства только в зашифрованном виде.':'Ссылка и реестр хранятся только на этом устройстве.')+' Их нет ни в файле приложения, ни в резервной копии.</p>'}
 function regOpen(){const sh=$('#sheet');if($('#ov').classList.contains('on')&&sh.dataset.k=='set')shBack=sh.scrollTop;
 sh.dataset.k='reg';sh.innerHTML=regHtml();sh.scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
 async function regConnect(btn){const u=regNorm(($('#regin')||{}).value);if(!u){say('Это не похоже на ссылку');return}
@@ -705,12 +767,12 @@ const Sx=v=>String(v==null?'':v).trim(),arr=v=>Array.isArray(v)?v:(v&&typeof v==
 function gfParse(t){t=Sx(t);let b=null;const m=t.match(/#g=([A-Za-z0-9_-]+)/)||t.match(/^gofro-view:(\S+)$/)||t.match(/^gofro:(\S+)$/),dec=x=>JSON.parse(atob(x.replace(/-/g,'+').replace(/_/g,'/')));
 try{if(m)b=dec(m[1]);else if(t[0]=='{')b=JSON.parse(t);else if(/^[A-Za-z0-9+\/=_-]{20,}$/.test(t))b=dec(t)}catch(e){}
 return b&&/^https?:\/\//.test(b.u||'')&&/^[A-Za-z0-9_-]{8,80}$/.test(b.c||'')?{u:b.u.replace(/\/+$/,''),c:b.c}:null}
-async function gfLoad(){if(!GF)return;gfSt='load';gfUI();
+async function gfLoad(){if(!GF)return;const g0=GF;gfSt='load';gfUI();
 try{const r=await fetch(GF.u+'/'+GF.c+'.json',{cache:'no-store'});if(r.status==401||r.status==403)throw new Error('Доступ закрыт');if(!r.ok)throw new Error('Сервер ответил '+r.status);
 const j=await r.json();if(!j||typeof j!='object')throw new Error('В базе нет данных');
-GFD={t:Date.now(),reports:arr(j.reports).filter(x=>x&&!x.del&&/^\d{4}-\d{2}-\d{2}$/.test(Sx(x.date))).map(x=>({date:x.date,waste:Sx(x.waste),orders:arr(x.orders).map(o=>({order:Sx(o.order),tech:Sx(o.tech),customer:Sx(o.customer),len:Sx(o.len),wid:Sx(o.wid),fact:Sx(o.fact),plan:Sx(o.plan),bq:Sx(o.bq),bw:Sx(o.bw),bkg:Sx(o.bkg),op:Sx(o.op),rm:Sx(o.rm)}))})),
+if(GF!==g0)return;GFD={t:Date.now(),reports:arr(j.reports).filter(x=>x&&!x.del&&/^\d{4}-\d{2}-\d{2}$/.test(Sx(x.date))).map(x=>({date:x.date,waste:Sx(x.waste),orders:arr(x.orders).map(o=>({order:Sx(o.order),tech:Sx(o.tech),customer:Sx(o.customer),len:Sx(o.len),wid:Sx(o.wid),fact:Sx(o.fact),plan:Sx(o.plan),bq:Sx(o.bq),bw:Sx(o.bw),bkg:Sx(o.bkg),op:Sx(o.op),rm:Sx(o.rm)}))})),
 days:arr(j.days).filter(x=>x&&!x.del&&/^\d{4}-\d{2}-\d{2}$/.test(Sx(x.date))).map(x=>({date:x.date,m2:Sx(x.m2),ord:Sx(x.ord),sh:Sx(x.sh),brak:Sx(x.brak)}))};
-sv('gfd',GFD);gfSt=''}catch(e){gfSt='err:'+(e instanceof TypeError?'нет связи':e.message||'ошибка')}
+sv('gfd',GFD);gfSt=''}catch(e){if(GF!==g0)return;gfSt='err:'+(e instanceof TypeError?'нет связи':e.message||'ошибка')}
 gfUI()}
 const gfUI=()=>{if(win=='iv')iv();else if(tb=='in'&&gfSt!='load')heroPatch()};
 const destOf=x=>{if(!x)return'';const v=N(x.vm)>0,a=N(x.am)>0;if(v&&a)return'Викинг/АПВЛ';if(a)return'АПВЛ';if(v)return'Викинг';return N(x.mr)?'Викинг':N(x.ma)?'АПВЛ':''};
@@ -726,9 +788,10 @@ function ivCtl(d){const lb=INV.prev===false?0:(SET.lb||7),lo=new Date(Date.parse
 return '<div class="g card ivc"><div class="srow"><span class="m"><b>Прошлые дни</b></span><button class="tgl" role="switch" aria-checked="'+(INV.prev!==false)+'" data-act="ivprev" aria-label="Прошлые дни"></button></div><div class="sbtn" style="margin-top:6px"><button class="btn del" data-act="ivclr">Очистить список</button>'+(n?'<button class="btn" data-act="ivrst">Вернуть убранные ('+n+')</button>':'')+'</div></div>'}
 const invNo=d=>INV.no[d]||String((INV.ctr||0)+1);
 function gfLine(){if(!GF)return'';const e=gfSt.indexOf('err:')==0;
-return '<div class="reg2"><button class="reg" data-act="gfr">Гофролиния: '+(gfSt=='load'?'обновляю…':e?'не удалось обновить ('+E(gfSt.slice(4))+')':GFD?'обновлено '+DM(GFD.t)+' ↻':'загрузка…')+'</button><button class="reg" data-act="gfx">Отключить</button></div>'}
+return '<div class="card g regc reg2 gfl"><span class="m"><b>Гофролиния</b><small>'+(gfSt=='load'?'Обновляю…':e?'Не удалось обновить ('+E(gfSt.slice(4))+')':GFD?'Обновлено '+DM(GFD.t):'Загрузка…')+'</small></span>'
++'<button class="btn gfu" data-act="gfr" aria-label="Обновить гофролинию">'+IC('<path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/>')+'</button><button class="btn" data-act="gfx">Отключить</button></div>'}
 function iv(){const d=vd;let h=dateRow()+gfLine();
-if(!GF){h+='<div class="g card"><b>Подключите приложение гофролинии</b><p class="mut" style="margin:6px 0 12px">Гостевая ссылка из приложения гофролинии</p><input id="gfin" autocomplete="off" placeholder="Вставьте ссылку" style="text-align:left;margin-bottom:10px"><button class="btn pri big" style="margin:0" data-act="gfc">Подключить</button></div>'}
+if(!GF){h+='<div class="g card"><b>Подключите приложение гофролинии</b><p class="mut" style="margin:6px 0 12px">Гостевая ссылка из приложения гофролинии</p><input id="gfin" autocomplete="off" placeholder="Вставьте ссылку" style="margin-bottom:10px"><button class="btn pri big" style="margin:0" data-act="gfc">Подключить</button></div>'}
 else if(!GFD){h+='<div class="g card empty"><b>Загрузка данных…</b></div>'}
 else{const L=invList(d),on=L.items.filter(x=>x.on),tq=on.reduce((a,x)=>a+x.fact,0),tm=on.reduce((a,x)=>a+x.m2,0);
 h+=ivCtl(d);
@@ -809,11 +872,15 @@ btns:'<div class="tkb"><button class="btn pri x" data-tk="'+k+'">В отчёт</
 acts:actB('ok2','to','В отчёт','data-tk="'+k+'"')+actB('dng','del','Убрать','data-tkd="'+k+'"')})}).join('')||'<div class="g card empty"><b>Все задания выполнены</b></div>');winFilter();selApply()}
 
 function mkInv(addUnk){const L=invList(vd).items;INV.resp[vd]=RESP.def;if(!INV.no[vd]){INV.no[vd]=invNo(vd);INV.ctr=(INV.ctr||0)+1}
+const num=parseInt(INV.no[vd],10);if(num>0&&!Object.keys(INV.no).some(d=>d>vd))INV.ctr=num;
 L.forEach(x=>{if(x.on)INV.sent[x.sk]=vd;else if(INV.sent[x.sk]==vd)delete INV.sent[x.sk]});
 const nt=addTasks(vd,addUnk);dk='inv';persist();tab('dv');say(nt?'Накладная сформирована. Заданий добавлено: '+nt:'Накладная сформирована')}
-function askUnk(list){$('#sheet').innerHTML=shTop('ТК нет в реестре')+'<p style="margin:4px 0 0"><b>'+E(list.join(', '))+'</b></p><p class="mut" style="margin:6px 0 0">Добавить в задания?</p><div class="sbtn" style="margin-top:12px"><button class="btn pri" data-act="askyes">Добавить в задания</button><button class="btn" data-act="askno">Не добавлять</button></div>';$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
+function askUnk(list){$('#sheet').dataset.k='ask';$('#sheet').innerHTML=shTop('ТК нет в реестре')+'<p style="margin:4px 0 0"><b>'+E(list.join(', '))+'</b></p><p class="mut" style="margin:6px 0 0">Добавить в задания?</p><div class="sbtn" style="margin-top:12px"><button class="btn pri" data-act="askyes">Добавить в задания</button><button class="btn" data-act="askno">Не добавлять</button></div>';$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
 /* Отчёт в WhatsApp: план и факт по заказам за день */
-const tcase=t=>String(t).toLowerCase().replace(/(^|[\s\-,(])([а-яa-zё])/g,(m,a,b)=>a+b.toUpperCase()).trim();
+const ABBR=/^(ооо|ао|пао|зао|оао|нао|ип|тд|пк|гк|нпо|нпп|кфх|спк|муп|гуп|фгуп|тк)$/;
+/* написанное с учётом регистра не трогаем; сплошные заглавные и строчные приводим в порядок */
+const tcase=t=>{t=String(t).trim();if(t!==t.toUpperCase()&&t!==t.toLowerCase())return t;
+return t.toLowerCase().replace(/[а-яa-zё]+/g,w=>ABBR.test(w)?w.toUpperCase():w[0].toUpperCase()+w.slice(1))};
 const waSecs=d=>Object.keys(SEC).filter(k=>DB[K(k,d)]&&DB[K(k,d)].rows.some(ne));
 function waText(d){const ds=d.split('-'),blocks=[];
 WAS.filter(k=>SEC[k]).forEach(k=>{const x=DB[K(k,d)];if(!x)return;const C=SEC[k],m=new Map();
@@ -847,12 +914,12 @@ function palOpen(n){const R=cur().rows,ix=items(R)[n];if(!ix)return;const rs=ix.
 const ty=/короб/i.test(rec.ty)?'КОРОБ':/лоток/i.test(rec.ty)?'ЛОТОК':(Sx(rec.ty).toUpperCase()||'ИЗДЕЛИЕ'),cv=[rec.c1,rec.c2,rec.c3].filter(Boolean).length,prof=wbProf(rec),col=/бел/i.test(rec.fc)?'БЕЛ':'БУР';
 const q=N(r[SEC[sec].o]),key=Sx(r.o)+'~'+Sx(r.t);
 pf={key,sup:PAL.sup,cons:'ЗАКАЗЧИК:'+cust.toUpperCase(),desc:ty+':   '+[prof,col,'1ЦЕЛ',cv?cv+'Ц':'',cv?'П/А':'Б/П'].filter(Boolean).join(' '),l:Sx(rec.pl),w:Sx(rec.pw),h:Sx(rec.ph),ord:Sx(r.o),tk:Sx(r.t),date:D2(vd),ptype:PAL.type,fmt:PAL.fmt,plus:PAL.plus,area:Sx(rec.ps).replace('.',','),q:q?String(q):'',sq:'',np:'',pno:String((PAL.no[key]||0)+1)};
-$('#sheet').innerHTML=palHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
+$('#sheet').dataset.k='pal';$('#sheet').innerHTML=palHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
 function palHtml(){return shTop('Этикетка поддона')+'<div class="g sgrp" style="padding:12px 14px"><div class="fg">'
 +pfl('sup','Поставщик',6)+pfl('cons','Грузополучатель',6)+pfl('desc','Описание продукции',6)
 +pfl('l','Длина, мм',2,1)+pfl('w','Ширина, мм',2,1)+pfl('h','Высота, мм',2,1)
-+pfl('ord','№ заказа',2)+pfl('tk','№ ТК',2)+pfl('date','Дата',2)
-+pfl('ptype','Тип поддона',2)+pfl('fmt','Размер поддона',2)+pfl('plus','Размер пакета',2)
++pfl('ord','№ заказа',3)+pfl('tk','№ ТК',3)+pfl('date','Дата',3)
++pfl('ptype','Тип поддона',3)+pfl('fmt','Размер поддона',3)+pfl('plus','Размер пакета',3)
 +pfl('area','Площадь изделия, м²',3,1)+pfl('q','Количество в пакете, шт',3,1)+pfl('sq','Площадь в пакете, м² (авто, если пусто)',6,1)
 +pfl('np','Кол-во пакетов',3,1)+pfl('pno','№ пакета',3,1)
 +'</div></div><div class="sbtn" style="margin-top:12px"><button class="btn" data-act="palview">Просмотр</button><button class="btn pri" data-act="palprint">Печать</button></div>'}
@@ -1088,7 +1155,7 @@ let h=dateRow()+regLine()+heroH()+(R.length&&!steps()?'<p class="sec">Заказ
 if(!R.length)h+='<div class="g card empty"><b>Отчёт пуст</b><button class="btn pri big" style="margin:0" data-act="start">Начать</button></div>';
 else{if(steps())h+=quHtml();else if(tbl)h+=open?edCard():tvHtml();
 else h+=items(R).map((ix,n)=>{const i0=ix[0],r=R[i0];return i0==ed?(r.kind=='new'?newc(r,i0):r.g?gedit(ix):edit(r,i0)):(r.g?gsum(ix,n+1):sumr(r,i0,n+1))}).join('');
-h+=(R[ed]&&R[ed].kind=='new'?'':'<button class="btn add g tvadd" data-addg="1">+ Добавить заказ</button>')+'<button class="btn big fin" data-act="finish">Закончить отчёт</button>'}
+h+=R[ed]&&R[ed].kind=='new'?'':'<button class="btn add g tvadd" data-addg="1">+ Добавить заказ</button><button class="btn big fin" data-act="finish">Закончить отчёт</button>'}
 $('#in').innerHTML=h+'<datalist id="dr">'+names()+'</datalist>';
 const w=$('#tvw');if(w)w.scrollLeft=sl;
 if(pi>=0){const k=items(R).findIndex(x=>x[0]==pi),e=tbl?($('#in .bnd')||{}).parentElement:$('#in').children[k+5];if(k>=0&&e)e.classList.add('pop');pi=-1}
@@ -1097,7 +1164,9 @@ kpRender();upd();if(win=='tk')tkRender()}
 function pages(){if(dk=='pal'&&pf)return '<div class="bsh p pw">'+palDoc()+'</div>';if(dk=='sum')return '<div class="bsh p">'+sumDoc(vd)+'</div>';if(dk=='inv')return '<div class="bsh">'+invDoc(vd)+'</div>';
 const ds=Object.keys(SEC).map(k=>DB[K(k,vd)]).filter(x=>x&&x.rows.some(ne));
 return ds.length?ds.map(x=>'<div class="bsh">'+doc(x)+'</div>').join(''):'<div class="bsh"><p class="ti">Нет данных за '+DL(vd)+'</p></div>'}
-function upd(){persist();const e=$('#doc');e.className=dk=='sum'||dk=='pal'?'p':'';e.innerHTML=pages();lay()}
+function upd(){persist();const e=$('#doc');e.className=dk=='sum'||dk=='pal'?'p':'';e.innerHTML=pages();
+const none=dk=='sec'&&!waSecs(vd).length;$('#dv').classList.toggle('dvnone',none);
+if(none)$('#dvnone').innerHTML='<b>Отчётов за '+DL(vd)+' нет</b><p class="mut" style="margin:0">Заполните отчёт или выберите другую дату в разделе «Отчет»</p>';lay()}
 function closeEd(){tsel=null;const R=cur().rows,r=R[ed];if(r&&r.kind=='new'&&r.nm=='man'&&Object.keys(r).some(k=>!['u','g','kind','nm'].includes(k)&&r[k])){delete r.g;delete r.kind;delete r.nm}if(ed>=0&&R[ed]&&!ne(R[ed]))R.splice(ed,1);ed=-1}
 
 /* Экран «Итог дня» */
@@ -1284,7 +1353,7 @@ let h='';
 if(HF.range)h+='<div class="g card"><div class="hq"><label>С<input type="date" data-h="a" value="'+HF.a+'"></label><label>По<input type="date" data-h="b" value="'+HF.b+'"></label></div><button class="btn hall" data-hr="1">Вернуться к месяцам</button></div>';
 else h+='<div class="hm"><button class="harr" data-hm="-1" aria-label="Предыдущий месяц">‹</button><label><b>'+mName(m)+' ▾</b><input type="month" id="hmp" data-h="m" value="'+m+'" aria-label="Выбрать месяц"></label><button class="harr" data-hm="1" aria-label="Следующий месяц"'+(m>=lastM?' disabled':'')+'>›</button><button class="chip" data-hr="1">Период</button></div>';
 if(!docs.length){const prev=mine.map(d=>d.date.slice(0,7)).sort().pop();
-h+='<div class="g card empty"><b>'+(HF.s?SEC[HF.s].l+': ':'')+'отчётов '+per+' нет</b>'+(!HF.range&&prev&&prev!=m?'<button class="btn hall" data-hgo="'+prev+'">Перейти: '+mName(prev)+'</button>':'')+'</div>'}
+h+='<div class="g card empty"><b>'+(HF.s?SEC[HF.s].l+': отчётов ':'Отчётов ')+per+' нет</b>'+(!HF.range&&prev&&prev!=m?'<button class="btn hall" data-hgo="'+prev+'">Перейти: '+mName(prev)+'</button>':'')+'</div>'}
 else if(HF.s){const t=hsum(docs),n=t.days.size,z=t.orders.size;
 h+='<div class="g card hsum"><small>'+OUTL[HF.s]+' '+per+'</small><span class="big">'+F(t.out)+' <i>шт</i></span>'+hgrid([[n,plur(n,'день','дня','дней')+' с отчётом'],[z,plur(z,'заказ','заказа','заказов')],[Math.round(t.out/n),'в среднем за день']].concat(hmet(HF.s,t)))+'</div>'}
 else{const R=keys.map(k=>({k,l:docs.filter(d=>d.sec==k)})).filter(x=>x.l.length).map(x=>({k:x.k,t:hsum(x.l)})),max=Math.max(1,...R.map(x=>x.t.out));
@@ -1316,8 +1385,10 @@ else if(d.iv){INV.no[vd]=t.value;upd()}
 else if(d.r){const o=sd().ov;(o[d.r]=o[d.r]||{})[d.f]=t.value;upd()}
 else if(d.dk){sd().dt[d.dk]=t.value;upd()}});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
-if(t.id=='bkf'){const f=t.files[0];if(f)f.text().then(x=>{try{const o=JSON.parse(x);KEYS.forEach(k=>{if(o[k]!==undefined)localStorage.setItem(k,JSON.stringify(o[k]))});reloadClean()}catch(e){say('Не удалось прочитать файл')}});return}
-if(t.id=='regf'){const f=t.files[0];if(f)f.text().then(x=>{const r=parseReg(x);if(r.length){try{localStorage.removeItem('regurl')}catch(e){}setReg(r);say('Реестр загружен: '+r.length+' ТК');stClose();syncHist()}else say('Не удалось прочитать файл')})}
+if(t.id=='bkf'){const f=t.files[0];t.value='';if(f)f.text().then(x=>{try{const o=JSON.parse(x);
+if(!o||typeof o!='object'||!((o.docs&&typeof o.docs=='object')||Array.isArray(o.tasks))){say('Это не резервная копия отчётов');return}
+KEYS.forEach(k=>{if(o[k]!==undefined)localStorage.setItem(k,JSON.stringify(o[k]))});localStorage.removeItem('symeta');localStorage.setItem('syinit','now');reloadClean()}catch(e){say('Не удалось прочитать файл')}});return}
+if(t.id=='regf'){const f=t.files[0];t.value='';if(f)f.arrayBuffer().then(buf=>{let x=new TextDecoder().decode(buf);if(x.indexOf('\uFFFD')>=0)x=new TextDecoder('windows-1251').decode(buf);const r=parseReg(x);if(r.length){try{localStorage.removeItem('regurl')}catch(e){}setReg(r);say('Реестр загружен: '+r.length+' ТК');stClose();syncHist()}else say('Не удалось прочитать файл')})}
 else if(d.ck!=null){if(t.checked)delete INV.off[vd+'|'+d.ck];else INV.off[vd+'|'+d.ck]=1;persist();iv()}
 else if(t.id=='dp'){if(t.value){closeEd();vd=t.value;man=vd!=today();all()}}
 else if(d.h){HF[d.h]=t.value;if(d.h=='m')HF.day='';hl()}
@@ -1339,16 +1410,17 @@ if(d.cell!=null){const os=tvOrders(),o=os.find(x=>x.n==+d.cell),df=tvDefs(os).fi
 if(d.mv!=null){const its=items(R),a=+d.n,z2=a+ +d.mv;if(!its[a]||!its[z2]){say('Дальше некуда');return}const ni=its.slice();[ni[a],ni[z2]]=[ni[z2],ni[a]];const flat=[].concat(...ni.map(ix=>ix.map(i=>R[i])));R.splice(0,R.length,...flat);ed=-1;rep();return}
 if(d.pal!=null){palOpen(+d.pal);return}
 if(d.pls!=null){const r=R[+d.pls];if(r)setPl(+d.pls,(r._pl||1)+ +d.d);return}
-if(d.eiv){const x=invList(vd).items.find(y=>y.sk==d.eiv);if(!x)return;ev={sk:x.sk,x,fact:String(x.fact),col:wbCol(x),cel:x.cel||1,cv:N(x.cv)||0};$('#sheet').innerHTML=evHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo');return}
+if(d.eiv){const x=invList(vd).items.find(y=>y.sk==d.eiv);if(!x)return;ev={sk:x.sk,x,fact:String(x.fact),col:wbCol(x),cel:x.cel||1,cv:N(x.cv)||0};$('#sheet').dataset.k='ev';$('#sheet').innerHTML=evHtml();$('#sheet').scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo');return}
 if(d.ev&&ev){ev[d.ev]=d.ev=='col'?d.v:+d.v;const g=b.closest('.sgm'),bs=[...g.querySelectorAll('button')];bs.forEach(z=>z.classList.toggle('on',z===b));g.style.setProperty('--i',bs.indexOf(b));$('#evn').textContent=evName();return}
 if(d.tgl){SET[d.tgl]=!(SET[d.tgl]!==false);saveSet();applyTheme();b.setAttribute('aria-checked',SET[d.tgl]!==false);return}
 if(d.set){const v=d.v,n=+v;SET[d.set]=v!==''&&!isNaN(n)?n:v;saveSet();applyTheme();const g=b.closest('.sgm');if(g){const bs=[...g.querySelectorAll('button')];bs.forEach(x=>x.classList.toggle('on',x===b));g.style.setProperty('--i',bs.indexOf(b))}if(d.set=='regH')return;rep();iv();return}
+if(d.act&&d.act.indexOf('sy')==0){syAct(d.act,b);return}
 if(d.tab)tab(d.tab);
 else if(d.kind){dk=d.kind;z=0;upd();vis();const w=$('#wr');w.classList.remove('swp');void w.offsetWidth;w.classList.add('swp')}
 else if(d.act=='winx'){if(SEL)selOff();else pageBack()}
 else if(d.act=='regopen')regOpen()
 else if(d.act=='regadd')regConnect(b)
-else if(d.act=='regdel'){if(b.dataset.sure){regDrop()}else{b.dataset.sure=1;b.textContent='Точно удалить?'}}
+else if(d.act=='regdel'){if(b.dataset.sure){regDrop()}else{b.dataset.sure=1;b.textContent=SC&&SC.reg?'Удалить на всех устройствах?':'Точно удалить?'}}
 else if(d.act=='stopen')stOpen()
 else if(d.act=='tour'){stClose();setTimeout(tourStart,380)}
 else if(d.act=='tnext'){if(tI>=TOUR.length-1)tourEnd();else{tI++;tourShow()}}
@@ -1358,7 +1430,7 @@ else if(d.act=='pwa'){if(DIP){DIP.prompt();DIP=null;stRefresh()}}
 else if(d.act=='bkdl'){const o={v:8,t:new Date().toISOString()};KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=JSON.parse(v)}catch(x){}});
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='otchety-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);say('Файл сохранён')}
 else if(d.act=='bkimp')$('#bkf').click()
-else if(d.act=='rstall'){if(b.dataset.sure){KEYS.concat(['gfd','reg','theme','sec','regurl']).forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});reloadClean()}else{b.dataset.sure=1;b.textContent='Точно сбросить?'}}
+else if(d.act=='rstall'){if(b.dataset.sure){(SC=null,KEYS.concat(['gfd','reg','theme','sec','regurl','sycfg','symeta','syinit'])).forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});reloadClean()}else{b.dataset.sure=1;b.textContent=SC?'Сбросить и отключить?':'Точно сбросить?'}}
 else if(d.act=='start'||d.addg){closeEd();R.push({g:'g'+Date.now().toString(36),kind:'new',u:'шт'});ed=pi=R.length-1;fx=true;rep();const e2=$('#in .bnd');if(e2)e2.scrollIntoView({block:'center',behavior:SET.anim===false?'auto':'smooth'})}
 else if(d.act=='fill'){const r=R[ed];if(!r||r.kind!='new')return;if(!String(r.o||'').trim()){say('Введите номер заказа');return}if(!REG){say('Сначала добавьте реестр ТК');regOpen();return}const x=findTK(r.t);if(!x){say('ТК не найдена в реестре');return}const rows=build(sec,String(r.o).trim(),String(r.t).trim(),x,r.g);R.splice(ed,1,...rows);pi=ed;if(!tvGo(rows[0]))rep()}
 else if(d.nm){const r=R[ed];if(r&&r.kind=='new'&&(r.nm||'tk')!=d.nm){const g=b.closest('.sgm');if(g){g.style.setProperty('--i',d.nm=='man'?1:0);[...g.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b))}r.nm=d.nm;setTimeout(()=>{fx=true;rep()},180)}}
@@ -1374,14 +1446,14 @@ else if(d.skp){INV.sent[d.skp]='skip';persist();iv()}
 else if(d.wasec){WAS=WAS.includes(d.wasec)?WAS.filter(k=>k!=d.wasec):WAS.concat(d.wasec);sv('was',WAS);sm()}
 else if(d.act=='wacp'){const e=$('#wat');if(!e)return;const ok=()=>say('Скопировано');try{navigator.clipboard.writeText(e.value).then(ok,()=>{e.select();document.execCommand('copy');ok()})}catch(x){e.select();document.execCommand('copy');ok()}}
 else if(d.act=='wasend'){const e=$('#wat');if(e)window.open('https://wa.me/?text='+encodeURIComponent(e.value),'_blank')}
-else if(d.act=='rsopen'){$('#sheet').innerHTML=rsHtml();$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
+else if(d.act=='rsopen'){$('#sheet').dataset.k='rs';$('#sheet').innerHTML=rsHtml();$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
 else if(d.rspick!=null){const i=+d.rspick;RESP.def=i>=0?RESP.list[i]:'';persist();stClose();rsRefresh();hdrResp()}
 else if(d.rsdx!=null){if(b.dataset.sure){const i=+d.rsdx,n=RESP.list[i];RESP.list.splice(i,1);if(RESP.def==n)RESP.def='';persist();$('#sheet').innerHTML=rsHtml();rsRefresh();hdrResp()}else{b.dataset.sure=1;b.textContent='Удалить?'}}
 else if(d.act=='rsadd'){const v=Sx(($('#rsin')||{}).value);if(!v)return;if(!RESP.list.includes(v))RESP.list.push(v);RESP.def=v;persist();stClose();rsRefresh();hdrResp();say('Ответственный: '+v)}
 else if(d.act=='ivprev'){INV.prev=INV.prev===false;persist();iv();upd()}
 else if(d.act=='ivclr'){if(b.dataset.sure){invList(vd).items.forEach(x=>{INV.sent[x.sk]='skip'});persist();iv();upd();say('Список очищен')}else{b.dataset.sure=1;b.textContent='Точно очистить?'}}
 else if(d.act=='ivrst'){const lb=INV.prev===false?0:(SET.lb||7),lo=new Date(Date.parse(vd)-lb*864e5).toISOString().slice(0,10);Object.keys(INV.sent).forEach(k=>{if(INV.sent[k]=='skip'&&k.slice(0,10)>=lo&&k.slice(0,10)<=vd)delete INV.sent[k]});persist();iv();upd()}
-else if(d.dupi!=null){const its=items(R),ix=its[+d.dupi];if(!ix)return;const er=R[ed],g='g'+Date.now().toString(36),cp=ix.map(i=>{const c=JSON.parse(JSON.stringify(R[i]));if(c.g)c.g=g;delete c._ok;return c});R.splice(ix[ix.length-1]+1,0,...cp);ed=er?R.indexOf(er):-1;pi=-1;if(SET.view!='list'){ed=-1;say(steps()?'Копия добавлена':'Копия добавлена в таблицу')}rep()}
+else if(d.dupi!=null){const its=items(R),ix=its[+d.dupi];if(!ix)return;const er=R[ed],g='g'+Date.now().toString(36),cp=ix.map(i=>{const c=JSON.parse(JSON.stringify(R[i]));if(c.g)c.g=g;delete c._ok;delete c._id;return c});R.splice(ix[ix.length-1]+1,0,...cp);ed=er?R.indexOf(er):-1;pi=-1;if(SET.view!='list'){ed=-1;say(steps()?'Копия добавлена':'Копия добавлена в таблицу')}rep()}
 else if(d.rmi!=null){const its=items(R),ix=its[+d.rmi];if(!ix)return;const er=R[ed],del=new Set(ix.map(i=>R[i]));for(let j=R.length-1;j>=0;j--)if(del.has(R[j]))R.splice(j,1);ed=er&&!del.has(er)?R.indexOf(er):-1;rep()}
 else if(d.act=='evsave'&&ev){INV.ed[ev.sk]={fact:ev.fact,col:ev.col,cel:ev.cel,cv:ev.cv};persist();stClose();iv();upd()}
 else if(d.act=='evreset'&&ev){delete INV.ed[ev.sk];persist();stClose();iv();upd()}
@@ -1394,10 +1466,10 @@ if(x){R.push(...build(sec,Sx(t.order),Sx(t.tech),x,g))}else{R.push({g,kind:'new'
 i=R.findIndex(r=>r.g==g)}
 else{const g=R[i].g;i=R.findIndex(r=>r.g==g)}
 takeTask(R[i])}
-else if(d.tkd){if(b.dataset.sure){TASKS=TASKS.filter(y=>y.k!=d.tkd);persist();rep()}else{b.dataset.sure=1;b.textContent='Убрать?'}}
+else if(d.tkd){if(ask(b,'Убрать?')){TASKS=TASKS.filter(y=>y.k!=d.tkd);persist();rep()}}
 else if(d.act=='gfc'){const k=gfParse(($('#gfin')||{}).value);if(!k){say('Не удалось прочитать ссылку');return}GF=k;sv('gf',GF);GFD=null;iv();gfLoad()}
 else if(d.act=='gfr')gfLoad()
-else if(d.act=='gfx'){GF=null;GFD=null;try{localStorage.removeItem('gf');localStorage.removeItem('gfd')}catch(x){}iv()}
+else if(d.act=='gfx'){if(!ask(b,'Точно отключить?'))return;GF=null;GFD=null;try{localStorage.removeItem('gf');localStorage.removeItem('gfd')}catch(x){}iv()}
 else if(d.add){closeEd();R.push({u:'шт'});ed=pi=R.length-1;fx=true;rep()}
 else if(d.ed!=null){let i=+d.ed;if(ed>=0&&ed<i&&!ne(R[ed]))i--;closeEd();ed=pi=i;fx=true;rep()}
 else if(d.done){const j=ed,n=R.length;closeEd();pi=R.length==n?j:-1;rep()}
@@ -1413,7 +1485,7 @@ else if(d.hd){HF.day=HF.day==d.hd?'':d.hd;HF.open={};hist()}
 else if(d.hr)hRange()
 else if(d.hx){const o=b.closest('.hi').classList.toggle('open');HF.open[d.hx]=o;b.setAttribute('aria-expanded',o)}
 else if(d.open){const s=d.open.split('|');closeEd();pushPage('dv','');sec=s[0];vd=s[1];man=vd!=today();dk='sec';$('#sec').value=sec;all();showTab('dv')}
-else if(d.del){if(b.dataset.sure){const c=b.closest('.hi');if(c)c.classList.add('out');setTimeout(()=>{delete DB[d.del];persist();hl()},170)}else{b.dataset.sure=1;b.textContent='Точно удалить?'}}});
+else if(d.del){if(b.dataset.sure){const c=b.closest('.hi');if(c)c.classList.add('out');setTimeout(()=>{delete DB[d.del];persist();hl()},170)}else{b.dataset.sure=1;b.textContent=SC?'Удалить везде?':'Точно удалить?'}}});
 /* Обучение при первом запуске */
 const TOUR=[{tab:'in',sel:'.tbar',t:'Участок и ответственный',d:'Слева участок, справа ответственный. Фамилия попадёт в бланки.'},
 {tab:'in',sel:'.tvadd,.empty',t:'Добавьте заказ',d:'По номеру заказа и ТК данные подставятся из реестра.'},
@@ -1436,7 +1508,7 @@ else{ring.style.left='50%';ring.style.top='40%';ring.style.width='0px';ring.styl
 card.style.top=top+'px';card.style.opacity=1},wait)}
 /* Перетаскивание строк списков: долгое нажатие, затем переместить и отпустить */
 let dg=null,dragOn=false,dragEnd=0,openEl=null;
-function closeRow(el){const e=el||openEl;if(!e)return;e.classList.remove('open');const l=e.querySelector('.lin');if(l)l.style.setProperty('--sx','0px');if(!el||e===openEl)openEl=null}
+function closeRow(el){const e=el||openEl;if(!e)return;e.classList.remove('open');const l=e.querySelector('.lin');if(l)l.style.setProperty('--sx','0px');e.querySelectorAll('button[data-was]').forEach(x=>{x.innerHTML=x.dataset.was;delete x.dataset.was;delete x.dataset.sure});if(!el||e===openEl)openEl=null}
 function rowSwipe(d,dx){const l=d.el.querySelector('.lin');d.tx=Math.max(-d.aw,Math.min(0,d.base+dx));l.style.transition='none';l.style.setProperty('--sx',d.tx+'px')}
 function dgStart(){if(!dg||(winQ&&dg.el.closest('.winb')))return;const el=dg.el,sib=[...el.parentElement.children].filter(c=>c.matches('.li[data-di]'));
 Object.assign(dg,{sib,from:sib.indexOf(el),to:sib.indexOf(el),h:el.offsetHeight+8,rects:sib.map(c=>c.getBoundingClientRect()),on:true,sc:el.closest('.winb'),ly:dg.y});dg.sy=dg.sc?dg.sc.scrollTop:scrollY;
@@ -1504,14 +1576,267 @@ if(Math.abs(dx)>=64&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-stt<900){sw=false
 document.addEventListener('touchend',()=>{sw=false},{passive:true});
 document.addEventListener('touchcancel',()=>{sw=false},{passive:true});
 /* новый день: если дату не меняли вручную, документ переключается на сегодняшний */
-const newDay=()=>{if(!man&&vd!=today()){closeEd();vd=today();all();syncHist()}};
+let lastAct=0;['pointerdown','keydown'].forEach(n=>addEventListener(n,()=>{lastAct=Date.now()},{capture:true,passive:true}));
+const inWork=()=>Date.now()-lastAct<18e4&&(!!tsel||ed>=0||$('#ov').classList.contains('on'));
+const newDay=()=>{if(!man&&vd!=today()&&!inWork()){closeEd();vd=today();all();syncHist()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});setInterval(newDay,60000);
+/* ---------- Синхронизация между устройствами ----------
+   Хранилище — Firebase Realtime Database пользователя (REST, без библиотек). Всё шифруется на устройстве (AES-GCM),
+   в базе лежит только шифр: otchety/<случайный номер> = {n: метка версии, d: данные}.
+   Объединение идёт по записям (заказ, задание, позиция накладной…): у каждой своё время изменения,
+   при споре побеждает более позднее, удаление тоже запоминается. */
+const SY_ROOT='otchety',SY_MAX=9e6,SY_KEEP=180*864e5;
+const SY_RULES='{\n  "rules": {\n    "otchety": {\n      "$id": {\n        ".read": "$id.length >= 32",\n        ".write": "$id.length >= 32"\n      }\n    }\n  }\n}';
+let SC=ld('sycfg',null);
+const syn={busy:false,again:false,dirty:true,err:'',rev:'',etag:'',rem:null,tm:0,scan:0,live:null,plain:false};
+const SY_MSG={net:'Нет связи с Firebase',rules:'Firebase не пускает. Проверьте правила базы',url:'База по этому адресу не найдена. Проверьте адрес',limit:'Лимит Firebase, повторим позже',gone:'Копия в облаке не найдена: возможно, её удалили',key:'Ключ не подходит к этим данным',data:'Копия в облаке повреждена',srv:'Firebase не отвечает, повторим позже',old:'Копия сделана более новой версией приложения. Обновите приложение',big:'Данных слишком много для одной записи в Firebase'};
+const syErr=c=>Object.assign(new Error(c),{c});
+const rid=()=>Math.random().toString(36).slice(2,10);
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const b64u=u=>b64(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const canSync=()=>!!(window.crypto&&crypto.subtle);
+/* отпечаток записи не зависит от порядка полей */
+const stable=v=>{if(Array.isArray(v))return '['+v.map(x=>stable(x)).join(',')+']';
+if(v&&typeof v=='object')return '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';
+return JSON.stringify(v===undefined?null:v)};
+function cyr(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
+return (b>>>0).toString(36)+(a>>>0).toString(36)}
+const bigSeen=new WeakMap();
+function hash(v){if(Array.isArray(v)&&v.length>200){let h=bigSeen.get(v);if(!h){h=cyr(stable(v));bigSeen.set(v,h)}return h}return cyr(stable(v))}
+
+/* шифрование */
+const sKey=k=>crypto.subtle.importKey('raw',unb64(k),'AES-GCM',false,['encrypt','decrypt']);
+const zip=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('gzip'))).arrayBuffer());
+async function seal(json,k){let u=new TextEncoder().encode(json),z='r';
+if(window.CompressionStream){u=await zip(u,CompressionStream);z='g'}
+const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await sKey(k),u));
+return 'SO1.'+z+'.'+b64(iv)+'.'+b64(c)}
+async function unseal(s,k){const p=s.split('.');if(p[0]!='SO1'||p.length!=4)throw syErr('data');
+let u;try{u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p[2])},await sKey(k),unb64(p[3])))}catch(e){throw syErr('key')}
+if(p[1]=='g'){if(!window.DecompressionStream)throw syErr('old');u=await zip(u,DecompressionStream)}
+return JSON.parse(new TextDecoder().decode(u))}
+
+/* Firebase */
+const syUrl=(cfg,tail)=>cfg.u+'/'+SY_ROOT+'/'+cfg.g+(tail||'')+'.json';
+async function fb(method,url,body,headers){let r;try{r=await fetch(url,{method,headers,body,cache:'no-store'})}catch(e){throw syErr('net')}
+if(r.status==412)return{r,conflict:true};
+if(r.status==401||r.status==403)throw syErr('rules');
+if(r.status==404)throw syErr('url');
+if(r.status==429)throw syErr('limit');
+if(!r.ok)throw syErr('srv');
+if(r.status==204)return{r,j:null};
+try{return{r,j:await r.json()}}catch(e){throw syErr('net')}}
+/* метка версии (ETag) защищает от записи поверх чужой; если браузер не пропускает такие заголовки, пишем без неё */
+async function fbTag(method,url,body,headers){if(syn.plain)return fb(method,url,body);
+try{return await fb(method,url,body,headers)}catch(e){if(e.c!='net')throw e;const x=await fb(method,url,body);syn.plain=true;return x}}
+async function syPull(cfg){const head=await fb('GET',syUrl(cfg,'/n'));if(head.j==null)throw syErr('gone');
+if(syn.rem&&head.j===syn.rev)return{rec:syn.rem,same:true};
+const x=await fbTag('GET',syUrl(cfg),undefined,{'X-Firebase-ETag':'true'}),v=x.j;if(!v||!v.d)throw syErr('gone');
+const data=await unseal(v.d,cfg.k);if(data.v>1)throw syErr('old');
+syn.etag=x.r.headers.get('etag')||'';syn.rev=v.n;syn.rem=data.rec||{};return{rec:syn.rem,same:false}}
+/* false — пока готовили данные, их успело изменить другое устройство */
+async function syPush(cfg,rec){const json=JSON.stringify({v:1,rec});/* снимок берётся сразу, до любого ожидания */
+const d=await seal(json,cfg.k);if(d.length>SY_MAX)throw syErr('big');
+const n=rid()+Date.now().toString(36),h={'X-Firebase-ETag':'true'};if(syn.etag)h['if-match']=syn.etag;
+const x=await fbTag('PUT',syUrl(cfg),JSON.stringify({n,d}),h);
+if(x.conflict){syn.rem=null;syn.etag='';return false}
+syn.rem=JSON.parse(json).rec;syn.rev=n;syn.etag=x.r.headers.get('etag')||'';return true}
+/* Firebase сам сообщает о новой версии, пока приложение открыто */
+function syLive(on){if(syn.live){syn.live.close();syn.live=null}
+if(!on||!SC||document.hidden||!window.EventSource)return;
+let es;try{es=new EventSource(syUrl(SC,'/n'))}catch(e){return}syn.live=es;
+es.addEventListener('put',e=>{let v;try{v=JSON.parse(e.data).data}catch(x){return}if(v!==syn.rev)syKick(500)});
+['cancel','auth_revoked'].forEach(n=>es.addEventListener(n,()=>{es.close();if(syn.live===es)syn.live=null}))}
+
+/* всё, что синхронизируется, в виде записей «ключ → значение» */
+const syRegKey=k=>k=='reg'||k=='regurl';
+function syLocal(){const R=Object.create(null);let ids=false;
+for(const dk in DB){const d=DB[dk],rows=d.rows.filter(ne);if(!rows.length)continue;const order=[],g=Object.create(null);
+rows.forEach(r=>{if(!r.g&&!r._id){r._id='m'+rid();ids=true}const i=r.g||r._id;if(!g[i]){g[i]=[];order.push(i)}g[i].push(r)});
+order.forEach(i=>R['r|'+dk+'|'+i]=g[i]);R['d|'+dk]={done:!!d.done,resp:d.resp==null?null:d.resp,order}}
+TASKS.forEach(t=>{const m=Object.assign({},t);delete m.c;R['t|'+t.k]=m;for(const d in t.c)R['tc|'+d+'|'+t.k]=t.c[d]});
+if(TASKS.length)R.to=TASKS.map(t=>t.k);
+['no','off','resp','sent','ord','ed'].forEach(m=>{const o=INV[m]||{};for(const k in o)if(o[k]!==undefined&&!(m=='no'&&o[k]===''))R['inv|'+m+'|'+k]=o[k]});
+if(INV.ctr)R.ic=INV.ctr;if(INV.prev!==undefined)R.ip=INV.prev;
+RESP.list.forEach(n=>R['rl|'+n]=1);if(RESP.def)R.rd=RESP.def;
+for(const d in SUMD){const s=SUMD[d]||{};for(const k in s.ov||{})for(const f in s.ov[k])if(s.ov[k][f]!=='')R['so|'+d+'|'+k+'|'+f]=s.ov[k][f];for(const k in s.dt||{})if(s.dt[k]!=='')R['sd|'+d+'|'+k]=s.dt[k]}
+for(const k in MAP)if(MAP[k])R['map|'+k]=MAP[k];
+['sup','type','fmt','plus'].forEach(f=>R['pal|'+f]=PAL[f]);for(const k in PAL.no)R['pn|'+k]=PAL.no[k];
+R.was=WAS;if(GF)R.gf=GF;
+R.regon=!!SC.reg;
+if(SC.reg){if(REG)R.reg=REG.rows;const u=ld('regurl','');if(u)R.regurl=u}
+return{R,ids}}
+/* отмечаем время изменения каждой записи; удалённые остаются пометкой */
+function syScan(){const{R,ids}=syLocal(),had=localStorage.getItem('symeta')!=null,init=localStorage.getItem('syinit'),M=ld('symeta',{}),now=Date.now();
+const t0=init=='now'?now:(init=='join'||!had)?1:now;let changed=false;
+for(const k in R){const h=hash(R[k]),e=M[k];if(!e){M[k]=[h,syRegKey(k)&&SC.rf?1:t0];changed=true}else if(e[0]!==h){M[k]=[h,Math.max(now,e[1]+1)];changed=true}}
+for(const k in M){if(syRegKey(k)&&!SC.reg)continue;if(M[k][0]!==null&&!(k in R)){M[k]=[null,Math.max(now,M[k][1]+1)];changed=true}}
+if(changed||!had)sv('symeta',M);
+if(init)localStorage.removeItem('syinit');
+if(SC.rf){delete SC.rf;sv('sycfg',SC)}
+if(ids)persist();
+return{L:R,M,changed}}
+/* переключатель «Передавать реестр» общий для всех устройств: решается раньше остального */
+function syRegSwitch(rem){const r=rem.regon;if(!r||r.length<2)return;const M=ld('symeta',{}),e=M.regon;
+if(e&&e[1]>r[0])return;const on=!!r[1];
+if(on!=!!SC.reg){SC.reg=on?1:0;if(on)SC.rf=1;sv('sycfg',SC)}
+M.regon=[hash(on),r[0]];if(localStorage.getItem('symeta')!=null)sv('symeta',M)}
+function syMerge(L,M,rem){const out=Object.assign({},rem),get=[];let send=false;const now=Date.now();
+if(!SC.reg)['reg','regurl'].forEach(k=>{if(out[k]){delete out[k];send=true}delete M[k]});
+for(const k in M){const h=M[k][0],t=M[k][1],r=rem[k],mine=h===null?[t]:[t,L[k]];
+if(h!==null&&!(k in L))continue;
+if(!r||(syRegKey(k)&&!SC.reg)){out[k]=mine;send=true;continue}
+const rh=r.length<2?null:hash(r[1]);
+if(rh===h){if(r[0]>t)M[k]=[h,r[0]];continue}
+if(t>r[0]){out[k]=mine;send=true}else get.push(k)}
+for(const k in rem){if(M[k]||(syRegKey(k)&&!SC.reg))continue;if(rem[k].length>1)get.push(k);else M[k]=[null,rem[k][0]]}
+for(const k in out)if(out[k].length<2&&now-out[k][0]>SY_KEEP){delete out[k];delete M[k];send=true}
+return{out,get,send}}
+/* принять чужие изменения */
+function syApply(get,rem,M){const docs=Object.create(null),taskQ=[];let order=null,gfNew=false,regNew=false;
+const copy=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+for(const k of get){const r=rem[k],v=r.length<2?undefined:copy(r[1]),p=k.split('|'),tail=n=>p.slice(n).join('|');
+M[k]=[v===undefined?null:hash(r[1]),r[0]];
+switch(p[0]){
+case 'r':case 'd':{const dk=p[1]+'|'+p[2],x=docs[dk]||(docs[dk]={g:new Map(),m:undefined});if(p[0]=='r')x.g.set(tail(3),v);else x.m=v||null;break}
+case 't':taskQ.unshift([0,tail(1),v]);break;
+case 'tc':taskQ.push([1,tail(2),v,p[1]]);break;
+case 'to':order=v||null;break;
+case 'inv':{const m=p[1];INV[m]=INV[m]||{};if(v===undefined)delete INV[m][tail(2)];else INV[m][tail(2)]=v;break}
+case 'ic':INV.ctr=v||0;break;
+case 'ip':if(v===undefined)delete INV.prev;else INV.prev=v;break;
+case 'rl':{const n=tail(1),i=RESP.list.indexOf(n);if(v===undefined){if(i>=0)RESP.list.splice(i,1)}else if(i<0)RESP.list.push(n);break}
+case 'rd':RESP.def=v||'';break;
+case 'so':{const s=SUMD[p[1]]=SUMD[p[1]]||{};s.ov=s.ov||{};if(v===undefined){if(s.ov[p[2]])delete s.ov[p[2]][p[3]]}else (s.ov[p[2]]=s.ov[p[2]]||{})[p[3]]=v;break}
+case 'sd':{const s=SUMD[p[1]]=SUMD[p[1]]||{};s.dt=s.dt||{};if(v===undefined)delete s.dt[p[2]];else s.dt[p[2]]=v;break}
+case 'map':if(v===undefined)delete MAP[p[1]];else if(SEC[String(v).split('.')[0]])MAP[p[1]]=v;break;
+case 'pal':if(v!==undefined)PAL[p[1]]=v;break;
+case 'pn':if(v===undefined)delete PAL.no[tail(1)];else PAL.no[tail(1)]=v;break;
+case 'was':WAS=Array.isArray(v)?v:[];break;
+case 'gf':GF=v||null;gfNew=true;break;
+case 'reg':REG=v?{t:r[0]>1?r[0]:Date.now(),rows:v}:null;regNew=true;break;
+case 'regurl':if(v===undefined)localStorage.removeItem('regurl');else sv('regurl',v);break}}
+taskQ.sort((a,b)=>a[0]-b[0]).forEach(q=>{const i=TASKS.findIndex(t=>t.k==q[1]);
+if(!q[0]){if(q[2]===undefined){if(i>=0)TASKS.splice(i,1)}else{const c=i>=0?TASKS[i].c:{},t=Object.assign({},q[2],{c});if(i>=0)TASKS[i]=t;else TASKS.push(t)}}
+else if(i>=0){if(q[2]===undefined)delete TASKS[i].c[q[3]];else TASKS[i].c[q[3]]=q[2]}});
+if(order){const at=k=>{const i=order.indexOf(k);return i<0?1e9:i};TASKS.sort((a,b)=>at(a.k)-at(b.k))}
+for(const dk in docs){const cut=dk.indexOf('|'),s=dk.slice(0,cut),date=dk.slice(cut+1);if(!SEC[s])continue;
+const x=docs[dk],d=DB[dk]||{sec:s,date,rows:[],done:false},G=new Map(),fresh=[];
+d.rows.forEach(r=>{if(r.kind=='new'){fresh.push(r);return}const i=r.g||r._id||(r._id='m'+rid());if(!G.has(i))G.set(i,[]);G.get(i).push(r)});
+x.g.forEach((v,i)=>{if(v===undefined)G.delete(i);else G.set(i,v)});
+const want=(x.m&&x.m.order)||[],seen=new Set(),rows=[];
+want.concat([...G.keys()]).forEach(i=>{if(G.has(i)&&!seen.has(i)){seen.add(i);rows.push(...G.get(i))}});
+d.rows.splice(0,d.rows.length,...rows,...fresh);
+if(x.m){d.done=x.m.done;if(x.m.resp==null)delete d.resp;else d.resp=x.m.resp}
+if(d.rows.length)DB[dk]=d;else delete DB[dk]}
+if(gfNew){GFD=null;localStorage.removeItem('gfd');if(GF)sv('gf',GF);else localStorage.removeItem('gf')}
+if(regNew){if(REG)sv('reg',REG);else localStorage.removeItem('reg');buildIdx();regSt=''}
+sv('was',WAS);persist();
+return{gfNew}}
+/* пока человек что-то вводит, чужие изменения ждут */
+function syBusy(get){const a=document.activeElement;
+if(a&&(a.tagName=='TEXTAREA'||(a.tagName=='INPUT'&&!/^(checkbox|radio|file|search|button)$/.test(a.type)&&a.id!='sykey'&&a.id!='sydb')))return true;
+if(SEL||dg||dragOn||tourOn())return true;
+if($('#ov').classList.contains('on')&&!/^(sync|set)$/.test($('#sheet').dataset.k||''))return true;
+if((tsel||ed>=0)&&get.some(k=>{const p=k.split('|');return (p[0]=='r'||p[0]=='d')&&p[1]==sec&&p[2]==vd}))return true;
+return false}
+function syRefresh(gfNew){hdrResp();$('#sec').value=sec;rep();sm();iv();if(tb=='hs')hist();if(tb=='dv')upd();if(gfNew&&GF)gfLoad()}
+
+const syText=()=>!SC?'Выключена':syn.busy?'Синхронизация…':syn.err?SY_MSG[syn.err]:SC.at?'Включена · обновлено '+DM(SC.at):'Включена';
+function syShow(){const g=$('.gear');if(g)g.classList.toggle('syerr',!!(SC&&syn.err&&syn.err!='net'));
+const a=$('#sysm');if(a)a.textContent=syText();const s=$('#systat');if(s)s.textContent=syn.busy?'Синхронизация…':SC&&SC.at?'Обновлено '+DM(SC.at):'Ещё не обновлялось';
+const e=$('#syerr');if(e){e.hidden=!syn.err;e.textContent=syn.err?SY_MSG[syn.err]:''}}
+const syKick=ms=>{clearTimeout(syn.tm);syn.tm=setTimeout(syRun,ms)};
+async function syRun(){if(!SC||hOff||!canSync())return;if(syn.busy){syn.again=true;return}
+clearTimeout(syn.tm);syn.busy=true;const cfg=SC;syShow();let got=null,wait=false;
+try{const p=await syPull(cfg);if(SC!==cfg||hOff)return;
+syRegSwitch(p.rec);const{L,M,changed}=syScan();if(changed)syn.dirty=true;
+if(!p.same||syn.dirty){syn.dirty=false;/* то, что изменят во время отправки, снова поставит флаг */
+const m=syMerge(L,M,p.rec);
+if(m.get.length){if(syBusy(m.get))wait=true;else got=syApply(m.get,p.rec,M)}
+sv('symeta',M);if(wait)syn.dirty=true;
+if(m.send){const ok=await syPush(cfg,m.out);if(SC!==cfg||hOff)return;if(!ok){syn.dirty=true;syn.again=true}}}
+syn.err='';cfg.at=Date.now();sv('sycfg',cfg);if(!syn.live)syLive(true);
+if(got){syRefresh(got.gfNew);say('Получены изменения с другого устройства')}
+if(wait)syKick(4000)}
+catch(e){if(SC===cfg){syn.err=e&&e.c||'srv';syn.dirty=true;if(!(e&&e.c))console.error(e);if(got)syRefresh(got.gfNew)}}
+finally{syn.busy=false;syShow();if(syn.again){syn.again=false;syKick(1200)}}}
+/* после каждого сохранения запоминаем время изменения и отправляем */
+function syMark(){if(!SC||hOff)return;clearTimeout(syn.scan);syn.scan=setTimeout(()=>{if(SC&&!hOff&&syScan().changed){syn.dirty=true;syKick(1500)}},900)}
+
+/* окно настройки */
+function syHtml(){let h=shTop('Синхронизация');
+if(!canSync())return h+'<p class="sinfo">Синхронизация работает, только когда приложение открыто по адресу с https.</p>';
+const err='<p class="serr" id="syerr"'+(syn.err?'':' hidden')+'>'+(syn.err?SY_MSG[syn.err]:'')+'</p>';
+const reg=on=>'<div class="g sgrp">'+stRow('Передавать реестр техкарт','Уходит только в зашифрованном виде','<button class="tgl" role="switch" id="syreg" aria-checked="'+on+'" data-act="syreg" aria-label="Передавать реестр техкарт"></button>')+'</div>';
+if(SC){const key=syKey();
+return h+'<p class="sinfo" id="systat">'+(SC.at?'Обновлено '+DM(SC.at):'Ещё не обновлялось')+'</p>'+err
++'<button class="btn pri big wide" data-act="synow">Синхронизировать сейчас</button>'
++'<h4>Ключ для других устройств</h4><span class="keybox" id="sykeyshow">'+key.slice(0,9)+'••••••••'+key.slice(-4)+'</span>'
++'<button class="btn big wide" data-act="sycopy">Скопировать ключ</button>'
++'<p class="snote">На другом устройстве откройте Настройки → Синхронизация и вставьте этот ключ. Он открывает все ваши отчёты, никому его не передавайте.</p>'
++'<h4>Реестр</h4>'+reg(!!SC.reg)
++'<h4>Отключение</h4><button class="btn big wide" data-act="syoff">Отключить это устройство</button><button class="btn del big wide" data-act="sywipe">Удалить копию в облаке</button>'}
+return h+'<p class="sinfo">Отчёты, задания и накладные станут общими для ваших устройств.</p>'+err
++'<h4>У меня есть ключ</h4><input id="sykey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Вставьте ключ"><button class="btn pri big wide" data-act="syjoin">Подключить</button>'
++'<h4>Первое устройство</h4><ol class="steps"><li>Откройте Firebase и создайте проект, это бесплатно.</li><li>Раздел <b>Realtime Database</b> → <b>Create database</b>, режим <b>locked</b>.</li><li>Вкладка <b>Rules</b>: замените текст на правила ниже и нажмите <b>Publish</b>.</li><li>Вкладка <b>Data</b>: скопируйте адрес базы и вставьте сюда.</li></ol>'
++'<a class="btn big wide" href="https://console.firebase.google.com/" target="_blank" rel="noopener">Открыть Firebase</a>'
++'<pre class="rules">'+E(SY_RULES)+'</pre><button class="btn big wide" data-act="syrules">Скопировать правила</button>'
++'<p class="snote">Если в базе уже есть другие данные, не заменяйте правила целиком: добавьте в них только блок «otchety».</p>'
++'<input id="sydb" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Адрес базы Firebase" style="margin:10px 0">'
++reg(false)+'<button class="btn pri big wide" data-act="sycreate">Создать ключ</button>'}
+const syKey=()=>'SO2.'+b64u(new TextEncoder().encode(SC.u))+'.'+SC.g+'.'+SC.k;
+const syDb=s=>{const m=String(s||'').trim().match(/^(?:https:\/\/)?([a-z0-9-]+(?:\.[a-z0-9-]+)?\.(?:firebaseio\.com|firebasedatabase\.app))(?:[\/?#]|$)/i);return m?'https://'+m[1].toLowerCase():''};
+const syParse=s=>{const m=String(s||'').replace(/\s+/g,'').match(/SO2\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]{32,64})\.([A-Za-z0-9_-]{43})/);if(!m)return null;
+let u='';try{u=syDb(new TextDecoder().decode(unb64(m[1])))}catch(e){}return u?{u,g:m[2],k:m[3]}:null};
+function sySheet(){$('#sheet').innerHTML=syHtml()}
+function syOpen(){const sh=$('#sheet');if($('#ov').classList.contains('on')&&sh.dataset.k=='set')shBack=sh.scrollTop;
+sh.dataset.k='sync';sySheet();sh.scrollTop=0;$('#ov').classList.add('on');document.documentElement.classList.add('ovo')}
+const syOpened=()=>$('#ov').classList.contains('on')&&$('#sheet').dataset.k=='sync';
+const syReset=()=>{syLive(false);syn.err='';syn.rev='';syn.etag='';syn.rem=null};
+function syStart(cfg){localStorage.removeItem('symeta');localStorage.setItem('syinit','join');SC=cfg;sv('sycfg',SC);
+syReset();syn.dirty=true;if(syOpened()){sySheet();$('#sheet').scrollTop=0}syRun()}
+function syForget(){SC=null;clearTimeout(syn.tm);clearTimeout(syn.scan);['sycfg','symeta','syinit'].forEach(k=>localStorage.removeItem(k));syReset();syShow()}
+const syFail=(e,b,t)=>{if(!(e&&e.c))console.error(e);const m=SY_MSG[e&&e.c||'srv'];if(b.isConnected){b.disabled=false;b.textContent=t}
+const x=$('#syerr');if(x){x.textContent=m;x.hidden=false;x.scrollIntoView({block:'center',behavior:SET.anim===false?'auto':'smooth'})}else say(m)};
+async function syJoin(b){const cfg=syParse(($('#sykey')||{}).value);if(!cfg){say('Это не похоже на ключ синхронизации');return}
+const t=b.textContent;b.disabled=true;b.textContent='Подключаю…';
+try{syReset();await syPull(cfg);if(!b.isConnected||!syOpened())return;cfg.reg=0;syStart(cfg);say('Устройство подключено')}catch(e){syFail(e,b,t)}}
+async function syCreate(b){const raw=String(($('#sydb')||{}).value||'').trim(),u=syDb(raw);
+if(!u){say(/console\.firebase/.test(raw)?'Это адрес консоли. Нужен адрес базы с вкладки Data':'Это не похоже на адрес базы Firebase');return}
+const tg=$('#syreg'),reg=!!tg&&tg.getAttribute('aria-checked')=='true',t=b.textContent;b.disabled=true;b.textContent='Создаю…';
+try{const rnd=n=>b64u(crypto.getRandomValues(new Uint8Array(n))),cfg={u,g:rnd(24),k:rnd(32),reg:reg?1:0};
+syReset();await syPush(cfg,{});if(!b.isConnected||!syOpened())return;syStart(cfg);say('Ключ создан. Скопируйте его для других устройств')}catch(e){syFail(e,b,t)}}
+/* копирование с запасным путём; если не вышло ни так, ни так — показываем текст, чтобы выделить вручную */
+function syClip(text,done,box){const ok=()=>say(done);
+const old=()=>{const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();
+if(r)ok();else{if(box){box.textContent=text;box.classList.add('all')}say('Выделите текст и скопируйте вручную')}};
+try{navigator.clipboard.writeText(text).then(ok,old)}catch(e){old()}}
+function syAct(act,b){
+if(act=='sync')syOpen();
+else if(act=='syjoin')syJoin(b);
+else if(act=='sycreate')syCreate(b);
+else if(act=='synow'){syn.dirty=true;syn.rem=null;syn.etag='';syRun()}
+else if(act=='sycopy')syClip(syKey(),'Ключ скопирован',$('#sykeyshow'));
+else if(act=='syrules')syClip(SY_RULES,'Правила скопированы',$('#sheet pre.rules'));
+else if(act=='syreg'){const on=b.getAttribute('aria-checked')!='true';b.setAttribute('aria-checked',on);
+if(!SC)return;SC.reg=on?1:0;if(on){SC.rf=1;const M=ld('symeta',{});delete M.reg;delete M.regurl;sv('symeta',M)}sv('sycfg',SC);syScan();syn.dirty=true;syKick(300)}
+else if(act=='syoff'){if(!ask(b,'Точно отключить?'))return;syForget();sySheet();say('Синхронизация отключена. Данные остались на этом устройстве')}
+else if(act=='sywipe'){if(!ask(b,'Удалить копию у всех?'))return;const c=SC;b.disabled=true;b.textContent='Удаляю…';
+fb('DELETE',syUrl(c)).then(()=>{syForget();if(syOpened())sySheet();say('Копия в облаке удалена')},e=>{if(e.c=='gone'){syForget();if(syOpened())sySheet();return}syFail(e,b,'Удалить копию в облаке')})}}
+addEventListener('online',()=>{if(SC)syKick(500)});
+document.addEventListener('visibilitychange',()=>{if(!SC)return;if(document.hidden){syLive(false);clearTimeout(syn.scan);if(!hOff){if(syScan().changed)syn.dirty=true;if(syn.dirty)syRun()}}else syKick(300)});
+setInterval(()=>{if(SC&&!document.hidden&&!syn.busy&&Date.now()-(SC.at||0)>(syn.dirty||!syn.live||syn.live.readyState!=1?25000:290000))syRun()},30000);
+
 applyTheme();
 buildIdx();all();showTab(TABS.includes(SET.start)?SET.start:'in');if(SET.start=='iv')winShow('iv','');
 if(hN||CW)syncHist();
 if(ld('regurl','')&&(!REG||(SET.regH>0&&Date.now()-REG.t>SET.regH*36e5)))loadReg();
 if(!ld('tour',0))setTimeout(tourStart,900);
 if(GF&&(!GFD||Date.now()-GFD.t>3e5))gfLoad();
+if(SC)syKick(900);
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
